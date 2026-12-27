@@ -81,7 +81,8 @@ import * as X from './extras.js';
 import { BACKGROUNDS } from './backgrounds.js';
 import * as GYM from './gym.js';
 import { wordSceneSVG } from './daily.js';
-import './kit.js';                                   // the object kit (adds its objects to X.OBJECTS / HELD / GRIP)
+import './kit.js';
+import './wordset.js';                              // word-row pictures (truck, table, size set ...)                                   // the object kit (adds its objects to X.OBJECTS / HELD / GRIP)
 const XR = { ...X, rigPerson: GYM.rigPerson };      // extras + the gym rig (gym.js adds its objects to X.OBJECTS)
 import { ANSWER, SCENE, HAIR, SKIN, CHARACTERS, BG_BOLD } from './palette.js';
 

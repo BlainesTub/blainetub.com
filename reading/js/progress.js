@@ -34,6 +34,7 @@ export function markStoryDone(storyId) {
 }
 
 // How many different stories have been finished (re-reads not counted twice).
-export function storiesFinished() {
-  return Object.values(readDone()).filter(d => d.count > 0).length;
+// isStory: everyday texts and word sets are tracked here too (M3a) but are not stories.
+export function storiesFinished(isStory = () => true) {
+  return Object.entries(readDone()).filter(([id, d]) => d.count > 0 && isStory(id)).length;
 }

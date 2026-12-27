@@ -1,0 +1,242 @@
+{
+  "note": "Everyday reading (M3a, D-275): E1 signs and labels, E2 short lists. Each document: id, title, band (E1|E2), kind (sign|label|list|card), look { plate, ink } (optional colours, ink on plate >= 7:1), lines [{ text, right?, head?, size? (xl|lg), say? }], questions (same shape as story questions; source = line indexes from 0; num: true when the answer needs a number, a time or a price; lure = the wrong option that also appears in the text). Levels: Q1 find (copied answer), Q2 check (yes/no, one word swapped; tagged changed), Q3 reworded or decide (You have $5...). Invented names, places and prices; no medicine, no brands. Written by the aphasia expert (M3a T6, 2026-12-27); e1-closed and e2-lunch were the lead dev's samples, kept and revised.",
+  "documents": [
+    {
+      "id": "e1-closed", "title": "The shop door", "band": "E1", "kind": "sign",
+      "look": { "plate": "#1F4E79", "ink": "#FFFFFF" },
+      "lines": [ { "text": "CLOSED", "size": "xl" }, { "text": "Back at 2:00", "say": "Back at two o'clock" } ],
+      "questions": [
+        { "id": "e1-closed-q1", "text": "Is the shop open now?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [0], "changed": "opposite", "hops": 1 },
+        { "id": "e1-closed-q2", "text": "When will the shop open?", "type": "word", "options": ["at 2:00", "at 12:00", "at 8:00"], "answer": "at 2:00", "kind": "literal", "level": "Q3", "source": [1], "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-wet-paint", "title": "The new bench", "band": "E1", "kind": "sign",
+      "look": { "plate": "#F2C94C", "ink": "#1A1A1A" },
+      "lines": [ { "text": "WET PAINT", "size": "xl" }, { "text": "Do not touch" } ],
+      "questions": [
+        { "id": "e1-wet-paint-q1", "text": "Is the paint dry?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [0], "changed": "opposite", "hops": 1 },
+        { "id": "e1-wet-paint-q2", "text": "What should you not do?", "type": "word", "options": ["touch it", "look at it", "walk by it"], "answer": "touch it", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-push", "title": "The library door", "band": "E1", "kind": "sign",
+      "look": { "plate": "#FFFFFF", "ink": "#1A1A1A" },
+      "lines": [ { "text": "PUSH", "size": "xl" }, { "text": "to open" } ],
+      "questions": [
+        { "id": "e1-push-q1", "text": "What do you do to open this door?", "type": "word", "options": ["push", "pull", "knock"], "answer": "push", "kind": "literal", "level": "Q1", "source": [0, 1], "hops": 1 },
+        { "id": "e1-push-q2", "text": "Do you pull this door?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [0], "changed": "opposite", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-hours", "title": "The hardware store", "band": "E1", "kind": "sign",
+      "look": { "plate": "#1E5631", "ink": "#FFFFFF" },
+      "lines": [
+        { "text": "OPEN", "size": "xl" },
+        { "text": "9 to 5", "say": "nine to five" },
+        { "text": "Monday to Friday" }
+      ],
+      "questions": [
+        { "id": "e1-hours-q1", "text": "Is the store open on Monday?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [2], "changed": "time", "hops": 1 },
+        { "id": "e1-hours-q2", "text": "When does the store close?", "type": "word", "options": ["at 5", "at 9", "at 12"], "answer": "at 5", "kind": "literal", "level": "Q1", "source": [1], "num": true, "lure": "at 9", "hops": 1 },
+        { "id": "e1-hours-q3", "text": "Is the store open on Sunday?", "type": "yesno", "answer": "no", "kind": "inference", "level": "Q3", "source": [2], "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-no-parking", "title": "On Elm Street", "band": "E1", "kind": "sign",
+      "look": { "plate": "#FFFFFF", "ink": "#1A1A1A" },
+      "lines": [ { "text": "NO PARKING", "size": "xl" }, { "text": "8 AM to 6 PM", "say": "eight A M to six P M" } ],
+      "questions": [
+        { "id": "e1-no-parking-q1", "text": "When does No Parking end?", "type": "word", "options": ["at 6 PM", "at 8 AM", "at noon"], "answer": "at 6 PM", "kind": "literal", "level": "Q1", "source": [1], "num": true, "lure": "at 8 AM", "hops": 1 },
+        { "id": "e1-no-parking-q2", "text": "Can you park here at 10 AM?", "type": "yesno", "answer": "no", "kind": "inference", "level": "Q3", "source": [0, 1], "num": true, "hops": 1 },
+        { "id": "e1-no-parking-q3", "text": "Can you park here at 7 PM?", "type": "yesno", "answer": "yes", "kind": "inference", "level": "Q3", "source": [0, 1], "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-yard-sale", "title": "A sign on a pole", "band": "E1", "kind": "sign",
+      "look": { "plate": "#F5EFD9", "ink": "#1A1A1A" },
+      "lines": [
+        { "text": "YARD SALE", "size": "xl" },
+        { "text": "Saturday" },
+        { "text": "12 Elm Street", "say": "twelve Elm Street" }
+      ],
+      "questions": [
+        { "id": "e1-yard-sale-q1", "text": "What day is the sale?", "type": "word", "options": ["Saturday", "Sunday", "Friday"], "answer": "Saturday", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 },
+        { "id": "e1-yard-sale-q2", "text": "Is the sale on Oak Street?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [2], "changed": "place", "hops": 1 },
+        { "id": "e1-yard-sale-q3", "text": "What is the house number?", "type": "word", "options": ["12", "21", "8"], "answer": "12", "kind": "literal", "level": "Q1", "source": [2], "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-jam", "title": "A jar in the kitchen", "band": "E1", "kind": "label",
+      "lines": [
+        { "text": "Strawberry Jam", "size": "lg" },
+        { "text": "Made by Amy" },
+        { "text": "Made in June" }
+      ],
+      "questions": [
+        { "id": "e1-jam-q1", "text": "What fruit is in the jar?", "type": "word", "options": ["strawberry", "apple", "peach"], "answer": "strawberry", "kind": "literal", "level": "Q1", "source": [0], "hops": 1 },
+        { "id": "e1-jam-q2", "text": "Did Amy make the jam?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [1], "changed": "who", "hops": 1 },
+        { "id": "e1-jam-q3", "text": "Was the jam made in July?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [2], "changed": "time", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-paint-can", "title": "A can in the garage", "band": "E1", "kind": "label",
+      "lines": [
+        { "text": "PAINT", "head": true },
+        { "text": "Sky Blue", "size": "lg" },
+        { "text": "For walls inside" }
+      ],
+      "questions": [
+        { "id": "e1-paint-can-q1", "text": "What color is the paint?", "type": "word", "options": ["blue", "gray", "white"], "answer": "blue", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 },
+        { "id": "e1-paint-can-q2", "text": "Is the paint for walls?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [2], "changed": "thing", "hops": 1 },
+        { "id": "e1-paint-can-q3", "text": "Is the paint for outside?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [2], "changed": "opposite", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-mailbox", "title": "A mailbox", "band": "E1", "kind": "label",
+      "lines": [ { "text": "WALT", "size": "lg" }, { "text": "8 Oak Street", "say": "eight Oak Street" } ],
+      "questions": [
+        { "id": "e1-mailbox-q1", "text": "Whose mailbox is this?", "type": "word", "options": ["Walt", "Carl", "Joe"], "answer": "Walt", "kind": "literal", "level": "Q1", "source": [0], "hops": 1 },
+        { "id": "e1-mailbox-q2", "text": "Is this house on Elm Street?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [1], "changed": "place", "hops": 1 },
+        { "id": "e1-mailbox-q3", "text": "Is the house number 8?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [1], "changed": "number", "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-out-of-order", "title": "The elevator", "band": "E1", "kind": "sign",
+      "look": { "plate": "#FFFFFF", "ink": "#1A1A1A" },
+      "lines": [ { "text": "OUT OF ORDER", "size": "xl" }, { "text": "Please use the stairs" } ],
+      "questions": [
+        { "id": "e1-out-of-order-q1", "text": "What should you use?", "type": "word", "options": ["the stairs", "the door", "the elevator"], "answer": "the stairs", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 },
+        { "id": "e1-out-of-order-q2", "text": "Does the elevator work today?", "type": "yesno", "answer": "no", "kind": "inference", "level": "Q3", "source": [0], "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-lunch", "title": "The lunch menu", "band": "E2", "kind": "list",
+      "lines": [
+        { "text": "LUNCH", "head": true },
+        { "text": "Soup of the day", "right": "$4" },
+        { "text": "Grilled cheese", "right": "$6" },
+        { "text": "Chicken sandwich", "right": "$8" },
+        { "text": "Apple pie", "right": "$3" },
+        { "text": "Coffee", "right": "$2" }
+      ],
+      "questions": [
+        { "id": "e2-lunch-q1", "text": "How much is the grilled cheese?", "type": "word", "options": ["$6", "$8", "$5"], "answer": "$6", "kind": "literal", "level": "Q1", "source": [2], "num": true, "lure": "$8", "hops": 1 },
+        { "id": "e2-lunch-q2", "text": "Can you get pie here?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [4], "changed": "thing", "hops": 1 },
+        { "id": "e2-lunch-q4", "text": "Can you get tea here?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [5], "changed": "thing", "hops": 1 },
+        { "id": "e2-lunch-q3", "text": "You have $5. Can you buy the soup?", "type": "yesno", "answer": "yes", "kind": "inference", "level": "Q3", "source": [1], "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-shopping", "title": "Carl's shopping list", "band": "E2", "kind": "list",
+      "lines": [
+        { "text": "SHOPPING", "head": true },
+        { "text": "Milk" },
+        { "text": "Eggs" },
+        { "text": "Bread" },
+        { "text": "Apples" },
+        { "text": "Coffee" }
+      ],
+      "questions": [
+        { "id": "e2-shopping-q1", "text": "Is milk on the list?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [1], "changed": "thing", "hops": 1 },
+        { "id": "e2-shopping-q2", "text": "Which one is on the list?", "type": "word", "options": ["eggs", "rice", "tea"], "answer": "eggs", "kind": "literal", "level": "Q1", "source": [2], "hops": 1 },
+        { "id": "e2-shopping-q3", "text": "Is cheese on the list?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [1, 2, 3, 4, 5], "changed": "thing", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-tv", "title": "TV tonight", "band": "E2", "kind": "list",
+      "lines": [
+        { "text": "TONIGHT ON CHANNEL 5", "head": true, "say": "Tonight on channel five" },
+        { "text": "News", "right": "6:00", "say": "News, six o'clock" },
+        { "text": "Weather", "right": "6:30", "say": "Weather, six thirty" },
+        { "text": "Game show", "right": "7:00", "say": "Game show, seven o'clock" },
+        { "text": "Baseball", "right": "7:30", "say": "Baseball, seven thirty" },
+        { "text": "Movie", "right": "10:00", "say": "Movie, ten o'clock" }
+      ],
+      "questions": [
+        { "id": "e2-tv-q1", "text": "When does the baseball game start?", "type": "word", "options": ["7:30", "7:00", "8:30"], "answer": "7:30", "kind": "literal", "level": "Q1", "source": [4], "num": true, "lure": "7:00", "hops": 1 },
+        { "id": "e2-tv-q2", "text": "Is the news on at 6:00?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [1], "changed": "time", "num": true, "hops": 1 },
+        { "id": "e2-tv-q3", "text": "Is the movie on at 7:00?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [5], "changed": "time", "num": true, "lure": "7:00", "hops": 1 },
+        { "id": "e2-tv-q4", "text": "What is on at 6:30?", "type": "word", "options": ["the weather", "the news", "a movie"], "answer": "the weather", "kind": "literal", "level": "Q1", "source": [2], "num": true, "lure": "the news", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-garage-card", "title": "A card from the garage", "band": "E2", "kind": "card",
+      "lines": [
+        { "text": "DENISE'S GARAGE", "head": true },
+        { "text": "Oil change for Carl" },
+        { "text": "Thursday, May 6", "say": "Thursday, May sixth" },
+        { "text": "At 10:30", "say": "At ten thirty" }
+      ],
+      "questions": [
+        { "id": "e2-garage-card-q1", "text": "Who is the card for?", "type": "word", "options": ["Carl", "Denise", "Joe"], "answer": "Carl", "kind": "literal", "level": "Q1", "source": [1], "lure": "Denise", "hops": 1 },
+        { "id": "e2-garage-card-q2", "text": "What day is the oil change?", "type": "word", "options": ["Thursday", "Tuesday", "Monday"], "answer": "Thursday", "kind": "literal", "level": "Q1", "source": [2], "hops": 1 },
+        { "id": "e2-garage-card-q3", "text": "Is the oil change at 10:30?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [3], "changed": "time", "num": true, "hops": 1 },
+        { "id": "e2-garage-card-q4", "text": "Is the oil change in the afternoon?", "type": "yesno", "answer": "no", "kind": "inference", "level": "Q3", "source": [3], "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-jobs", "title": "Walt's Saturday list", "band": "E2", "kind": "list",
+      "lines": [
+        { "text": "SATURDAY", "head": true },
+        { "text": "Mow the lawn" },
+        { "text": "Fix the gate" },
+        { "text": "Wash the car" },
+        { "text": "Call Joe" }
+      ],
+      "questions": [
+        { "id": "e2-jobs-q1", "text": "Who does Walt need to call?", "type": "word", "options": ["Joe", "Carl", "Amy"], "answer": "Joe", "kind": "literal", "level": "Q1", "source": [4], "hops": 1 },
+        { "id": "e2-jobs-q2", "text": "What will Walt wash?", "type": "word", "options": ["the car", "the dog", "the windows"], "answer": "the car", "kind": "literal", "level": "Q1", "source": [3], "hops": 1 },
+        { "id": "e2-jobs-q3", "text": "Does Walt need to paint the gate?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [2], "changed": "action", "hops": 1 },
+        { "id": "e2-jobs-q4", "text": "Does Walt need to mow the lawn?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [1], "changed": "action", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-cookout", "title": "A card from Carl", "band": "E2", "kind": "card",
+      "lines": [
+        { "text": "COOKOUT", "head": true },
+        { "text": "Sunday, June 8", "say": "Sunday, June eighth" },
+        { "text": "At 4:00", "say": "At four o'clock" },
+        { "text": "At Carl's house" },
+        { "text": "Bring a chair" }
+      ],
+      "questions": [
+        { "id": "e2-cookout-q1", "text": "What day is the cookout?", "type": "word", "options": ["Sunday", "Saturday", "Monday"], "answer": "Sunday", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 },
+        { "id": "e2-cookout-q2", "text": "Where is the cookout?", "type": "word", "options": ["at Carl's house", "at the diner", "at the park"], "answer": "at Carl's house", "kind": "literal", "level": "Q1", "source": [3], "hops": 1 },
+        { "id": "e2-cookout-q3", "text": "Does the cookout start at 2:00?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [2], "changed": "time", "num": true, "hops": 1 },
+        { "id": "e2-cookout-q4", "text": "Should you bring a chair?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [4], "changed": "thing", "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-hardware-sale", "title": "The hardware store sale", "band": "E2", "kind": "list",
+      "lines": [
+        { "text": "SALE THIS WEEK", "head": true },
+        { "text": "Hammer", "right": "$12" },
+        { "text": "Light bulbs", "right": "$5" },
+        { "text": "Rake", "right": "$15" },
+        { "text": "Paint", "right": "$20" }
+      ],
+      "questions": [
+        { "id": "e2-hardware-sale-q1", "text": "How much is the rake?", "type": "word", "options": ["$15", "$12", "$50"], "answer": "$15", "kind": "literal", "level": "Q1", "source": [3], "num": true, "lure": "$12", "hops": 1 },
+        { "id": "e2-hardware-sale-q2", "text": "Is paint on sale?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [4], "changed": "thing", "hops": 1 },
+        { "id": "e2-hardware-sale-q3", "text": "Are shovels on sale?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [1, 2, 3, 4], "changed": "thing", "hops": 1 },
+        { "id": "e2-hardware-sale-q4", "text": "You have $10. Can you buy the light bulbs?", "type": "yesno", "answer": "yes", "kind": "inference", "level": "Q3", "source": [2], "num": true, "hops": 1 }
+      ]
+    },
+    {
+      "id": "e2-pancakes", "title": "Pancakes for two", "band": "E2", "kind": "card",
+      "lines": [
+        { "text": "PANCAKES", "head": true },
+        { "text": "1 cup of flour", "say": "one cup of flour" },
+        { "text": "1 egg", "say": "one egg" },
+        { "text": "1 cup of milk", "say": "one cup of milk" },
+        { "text": "2 spoons of sugar", "say": "two spoons of sugar" }
+      ],
+      "questions": [
+        { "id": "e2-pancakes-q1", "text": "How many eggs do you need?", "type": "word", "options": ["1", "2", "3"], "answer": "1", "kind": "literal", "level": "Q1", "source": [2], "num": true, "lure": "2", "hops": 1 },
+        { "id": "e2-pancakes-q2", "text": "Is there milk in the pancakes?", "type": "yesno", "answer": "yes", "kind": "literal", "level": "Q2", "source": [3], "changed": "thing", "hops": 1 },
+        { "id": "e2-pancakes-q3", "text": "Is there butter in the pancakes?", "type": "yesno", "answer": "no", "kind": "literal", "level": "Q2", "source": [1, 2, 3, 4], "changed": "thing", "hops": 1 }
+      ]
+    }
+  ]
+}

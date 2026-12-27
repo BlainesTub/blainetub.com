@@ -8642,9 +8642,9 @@
       "people": [
         {
           "who": "man",
-          "pose": "reach",
+          "pose": "wave",
           "x": 60,
-          "holds": "glassHeld"
+          "waveHolds": "glassMouth"
         }
       ]
     }
@@ -9692,5 +9692,306 @@
     "spec": "g-r1c1b-p5",
     "change": "what=soupbowl",
     "matches": "Amy gives Carl the bowl of soup in the yard"
+  },
+  "w-truck-red": {
+    "label": "red truck",
+    "scene": {
+      "object": "truck",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#C8493A"
+      },
+      "fill": 350
+    }
+  },
+  "w-cup-red": {
+    "label": "red cup",
+    "scene": {
+      "object": "mug",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#C8493A"
+      }
+    }
+  },
+  "w-truck-blue": {
+    "label": "blue truck",
+    "scene": {
+      "object": "truck",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#2F6DB5"
+      },
+      "fill": 350
+    }
+  },
+  "w-cup-blue": {
+    "label": "blue cup",
+    "scene": {
+      "object": "mug",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#2F6DB5"
+      }
+    }
+  },
+  "w-truck-yellow": {
+    "label": "yellow truck",
+    "scene": {
+      "object": "truck",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#E0B020"
+      },
+      "fill": 350
+    }
+  },
+  "w-cup-yellow": {
+    "label": "yellow cup",
+    "scene": {
+      "object": "mug",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#E0B020"
+      }
+    }
+  },
+  "w-car-blue": {
+    "label": "blue car",
+    "scene": {
+      "object": "car",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#2F6DB5"
+      }
+    }
+  },
+  "w-umbrella-blue": {
+    "label": "blue umbrella",
+    "scene": {
+      "object": "umbrellaWord",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#2F6DB5"
+      }
+    }
+  },
+  "w-car-yellow": {
+    "label": "yellow car",
+    "scene": {
+      "object": "car",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#E0B020"
+      }
+    }
+  },
+  "w-umbrella-yellow": {
+    "label": "yellow umbrella",
+    "scene": {
+      "object": "umbrellaWord",
+      "tint": "#E9E1D2",
+      "opts": {
+        "colour": "#E0B020"
+      }
+    }
+  },
+  "w-glass": {
+    "label": "glass of water",
+    "scene": {
+      "object": "glassWater",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-plate": {
+    "label": "plate",
+    "scene": {
+      "object": "plate",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-bowl": {
+    "label": "empty bowl",
+    "scene": {
+      "object": "bowlEmpty",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-radio": {
+    "label": "radio",
+    "scene": {
+      "object": "radio",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-calendar": {
+    "label": "calendar",
+    "scene": {
+      "object": "calendarWord",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-couch": {
+    "label": "couch",
+    "scene": {
+      "object": "couchWord",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-table": {
+    "label": "table",
+    "scene": {
+      "object": "table",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-hammer": {
+    "label": "hammer",
+    "scene": {
+      "object": "hammerWord",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-wrench": {
+    "label": "wrench",
+    "scene": {
+      "object": "wrenchWord",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-saw": {
+    "label": "saw",
+    "scene": {
+      "object": "sawWord",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-shovel": {
+    "label": "shovel",
+    "scene": {
+      "object": "shovelWord",
+      "tint": "#E9E1D2",
+      "fill": 400
+    }
+  },
+  "w-door-open": {
+    "label": "open door",
+    "scene": {
+      "object": "door",
+      "tint": "#E9E1D2",
+      "opts": {
+        "open": true
+      }
+    }
+  },
+  "w-box-closed": {
+    "label": "closed box",
+    "scene": {
+      "object": "box",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-box-open": {
+    "label": "open box",
+    "scene": {
+      "object": "box",
+      "tint": "#E9E1D2",
+      "opts": {
+        "open": true
+      }
+    }
+  },
+  "w-book-closed": {
+    "label": "closed book",
+    "scene": {
+      "object": "bookClosed",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-book-open": {
+    "label": "open book",
+    "scene": {
+      "object": "bookOpen",
+      "tint": "#E9E1D2"
+    }
+  },
+  "w-dog-big": {
+    "label": "big dog",
+    "scene": {
+      "object": "sizeSet",
+      "tint": "#E9E1D2",
+      "opts": {
+        "what": "dog",
+        "size": "big"
+      },
+      "fill": 372
+    }
+  },
+  "w-dog-small": {
+    "label": "small dog",
+    "scene": {
+      "object": "sizeSet",
+      "tint": "#E9E1D2",
+      "opts": {
+        "what": "dog",
+        "size": "small"
+      },
+      "fill": 372
+    }
+  },
+  "w-box-big": {
+    "label": "big box",
+    "scene": {
+      "object": "sizeSet",
+      "tint": "#E9E1D2",
+      "opts": {
+        "what": "box",
+        "size": "big"
+      },
+      "fill": 372
+    }
+  },
+  "w-box-small": {
+    "label": "small box",
+    "scene": {
+      "object": "sizeSet",
+      "tint": "#E9E1D2",
+      "opts": {
+        "what": "box",
+        "size": "small"
+      },
+      "fill": 372
+    }
+  },
+  "w-bag-big": {
+    "label": "big bag",
+    "scene": {
+      "object": "sizeSet",
+      "tint": "#E9E1D2",
+      "opts": {
+        "what": "bag",
+        "size": "big"
+      },
+      "fill": 372
+    }
+  },
+  "w-bag-small": {
+    "label": "small bag",
+    "scene": {
+      "object": "sizeSet",
+      "tint": "#E9E1D2",
+      "opts": {
+        "what": "bag",
+        "size": "small"
+      },
+      "fill": 372
+    }
+  },
+  "w-pot": {
+    "label": "pot",
+    "scene": {
+      "object": "pot",
+      "tint": "#E9E1D2"
+    }
   }
 }

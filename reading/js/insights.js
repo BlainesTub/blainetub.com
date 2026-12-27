@@ -2,12 +2,19 @@ import { dataKey } from './settings.js';
 // Turns the local stats into the capability map (docs/difficulty.md, "Reached").
 // Only first answers count: practice answers and events (ratings, re-reads, skips)
 // are kept apart. Listen is never counted against him.
-import { STORIES } from './content.js';
+import { STORIES, EVERYDAY } from './content.js';
 import { loadStats } from './stats.js';
 
 const REACHED_KEY = () => dataKey('reached:v1');
 const NOT_PICTURABLE = new Set([9, 16, 18]);
-export const REACH = { minItems: 10, minStories: 2, accuracy: 0.8 };   // therapist to confirm
+// Owner 2026-12-27 (D-283): nothing is marked reached until 100% right, counted over the latest
+// `window` first tries, so one old slip never blocks a step for good.
+export const REACH = { minItems: 10, minStories: 2, accuracy: 1, window: 10 };
+// True when the latest REACH.window marks (true = right first try, oldest first) meet the bar.
+export const meetsBar = marks => {
+  const last = marks.slice(-REACH.window);
+  return last.length > 0 && last.filter(Boolean).length / last.length >= REACH.accuracy;
+};
 
 // Sentence id -> { step, story }; question id -> question (with its story).
 function contentIndex() {
@@ -38,7 +45,8 @@ export function insights(all = loadStats()) {
 
   // Reading steps: picture tasks (the sentence's step) and Q1/Q2 questions (hardest source step).
   const steps = {};
-  for (let n = 1; n <= TOP; n++) steps[n] = { n, items: 0, right: 0, stories: new Set() };
+  for (let n = 1; n <= TOP; n++) steps[n] = { n, items: 0, right: 0, marks: [], stories: new Set() };
+  const seq = [];   // { step, right } in answer order, for the pooled bar
   for (const r of answers) {
     let step = null;
     // A picture cannot show tense or modality: picture tasks on step 9 / 16 / 18 sentences (past, might,
@@ -54,24 +62,27 @@ export function insights(all = loadStats()) {
     if (!step || !steps[step]) continue;
     steps[step].items++;
     if (r.firstTry) steps[step].right++;
+    steps[step].marks.push(!!r.firstTry);
+    seq.push({ step, right: !!r.firstTry });
     steps[step].stories.add(r.story);
   }
   // Reached (adapted for sparse data: a story has few sentences at each step):
-  // step k is reached when its own items are mostly right (>= 3 items, >= 80%) and,
-  // pooling steps 1..k, there are >= 10 items from >= 2 stories at >= 80%.
+  // step k is reached when its own latest items meet the bar (>= 3 items) and, pooling
+  // steps 1..k, there are >= 10 items from >= 2 stories whose latest 10 meet the bar.
+  // The bar is REACH.accuracy (100%, owner 2026-12-27) over the latest REACH.window answers.
   // Reaching a step also marks the steps below it. Once reached, always reached.
   const reached = loadReached();
   const pool = { items: 0, right: 0, stories: new Set() };
   for (let n = 1; n <= TOP; n++) {
     const s = steps[n];
     pool.items += s.items; pool.right += s.right; s.stories.forEach(x => pool.stories.add(x));
-    const own = s.items >= 3 && s.right / s.items >= REACH.accuracy;
+    const own = s.items >= 3 && meetsBar(s.marks);
     const pooled = pool.items >= REACH.minItems && pool.stories.size >= REACH.minStories &&
-      pool.right / pool.items >= REACH.accuracy;
-    // Lower steps come along unless he clearly struggles there (>= 3 items under 80%).
+      meetsBar(seq.filter(x => x.step <= n).map(x => x.right));
+    // Lower steps come along unless he clearly struggles there (>= 3 items, latest under the bar).
     if (own && pooled) for (let m = 1; m <= n; m++) {
       const low = steps[m];
-      if (m === n || low.items < 3 || low.right / low.items >= REACH.accuracy) reached.add(m);
+      if (m === n || low.items < 3 || meetsBar(low.marks)) reached.add(m);
     }
   }
   saveReached(reached);
@@ -114,7 +125,7 @@ export function insights(all = loadStats()) {
     if (!r.story) continue;
     if (!seen.has(r.story)) {
       const st = STORIES.find(s => s.id === r.story);
-      seen.set(r.story, { id: r.story, title: st?.title || r.story, maxStep: st?.steps?.max || 0, items: 0, right: 0 });
+      seen.set(r.story, { id: r.story, title: st?.title || EVERYDAY.find(d => d.id === r.story)?.title || r.story, maxStep: st?.steps?.max || 0, items: 0, right: 0 });
       byStory.push(seen.get(r.story));
     }
     const s = seen.get(r.story);

@@ -1,55 +1,675 @@
 [
   {
-    "id": 1,
-    "name": "Single words",
+    "id": "w1",
+    "name": "Things",
+    "row": "words",
     "items": [
       {
         "id": "l1-01",
         "text": "cat",
-        "scene": ["cat"],
-        "distractors": [["dog"], ["bird"], ["house"]]
+        "scene": [
+          "cat"
+        ],
+        "distractors": [
+          [
+            "dog"
+          ],
+          [
+            "bird"
+          ],
+          [
+            "fish"
+          ]
+        ]
       },
       {
         "id": "l1-02",
         "text": "apple",
-        "scene": ["apple"],
-        "distractors": [["banana"], ["bread"], ["tree"]]
+        "scene": [
+          "apple"
+        ],
+        "distractors": [
+          [
+            "banana"
+          ],
+          [
+            "bread"
+          ],
+          [
+            "tree"
+          ]
+        ]
       },
       {
         "id": "l1-03",
         "text": "house",
-        "scene": ["house"],
-        "distractors": [["car"], ["fish"], ["tree"]]
+        "scene": [
+          "house"
+        ],
+        "distractors": [
+          [
+            "door"
+          ],
+          [
+            "tree"
+          ],
+          [
+            "car"
+          ]
+        ]
       },
       {
         "id": "l1-04",
         "text": "key",
-        "scene": ["key"],
-        "distractors": [["umbrella"], ["clock"], ["glasses"]]
+        "scene": [
+          "key"
+        ],
+        "distractors": [
+          [
+            "door"
+          ],
+          [
+            "glasses"
+          ],
+          [
+            "umbrella"
+          ]
+        ]
       },
       {
         "id": "l1-05",
         "text": "umbrella",
-        "scene": ["umbrella"],
-        "distractors": [["chair"], ["key"], ["lamp"]]
+        "scene": [
+          "umbrella"
+        ],
+        "distractors": [
+          [
+            "key"
+          ],
+          [
+            "glasses"
+          ],
+          [
+            "lamp"
+          ]
+        ]
       },
       {
         "id": "l1-06",
         "text": "bus",
-        "scene": ["bus"],
-        "distractors": [["car"], ["bicycle"], ["house"]]
+        "scene": [
+          "bus"
+        ],
+        "distractors": [
+          [
+            "car"
+          ],
+          [
+            "bicycle"
+          ],
+          [
+            "w-truck-blue"
+          ]
+        ]
       },
       {
         "id": "l1-07",
         "text": "clock",
-        "scene": ["clock"],
-        "distractors": [["lamp"], ["glasses"], ["bicycle"]]
+        "scene": [
+          "clock"
+        ],
+        "distractors": [
+          [
+            "lamp"
+          ],
+          [
+            "w-radio"
+          ],
+          [
+            "w-calendar"
+          ]
+        ]
       },
       {
         "id": "l1-08",
         "text": "dog",
-        "scene": ["dog"],
-        "distractors": [["cat"], ["bird"], ["fish"]]
+        "scene": [
+          "dog"
+        ],
+        "distractors": [
+          [
+            "cat"
+          ],
+          [
+            "bird"
+          ],
+          [
+            "fish"
+          ]
+        ]
+      },
+      {
+        "id": "w1-09",
+        "text": "cup",
+        "scene": [
+          "w-cup-blue"
+        ],
+        "distractors": [
+          [
+            "w-pot"
+          ],
+          [
+            "w-plate"
+          ],
+          [
+            "w-bowl"
+          ]
+        ]
+      },
+      {
+        "id": "w1-10",
+        "text": "chair",
+        "scene": [
+          "chair"
+        ],
+        "distractors": [
+          [
+            "w-couch"
+          ],
+          [
+            "w-table"
+          ],
+          [
+            "lamp"
+          ]
+        ]
+      },
+      {
+        "id": "w1-11",
+        "text": "hammer",
+        "scene": [
+          "w-hammer"
+        ],
+        "distractors": [
+          [
+            "w-wrench"
+          ],
+          [
+            "w-saw"
+          ],
+          [
+            "w-shovel"
+          ]
+        ]
+      },
+      {
+        "id": "w1-12",
+        "text": "car",
+        "scene": [
+          "car"
+        ],
+        "distractors": [
+          [
+            "bus"
+          ],
+          [
+            "bicycle"
+          ],
+          [
+            "house"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2",
+    "name": "Actions",
+    "row": "words",
+    "items": [
+      {
+        "id": "w2-01",
+        "text": "drink",
+        "scene": [
+          "drink"
+        ],
+        "distractors": [
+          [
+            "cook"
+          ],
+          [
+            "wash_hands"
+          ],
+          [
+            "feed_dog"
+          ]
+        ]
+      },
+      {
+        "id": "w2-02",
+        "text": "eat",
+        "scene": [
+          "eat"
+        ],
+        "distractors": [
+          [
+            "cook"
+          ],
+          [
+            "feed_dog"
+          ],
+          [
+            "wash_hands"
+          ]
+        ]
+      },
+      {
+        "id": "w2-03",
+        "text": "read",
+        "scene": [
+          "read"
+        ],
+        "distractors": [
+          [
+            "write"
+          ],
+          [
+            "sit"
+          ],
+          [
+            "sleep"
+          ]
+        ]
+      },
+      {
+        "id": "w2-04",
+        "text": "write",
+        "scene": [
+          "write"
+        ],
+        "distractors": [
+          [
+            "read"
+          ],
+          [
+            "drive"
+          ],
+          [
+            "cook"
+          ]
+        ]
+      },
+      {
+        "id": "w2-05",
+        "text": "cook",
+        "scene": [
+          "cook"
+        ],
+        "distractors": [
+          [
+            "eat"
+          ],
+          [
+            "wash_hands"
+          ],
+          [
+            "iron"
+          ]
+        ]
+      },
+      {
+        "id": "w2-06",
+        "text": "iron",
+        "scene": [
+          "iron"
+        ],
+        "distractors": [
+          [
+            "vacuum"
+          ],
+          [
+            "cook"
+          ],
+          [
+            "knit"
+          ]
+        ]
+      },
+      {
+        "id": "w2-07",
+        "text": "vacuum",
+        "scene": [
+          "vacuum"
+        ],
+        "distractors": [
+          [
+            "iron"
+          ],
+          [
+            "water_plants"
+          ],
+          [
+            "cook"
+          ]
+        ]
+      },
+      {
+        "id": "w2-08",
+        "text": "drive",
+        "scene": [
+          "drive"
+        ],
+        "distractors": [
+          [
+            "walk"
+          ],
+          [
+            "ride_bike"
+          ],
+          [
+            "sit"
+          ]
+        ]
+      },
+      {
+        "id": "w2-09",
+        "text": "walk the dog",
+        "scene": [
+          "walk_dog"
+        ],
+        "distractors": [
+          [
+            "walk"
+          ],
+          [
+            "feed_dog"
+          ],
+          [
+            "ride_bike"
+          ]
+        ],
+        "nearMiss": [
+          [
+            "walk"
+          ]
+        ]
+      },
+      {
+        "id": "w2-10",
+        "text": "feed the dog",
+        "scene": [
+          "feed_dog"
+        ],
+        "distractors": [
+          [
+            "walk_dog"
+          ],
+          [
+            "cook"
+          ],
+          [
+            "water_plants"
+          ]
+        ]
+      },
+      {
+        "id": "w2-11",
+        "text": "water the plants",
+        "scene": [
+          "water_plants"
+        ],
+        "distractors": [
+          [
+            "wash_hands"
+          ],
+          [
+            "feed_dog"
+          ],
+          [
+            "vacuum"
+          ]
+        ]
+      },
+      {
+        "id": "w2-12",
+        "text": "sleep",
+        "scene": [
+          "sleep"
+        ],
+        "distractors": [
+          [
+            "sit"
+          ],
+          [
+            "read"
+          ],
+          [
+            "walk_dog"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3",
+    "name": "Describing",
+    "row": "words",
+    "items": [
+      {
+        "id": "w3-01",
+        "text": "red car",
+        "scene": [
+          "car"
+        ],
+        "distractors": [
+          [
+            "w-car-blue"
+          ],
+          [
+            "w-car-yellow"
+          ],
+          [
+            "w-cup-red"
+          ]
+        ]
+      },
+      {
+        "id": "w3-02",
+        "text": "blue truck",
+        "scene": [
+          "w-truck-blue"
+        ],
+        "distractors": [
+          [
+            "w-truck-red"
+          ],
+          [
+            "w-truck-yellow"
+          ],
+          [
+            "w-car-blue"
+          ]
+        ]
+      },
+      {
+        "id": "w3-03",
+        "text": "yellow car",
+        "scene": [
+          "w-car-yellow"
+        ],
+        "distractors": [
+          [
+            "car"
+          ],
+          [
+            "w-car-blue"
+          ],
+          [
+            "w-umbrella-yellow"
+          ]
+        ]
+      },
+      {
+        "id": "w3-04",
+        "text": "blue cup",
+        "scene": [
+          "w-cup-blue"
+        ],
+        "distractors": [
+          [
+            "w-cup-red"
+          ],
+          [
+            "w-cup-yellow"
+          ],
+          [
+            "w-umbrella-blue"
+          ]
+        ]
+      },
+      {
+        "id": "w3-05",
+        "text": "yellow umbrella",
+        "scene": [
+          "w-umbrella-yellow"
+        ],
+        "distractors": [
+          [
+            "umbrella"
+          ],
+          [
+            "w-umbrella-blue"
+          ],
+          [
+            "w-cup-yellow"
+          ]
+        ]
+      },
+      {
+        "id": "w3-06",
+        "text": "red cup",
+        "scene": [
+          "w-cup-red"
+        ],
+        "distractors": [
+          [
+            "w-cup-blue"
+          ],
+          [
+            "w-cup-yellow"
+          ],
+          [
+            "umbrella"
+          ]
+        ]
+      },
+      {
+        "id": "w3-07",
+        "text": "open door",
+        "scene": [
+          "w-door-open"
+        ],
+        "distractors": [
+          [
+            "door"
+          ],
+          [
+            "w-box-open"
+          ],
+          [
+            "w-book-open"
+          ]
+        ]
+      },
+      {
+        "id": "w3-08",
+        "text": "closed box",
+        "scene": [
+          "w-box-closed"
+        ],
+        "distractors": [
+          [
+            "w-box-open"
+          ],
+          [
+            "door"
+          ],
+          [
+            "w-book-closed"
+          ]
+        ]
+      },
+      {
+        "id": "w3-09",
+        "text": "open book",
+        "scene": [
+          "w-book-open"
+        ],
+        "distractors": [
+          [
+            "w-book-closed"
+          ],
+          [
+            "w-door-open"
+          ],
+          [
+            "w-box-open"
+          ]
+        ]
+      },
+      {
+        "id": "w3-10",
+        "text": "big dog",
+        "scene": [
+          "w-dog-big"
+        ],
+        "distractors": [
+          [
+            "w-dog-small"
+          ],
+          [
+            "w-box-big"
+          ],
+          [
+            "w-bag-big"
+          ]
+        ]
+      },
+      {
+        "id": "w3-11",
+        "text": "small bag",
+        "scene": [
+          "w-bag-small"
+        ],
+        "distractors": [
+          [
+            "w-bag-big"
+          ],
+          [
+            "w-dog-small"
+          ],
+          [
+            "w-box-small"
+          ]
+        ]
+      },
+      {
+        "id": "w3-12",
+        "text": "big box",
+        "scene": [
+          "w-box-big"
+        ],
+        "distractors": [
+          [
+            "w-box-small"
+          ],
+          [
+            "w-dog-big"
+          ],
+          [
+            "w-bag-big"
+          ]
+        ]
       }
     ]
   },
@@ -60,45 +680,133 @@
       {
         "id": "l2-01",
         "text": "I drink.",
-        "scene": ["drink"],
-        "distractors": [["knit"], ["water_plants"], ["sleep"]]
+        "scene": [
+          "drink"
+        ],
+        "distractors": [
+          [
+            "knit"
+          ],
+          [
+            "water_plants"
+          ],
+          [
+            "sleep"
+          ]
+        ]
       },
       {
         "id": "l2-02",
         "text": "I read a book.",
-        "scene": ["read"],
-        "distractors": [["write"], ["cook"], ["drink"]]
+        "scene": [
+          "read"
+        ],
+        "distractors": [
+          [
+            "write"
+          ],
+          [
+            "cook"
+          ],
+          [
+            "drink"
+          ]
+        ]
       },
       {
         "id": "l2-03",
         "text": "I walk the dog.",
-        "scene": ["walk_dog"],
-        "distractors": [["walk"], ["ride_bike"], ["drive"]],
-        "nearMiss": [["walk"]]
+        "scene": [
+          "walk_dog"
+        ],
+        "distractors": [
+          [
+            "walk"
+          ],
+          [
+            "ride_bike"
+          ],
+          [
+            "drive"
+          ]
+        ],
+        "nearMiss": [
+          [
+            "walk"
+          ]
+        ]
       },
       {
         "id": "l2-04",
         "text": "I cook dinner.",
-        "scene": ["cook"],
-        "distractors": [["eat"], ["wash_hands"], ["read"]]
+        "scene": [
+          "cook"
+        ],
+        "distractors": [
+          [
+            "eat"
+          ],
+          [
+            "wash_hands"
+          ],
+          [
+            "read"
+          ]
+        ]
       },
       {
         "id": "l2-05",
         "text": "I wash my hands.",
-        "scene": ["wash_hands"],
-        "distractors": [["write"], ["sleep"], ["cook"]]
+        "scene": [
+          "wash_hands"
+        ],
+        "distractors": [
+          [
+            "write"
+          ],
+          [
+            "sleep"
+          ],
+          [
+            "cook"
+          ]
+        ]
       },
       {
         "id": "l2-06",
         "text": "I sit on a chair.",
-        "scene": ["sit"],
-        "distractors": [["walk"], ["sleep"], ["cook"]]
+        "scene": [
+          "sit"
+        ],
+        "distractors": [
+          [
+            "walk"
+          ],
+          [
+            "sleep"
+          ],
+          [
+            "cook"
+          ]
+        ]
       },
       {
         "id": "l2-07",
         "text": "I drive.",
-        "scene": ["drive"],
-        "distractors": [["walk"], ["ride_bike"], ["sit"]]
+        "scene": [
+          "drive"
+        ],
+        "distractors": [
+          [
+            "walk"
+          ],
+          [
+            "ride_bike"
+          ],
+          [
+            "sit"
+          ]
+        ]
       }
     ]
   },
@@ -109,14 +817,38 @@
       {
         "id": "l3-01",
         "text": "She wears a red hat and walks her dog.",
-        "scene": ["woman_redhat_walkdog"],
-        "distractors": [["woman_bluehat_walkdog"], ["woman_redhat_sitdog"], ["woman_walkdog_doghat"]]
+        "scene": [
+          "woman_redhat_walkdog"
+        ],
+        "distractors": [
+          [
+            "woman_bluehat_walkdog"
+          ],
+          [
+            "woman_redhat_sitdog"
+          ],
+          [
+            "woman_walkdog_doghat"
+          ]
+        ]
       },
       {
         "id": "l3-02",
         "text": "He wears a blue hat and walks his dog.",
-        "scene": ["man_bluehat_walkdog"],
-        "distractors": [["man_redhat_walkdog"], ["woman_bluehat_walkdog"], ["man_walkdog_doghat"]]
+        "scene": [
+          "man_bluehat_walkdog"
+        ],
+        "distractors": [
+          [
+            "man_redhat_walkdog"
+          ],
+          [
+            "woman_bluehat_walkdog"
+          ],
+          [
+            "man_walkdog_doghat"
+          ]
+        ]
       }
     ]
   }

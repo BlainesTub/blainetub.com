@@ -144,9 +144,16 @@ function bus() {
   return s;
 }
 
-function door() {
+function door(o = {}) {
   const WOOD = '#8F5B3A', FRAME = '#E6D3B3';
   let s = facet([[-92, 0], [-92, -330], [92, -330], [92, 0]], FRAME, 6.4, 1);
+  if (o.open) {        // swung open away from us: dark gap in the frame, the panel hinged on the left at an angle
+    s += facet([[-74, 0], [-74, -312], [74, -312], [74, 0]], '#23232B', 6.4, 2);
+    s += facet([[-74, 0], [-74, -312], [-6, -272], [-6, -34]], WOOD, 6.4, 3);
+    s += facet([[-62, -50], [-62, -250], [-22, -232], [-22, -66]], '#A66D48', 4.4, 4);
+    s += disc(-18, -150, 9, '#F0C94A', 4.4);
+    return s;
+  }
   s += facet([[-74, 0], [-74, -312], [74, -312], [74, 0]], WOOD, 6.4, 2);
   s += [[-52, -290, 52, -190], [-52, -170, 52, -64]].map(([a, b, c, d], i) => facet([[a, b], [c, b], [c, d], [a, d]], '#A66D48', 5, i + 3)).join('');
   s += disc(48, -150, 11, '#F0C94A', 5) + ln([[40, -126], [56, -126]], 5, { colour: '#D6AC2E' });
@@ -325,7 +332,8 @@ function knitting() {        // two needles crossing over a teal knitted piece, 
   s += disc(120, 56, 34, TEAL, 6) + arc('M92,42 q28,-10 56,0 M88,60 q32,-10 64,2', 3.6, '#1F6C6B') + arc('M56,40 C80,60 90,60 98,60', 4, TEAL);
   return s;
 }
-function bowl() {            // food bowl: bold red, brown kibble heaped in it
+function bowl(o = {}) {      // food bowl: bold red, brown kibble heaped in it (o.empty: deep sides, nothing in it)
+  if (o.empty) return facet([[-80, -96], [80, -96], [56, 0], [-56, 0]], '#D9503F', 6.4, 2) + oval(0, -96, 80, 18, '#7A2A20', 6);
   let s = [[-40, -52], [-10, -66], [20, -58], [44, -48], [-20, -42], [10, -40]].map(([x, y]) => disc(x, y, 14, '#8A5230', 4)).join('');
   return s + facet([[-76, -30], [76, -30], [54, 0], [-54, 0]], '#D9503F', 6.4, 2) + facet([[-82, -36], [82, -36], [82, -24], [-82, -24]], '#F4EEE3', 5, 3);
 }
@@ -437,6 +445,13 @@ function towel() {
 }
 Object.assign(OBJECTS, { forkMouth, foodPlate, soapy, caneHook, caneDown, vanityBack, vanityFront, towel });
 OBJECTS.forkEar = forkMouth;
+function glassMouth(o = {}) {   // fist at the raised hand (0,0); tumbler tipped, rim toward the mouth (left), orange drink
+  const fist = o.skin ? `<rect x="-20" y="-12" width="40" height="34" rx="12" fill="${o.skin}" stroke="${INK}" stroke-width="4.4"/>` : '';
+  return `<g transform="rotate(-62) translate(0 34)">` + facet([[-44, -150], [44, -150], [34, 0], [-34, 0]], GLASSC, 6.4, 1) +
+    fillD(D([[-39, -110], [39, -110], [30, -6], [-30, -6]]) + 'Z', F('#F5961A'), { flat: true }) + ln([[-39, -110], [39, -110]], 4.4, { colour: "#B25E00" }) + '</g>' + fist;
+}
+OBJECTS.glassMouth = glassMouth;
+HELD.glassMouth = "translate(-10 8) scale(0.95)";
 Object.assign(HELD, { forkMouth: 'translate(-22 34) scale(1.3)', soapy: 'translate(14 -2) scale(1.1)' });
 BACKGROUNDS.bathroom = ([x0, y0, x1, y1]) => {
   const w = x1 - x0;

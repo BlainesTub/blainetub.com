@@ -817,23 +817,69 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
   0% { box-shadow: 0 0 0 0 rgba(47, 93, 98, .45); border-color: var(--primary); }
   100% { box-shadow: 0 0 0 16px rgba(47, 93, 98, 0); border-color: var(--divider); } }
 
-/* ---------- story grid (owner 2026-12-24; sketch: prototypes/grid/) ---------- */
-.story-grid { width: 100%; max-width: 1080px; display: grid; grid-template-columns: 2.2rem repeat(3, minmax(0, 1fr));
+/* ---------- Home as levels (M3a: D-277, D-279, D-280; sketch review-out/levels-sketch/frame-D-soft.png) ---------- */
+.level-grid { width: 100%; max-width: 1180px; display: grid; grid-template-columns: 13rem repeat(3, minmax(0, 1fr));
   gap: 14px; align-items: stretch; }
-.grid-col-head { text-align: center; color: var(--muted); font-size: 1.05rem; align-self: end; }
-.grid-col-head b { display: block; color: var(--ink); font-size: 1.15rem; }
-.grid-row-head { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; align-self: center;
-  color: var(--muted); font-size: 1rem; font-weight: 600; }
-.grid-arrow { text-align: right; color: var(--muted); font-size: 1rem; }
-.story-grid > * { grid-row: var(--r); grid-column: var(--c); position: relative; z-index: 1; }
-/* shelves step 1 (owner 2026-12-26): a teal band per row (deeper going down) with a shelf line under it,
-   an amber rule over each column head (deeper going right), the same colours as the difficulty marks */
-.story-grid > .grid-band { z-index: 0; margin: -7px -8px; border-radius: 14px;
-  border-bottom: 3px solid rgba(47, 93, 98, .22); }
-.grid-band.b1 { background: rgba(47, 93, 98, .04); } .grid-band.b2 { background: rgba(47, 93, 98, .08); }
-.grid-band.b3 { background: rgba(47, 93, 98, .13); }
-.grid-col-head { border-top: 5px solid; padding-top: 8px; border-radius: 3px; }
-.grid-col-head.c1 { border-color: #EBCB85; } .grid-col-head.c2 { border-color: #D9A441; } .grid-col-head.c3 { border-color: #A86F1F; }
+.level-grid > * { grid-row: var(--r); grid-column: var(--c); min-width: 0; text-align: left; }
+.level-grid > .level-arrow { text-align: center; font-weight: 700; color: #7A5410; border-radius: 10px; padding: 6px 12px;
+  background: linear-gradient(90deg, #FFF6E3, #F6DDA9); }
+.level-col-head { background: #FFF8EA; border-top: 5px solid #E2B04F; border-radius: 6px; padding: 8px 12px;
+  display: flex; flex-direction: column; color: var(--muted); font-size: 1rem; line-height: 1.3; }
+.level-col-head b { color: var(--ink); font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+.lc-marks { display: inline-flex; gap: 3px; margin-bottom: 4px; }
+.lc-marks span { width: 13px; height: 13px; border-radius: 3px; background: #EFDCB2; }
+.lc-marks span.on { background: #C88A16; }
+.level-row-head { border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: center;
+  color: var(--muted); font-size: 1rem; line-height: 1.3; }
+.level-row-head b { color: var(--ink); font-size: 1.15rem; margin-bottom: 4px; }
+.level-row-head.row-1 { background: #E6F0EC; } .level-row-head.row-2 { background: #E6EEF5; } .level-row-head.row-3 { background: #EDEBF5; }
+/* the tile: one light colour per row, a touch deeper per column; the number in the row's deep colour */
+.level-tile { --deep: #3E7A68; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 10px; align-items: stretch; padding: 12px; min-height: 180px; border: 2px solid rgba(34,38,43,.08);
+  border-radius: var(--radius-card); font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(34,38,43,.06), 0 4px 14px rgba(34,38,43,.04); }
+.level-tile:hover { border-color: var(--border); }
+.level-tile:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.level-tile.row-1 { --deep: #3E7A68; } .level-tile.row-2 { --deep: #3F6587; } .level-tile.row-3 { --deep: #5D5287; }
+.level-tile.row-1.col-1 { background: #E6F0EC; } .level-tile.row-1.col-2 { background: #DDEBE4; } .level-tile.row-1.col-3 { background: #D0E5DB; }
+.level-tile.row-2.col-1 { background: #E6EEF5; } .level-tile.row-2.col-2 { background: #DAE6F0; } .level-tile.row-2.col-3 { background: #CCDCEA; }
+.level-tile.row-3.col-1 { background: #EDEBF5; } .level-tile.row-3.col-2 { background: #E3DFF0; } .level-tile.row-3.col-3 { background: #D8D2EA; }
+.level-tile.is-here { border: 3px solid var(--deep); box-shadow: 0 0 0 4px rgba(47, 93, 98, .12); }
+.here-tag { position: absolute; top: -13px; left: 18px; background: var(--deep); color: #fff; font-size: .9rem;
+  font-weight: 700; padding: 1px 10px; border-radius: 10px; }
+.level-tile-text { display: flex; flex-direction: column; padding: 4px 0 2px 6px; min-width: 0; }
+.level-num { font-size: 3.4rem; line-height: 1; font-weight: 700; color: var(--deep); }
+.level-name { font-size: 1.2rem; font-weight: 700; margin-top: auto; }
+.level-count { font-size: 1rem; color: var(--muted); }
+.level-dots { display: flex; gap: 5px; margin-top: 10px; }
+.level-dots span { width: 13px; height: 13px; border-radius: 3px; background: rgba(34,38,43,.14); }
+.level-dots span.on { background: var(--deep); }
+.level-pic { display: flex; align-items: center; min-width: 0; }
+.level-pic .picture { width: 100%; aspect-ratio: auto; background: #fff; border-radius: 10px; overflow: hidden;
+  border: 2px solid rgba(255,255,255,.9); }
+.level-pic .picture svg { display: block; width: 100%; height: auto; }
+.level-sub { margin: -8px 0 0; font-size: 1.1rem; }
+.level-mix { display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 2px solid var(--divider);
+  border-radius: 14px; padding: 14px 16px; width: 100%; max-width: 1080px; }
+.level-mix .mix-legend { margin-top: 0; }
+.season-head { margin: 8px 0 -6px; font-size: 1.3rem; }
+.sub-title { text-align: left; margin: 8px 0 0; font-size: 1.3rem; width: 100%; max-width: 1080px; }
+@media (max-width: 1000px) {
+  .level-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .level-grid > * { grid-column: calc(var(--c) - 1); grid-row: calc(var(--r) * 2 - 2); }
+  .level-grid > .level-arrow { grid-row: 1; } .level-grid > .level-col-head { grid-row: 2; }
+  .level-grid > .level-row-head { grid-row: calc(var(--r) * 2 - 3); }
+  .level-row-head { grid-column: 1 / -1 !important; padding: 8px 12px; flex-direction: row; gap: 10px; align-items: baseline; }
+  .level-row-head b { margin: 0; }
+  .level-arrow { grid-column: 1 / -1 !important; }
+  .level-tile { grid-template-columns: 1fr; min-height: 0; }
+  .level-tile-text { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .level-num { font-size: 2.4rem; } .level-name { margin-top: 0; } .level-dots { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .level-grid { grid-template-columns: 1fr; } .level-grid > * { grid-column: 1 !important; grid-row: auto !important; }
+  .level-col-head { display: none; } .level-arrow { display: none; }
+}
 .story-card { background: var(--card); border: 2px solid var(--divider); border-radius: var(--radius-card);
   padding: 14px 16px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 64px;
   font: inherit; color: var(--ink); text-align: left; cursor: pointer; min-width: 0;
@@ -875,14 +921,12 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
   font-size: .95rem; margin-top: -8px; }
 .mix-legend > span { display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 860px) {
-  .story-grid, .longer-row { gap: 10px; }
+  .longer-row { gap: 10px; }
   .story-card { padding: 12px; } .story-card-title { font-size: 1.125rem; }
   .sq { width: 6px; } .mix-row { gap: 4px 5px; } .qd { width: 7px; height: 7px; } .hop .link { width: 3px; } .hop { margin-right: 2px; }
 }
 @media (max-width: 600px) {
-  .story-grid { grid-template-columns: 1fr; } .grid-row-head { writing-mode: horizontal-tb; transform: none; text-align: left; }
-  .story-grid > * { grid-row: auto; grid-column: auto; } .story-grid > .grid-band { display: none; }
-  .grid-col-head, .grid-arrow, .story-grid > span:empty { display: none; } .longer-row { grid-template-columns: 1fr; }
+  .longer-row { grid-template-columns: 1fr; }
 }
 
 /* ---------- difficulty marks during a question (owner: subtle; Settings can hide them) ---------- */
@@ -903,20 +947,7 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 @media (max-width: 860px) { .story-card .cover { width: 48px; } .story-card .cover svg { width: 38px; height: 38px; }
   .story-card-body { padding: 10px 10px 12px; } }
 
-/* ---------- shelves steps 2-3 (owner 2026-12-26; docs/specs/2026-12-25-shelves-and-seasons.md) ---------- */
-.grid-cell { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.grid-cell > .story-card { flex: 1; }
-/* a stack: one or two card edges peek out under the top card (no count in words: owner, quiet screens) */
-.grid-cell.is-stack > .story-card { margin-bottom: 6px;
-  box-shadow: 0 6px 0 -2px var(--card), 0 6px 0 0 var(--divider); }
-.grid-cell.is-stack3 > .story-card { margin-bottom: 12px;
-  box-shadow: 0 6px 0 -2px var(--card), 0 6px 0 0 var(--divider), 0 12px 0 -4px var(--card), 0 12px 0 -2px var(--divider); }
-.shelf-more { align-self: flex-start; }
-.cell-mark { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-size: .95rem; font-weight: 600; }
-.cell-mark .icon { width: 18px; height: 18px; }
-/* ready when you are: a soft dashed outline and one quiet line (Settings → Difficulty marks hides the line) */
-.grid-cell.is-ready > .story-card { border-style: dashed; border-color: var(--primary); }
-.cell-ready { color: var(--muted); font-size: .95rem; }
+/* level page: story cards side by side (was the shelf) */
 .shelf-row { width: 100%; max-width: 1080px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .story-card.is-next { border-color: var(--primary); border-width: 3px; }
 
@@ -924,3 +955,48 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 .story-build .build { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 12px; }
 .story-build .build .build-preview { order: 0; width: min(100%, 44cqh); max-width: 340px; margin: 0 auto; }
 .story-build .build-row { grid-template-columns: 6.5rem repeat(3, max(64px, min(100px, 14cqh))); }
+
+/* ---------- everyday reading (M3a, D-275; js/everyday.js) ---------- */
+.doc-panel { display: flex; align-items: flex-start; justify-content: center; padding: 24px; }
+.doc { --plate: #FFFFFF; --plate-ink: var(--ink); font-size: calc(1.75rem * var(--tz, 1)); line-height: 1.3; max-width: 100%; }
+.doc-lines { display: flex; flex-direction: column; gap: 6px; }
+.doc-line { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 4px 10px; border-radius: 10px; }
+.doc-line .line-listen { flex: none; min-height: 48px; padding: 4px 10px; font-size: 1rem; }
+.doc-text { overflow-wrap: anywhere; }
+.doc-leader { flex: 1; min-width: 24px; border-bottom: 3px dotted rgba(34,38,43,.35); align-self: center; margin-top: .6em; }
+.doc-right { font-weight: 700; white-space: nowrap; }
+.doc-line.source { background: var(--band); }
+.doc-line.is-head { font-weight: 700; letter-spacing: .08em; justify-content: center; }
+.doc-line.size-xl { font-size: 2.2em; font-weight: 800; letter-spacing: .06em; }
+.doc-line.size-lg { font-size: 1.5em; font-weight: 700; }
+/* a sign: a coloured plate with a white rim, the text in its own colour */
+.doc-sign { background: var(--plate); color: var(--plate-ink); border: 6px solid #fff; outline: 2px solid rgba(34,38,43,.25);
+  border-radius: 18px; padding: 22px 26px; text-align: center; box-shadow: 0 6px 18px rgba(34,38,43,.15); }
+.doc-sign .doc-line { justify-content: center; }
+.doc-sign .doc-line.source { background: rgba(255,255,255,.22); outline: 3px solid var(--band); }
+.doc-sign .line-listen { background: rgba(255,255,255,.92); }
+/* a label: a rounded paper label with a printed rule */
+.doc-label { background: var(--plate); color: var(--plate-ink); border-radius: 40px; padding: 22px 30px; text-align: center;
+  border: 3px double rgba(34,38,43,.45); box-shadow: 0 4px 14px rgba(34,38,43,.12); }
+.doc-label .doc-line { justify-content: center; }
+/* a list or a card: paper */
+.doc-list, .doc-card { background: #FFFEFA; border: 2px solid var(--divider); border-radius: 6px; padding: 18px 22px;
+  min-width: min(100%, 520px); box-shadow: 0 6px 18px rgba(34,38,43,.10); }
+.doc-card { border-radius: 14px; border-top: 10px solid var(--plate, var(--primary)); }
+.doc-pic .picture { width: 120px; margin: 0 auto 8px; display: block; }
+/* Home: a row of small cards per band, each with a little copy of the text's look */
+.doc-band { width: 100%; max-width: 1080px; display: flex; flex-direction: column; gap: 10px; }
+.doc-band .band-range { margin-left: 10px; font-size: 1rem; font-weight: 400; color: var(--muted); }
+.doc-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.story-card.doc-tile { flex-direction: row; align-items: stretch; padding: 0; gap: 0; overflow: hidden; border-top: 2px solid var(--divider); border-radius: var(--radius-card); background: var(--card); min-width: 0; box-shadow: 0 1px 2px rgba(34,38,43,.06); background-image: none; }
+.doc-thumb { flex: none; width: 110px; display: grid; place-items: center; font-weight: 800; font-size: .95rem; letter-spacing: .05em;
+  padding: 8px; text-align: center; border-right: 2px solid rgba(34,38,43,.06); }
+.doc-thumb.doc-sign { background: var(--plate); color: var(--plate-ink); border: 0; outline: 0; border-radius: 0; box-shadow: none; padding: 8px; }
+.doc-thumb.doc-list, .doc-thumb.doc-card, .doc-thumb.doc-label { background: #FFFEFA; color: var(--ink); border-radius: 0; box-shadow: none;
+  min-width: 0; padding: 8px; border: 0; border-right: 2px solid rgba(34,38,43,.06); }
+/* the word row (M3a): a card per set with the first word's picture */
+.story-card.word-tile { flex-direction: row; align-items: stretch; padding: 0; gap: 0; overflow: hidden; }
+.word-pic { flex: none; width: 96px; display: grid; place-items: center; border-right: 2px solid rgba(34,38,43,.06); }
+.word-pic .picture { width: 96px; height: 96px; display: block; }
+.word-pic .picture svg { width: 100%; height: 100%; display: block; }
+.word-row { width: 100%; max-width: 1080px; }

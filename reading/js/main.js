@@ -1,17 +1,18 @@
 import { picture } from './picture.js';
 import { objectSVG } from './scenes/index.js';
 import { icon } from './icons.js';
-import { LEVELS, STORIES } from './content.js';
+import { LEVELS, STORIES, ITEMS } from './content.js';
 import { speak, speakSequence, stopSpeaking, speechAvailable } from './speech.js';
 import { recordResult, recordEvent, summarize, loadStats } from './stats.js';
 import { getStoryIndex, setStoryIndex, getStoryDone, markStoryDone, storiesFinished } from './progress.js';
-import { insights, exportData, parseCopy, restoreData, REACH } from './insights.js';
+import { insights, exportData, parseCopy, restoreData, REACH, meetsBar } from './insights.js';
 import { STEPS, stepInfo, anyStepInfo, MINI_STORY, QUESTION_LEVELS, levelInfo } from './info.js';
 import { getSettings, setSetting, isTester, dataKey, PROFILES, TEXT_SIZES, applyTextSize } from './settings.js';
 import { startSync } from './sync.js';
 import { el, button, guardedButton, shuffle, choiceGroup, speakerButton, ensureVisible, placeSpeaker } from './ui.js';
 import { setCheckContext, initCheck, checkHome, checkResults, checkSummary, checkStory } from './assessment.js';
 import { buildTask } from './build.js';
+import { setEverydayContext, everydaySection } from './everyday.js';
 
 const app = document.getElementById('app');
 
@@ -183,7 +184,11 @@ function nextStory(after = null) {
   if (inProgress) return inProgress;
   const start = after ? all.indexOf(after) + 1 : 0;
   const order = [...all.slice(start), ...all.slice(0, start)].filter(s => s !== after);
-  return order.find(s => !getStoryDone(s.id)) || order[0] || null;
+  // A level that went well (cellReached) hands on to the next one: its unread stories wait at the end
+  // of the order (still open on the level page; nothing is locked).
+  const wentWell = s => s.grid && cellReached(STORIES.filter(o => o.grid && o.grid[0] === s.grid[0] && o.grid[1] === s.grid[1]));
+  const unread = order.filter(s => !getStoryDone(s.id));
+  return unread.find(s => !wentWell(s)) || unread[0] || order[0] || null;
 }
 
 function storyButton(story, cls = 'btn-large') {
@@ -226,11 +231,8 @@ function storyGroups() {
 }
 
 // ---------- story grid (owner 2026-12-24) ----------
-// Down: harder sentences (the step mix). Across: harder questions (facts to link).
 // Each card shows its mix: one teal square per sentence, grouped by step (darker = harder,
 // the step number under each group), and one amber mark per question (dots = facts to link).
-const GRID_ROWS = ['Like the flat tire', 'More long sentences', 'New kinds of sentence'];
-const GRID_COLS = [['In the story', 'answers as written'], ['In other words', 'reworded, why from the story'], ['Reading between the lines', 'why, feelings, the big picture']];
 const BENCHMARK = 's5-2';
 const stepShade = n => (n <= 8 ? 'sq-8' : n >= 12 ? 'sq-12' : `sq-${n}`);
 const countBy = (list, f) => list.reduce((m, x) => m.set(f(x), (m.get(f(x)) || 0) + 1), new Map());
@@ -289,38 +291,110 @@ function storyCard(story, cls = '') {
 const topOf = list => list.find(s => storyState(s).started) || list.find(s => !getStoryDone(s.id)) || list[0];
 
 // A cell is reached when its stories are read (2, or all if fewer) and its first tries are mostly right
-// (REACH in insights.js: >= 10 items, >= 80%). Q6 (everyday knowledge) is left out: a right answer
+// (REACH / meetsBar in insights.js: the latest 10 first tries meet the bar, D-283). Q6 (everyday knowledge) is left out: a right answer
 // there says little about the text (brain/clinical/comprehension-questions.md).
 function cellReached(list) {
   if (!list.length) return false;
   const ids = new Set(list.map(s => s.id));
   const recs = loadStats().filter(r => !r.event && !r.practice && ids.has(r.story) && r.level !== 'Q6');
   const read = list.filter(s => getStoryDone(s.id)).length;
-  return read >= Math.min(REACH.minStories, list.length) && recs.length >= REACH.minItems
-    && recs.filter(r => r.firstTry).length / recs.length >= REACH.accuracy;
+  return read >= Math.min(REACH.minStories, list.length) && meetsBar(recs.map(r => !!r.firstTry));   // latest answers (D-283)
 }
 
-// One grid cell: the top story's card; with more stories, card edges peek out behind it and a
-// "More" button opens the shelf (the card itself always opens a story, as everywhere).
-function gridCell(list, { reached = false, ready = false } = {}) {
-  reached = ready = false;   // owner 2026-12-27 (D-260): no check or dashed outline on the grid until the set tiles land
-  if (!list.length) return el('div', { class: 'story-card empty' });
-  const top = topOf(list);
-  const card = storyCard(top, reached ? 'cell-reached' : '');
-  const body = card.querySelector('.story-card-body');
-  if (reached) body.append(el('span', { class: 'cell-mark' }, icon('check'), 'Reached'));
-  if (ready && getSettings().marks !== 'hide') body.append(el('span', { class: 'cell-ready' }, 'Ready when you are'));
-  const kids = [card];
-  if (list.length > 1) kids.push(button('book', 'More here', () => shelfScreen(list), 'btn-small shelf-more'));
-  return el('div', { class: `grid-cell${list.length > 1 ? ' is-stack' : ''}${list.length > 2 ? ' is-stack3' : ''}${ready ? ' is-ready' : ''}` }, ...kids);
+// ---------- Home as levels (M3a, owner D-277, D-279, D-280) ----------
+// Today's 3 x 3 grid becomes 9 levels in reading order: along a row, then down. Each tile is a soft
+// coloured card (one tint per row, a touch deeper per column), a big number and a picture from the level's
+// stories, picked so it differs from the tiles beside and above it. Tapping opens the level page.
+const LEVEL_ROWS = [['Two-part sentences', 'and, but, so, because'], ['Longer two-part sentences', 'more of them in each story'],
+  ['New sentence patterns', 'before / after, "was fixed by", "the man who"']];
+const LEVEL_COLS = [['Easy questions', 'the answer is written in the story'], ['Medium questions', 'link two facts from the story'],
+  ['Hard questions', 'read between the lines: why, feelings']];
+
+function gridLevels() {
+  const cells = STORIES.filter(s => s.grid);
+  const rows = Math.max(0, ...cells.map(s => s.grid[0])), cols = Math.max(0, ...cells.map(s => s.grid[1]));
+  const out = [];
+  for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) {
+    const stories = cells.filter(s => s.grid[0] === r && s.grid[1] === c);
+    if (stories.length) out.push({ n: (r - 1) * cols + c, r, c, stories });
+  }
+  const levelPictures = pickLevelPictures(out);
+  out.forEach(L => { L.picture = levelPictures.get(L); });
+  return out;
+}
+const levelOf = story => story?.grid && gridLevels().find(L => L.stories.includes(story));
+
+// D-279: the place (background) and the main person must differ from the tile to the left and the one above;
+// a candidate is any one-scene picture task of the level's stories. Lowest clash wins, first in story order on ties.
+function pickLevelPictures(levels) {
+  const picked = new Map(), at = new Map();
+  const key = id => { const sc = ITEMS[id].scene; return { bg: sc.bg, who: sc.people?.[0]?.who || null }; };
+  for (const L of levels) {
+    const cands = L.stories.flatMap(s => s.sentences.filter(x => x.task === 'choose' && x.scene?.length === 1
+      && ITEMS[x.scene[0]]?.scene?.people?.length).map(x => x.scene[0]));
+    const near = [at.get(`${L.r},${L.c - 1}`), at.get(`${L.r - 1},${L.c}`)].filter(Boolean).map(key);
+    const clash = id => { const k = key(id); return near.reduce((n, o) => n + (o.bg === k.bg ? 2 : 0) + (o.who === k.who ? 1 : 0), 0); };
+    let best = null;
+    for (const id of cands) if (best === null || clash(id) < clash(best)) best = id;
+    picked.set(L, best); if (best) at.set(`${L.r},${L.c}`, best);
+  }
+  return picked;
 }
 
-// Shelf: every story of one cell, side by side as covers; read ones checked, the next one outlined.
-// The cell's mix shows once on each card (stories of a cell share it).
-function shelfScreen(list) {
-  const top = topOf(list);
-  pageScreen('Stories at this level', button('home', 'Home', homeScreen, 'btn-small'), [
-    el('div', { class: 'shelf-row' }, ...list.map(s => storyCard(s, s === top ? 'is-next' : ''))),
+function levelTile(L, { here = false } = {}) {
+  const read = L.stories.filter(s => getStoryDone(s.id)).length;
+  const pic = L.picture ? picture([L.picture]) : '';
+  if (pic) pic.setAttribute('aria-hidden', 'true');
+  return el('button', { type: 'button', class: `level-tile row-${Math.min(L.r, 3)} col-${Math.min(L.c, 3)}${here ? ' is-here' : ''}`,
+    style: `--r:${L.r + 2};--c:${L.c + 1}`, onclick: () => levelScreen(L),
+    'aria-label': `Level ${L.n}: ${L.stories.length} ${L.stories.length > 1 ? 'stories' : 'story'}, ${read} read${here ? '. You are here' : ''}` },
+    here ? el('span', { class: 'here-tag' }, 'You are here') : '',
+    el('span', { class: 'level-tile-text' },
+      el('span', { class: 'level-num' }, String(L.n)),
+      el('span', { class: 'level-name' }, `Level ${L.n}`),
+      el('span', { class: 'level-count' }, `${L.stories.length} ${L.stories.length > 1 ? 'stories' : 'story'}`),
+      el('span', { class: 'level-dots', 'aria-hidden': 'true' }, ...L.stories.map(s => el('span', { class: getStoryDone(s.id) ? 'on' : '' })))),
+    el('span', { class: 'level-pic' }, pic));
+}
+
+function levelsSection() {
+  const levels = gridLevels();
+  if (!levels.length) return [];
+  // "You are here": the level of the grid story in progress, else the first unread one (older stories may come first).
+  const gridNext = ORDERED().filter(s => s.grid);
+  const hereS = gridNext.find(s => storyState(s).started) || gridNext.find(s => !getStoryDone(s.id));
+  const hereL = levels.find(L => L.stories.includes(hereS));
+  const cols = Math.max(...levels.map(L => L.c)), rows = Math.max(...levels.map(L => L.r));
+  const pos = (node, r, c) => { node.style.setProperty('--r', r); node.style.setProperty('--c', c); return node; };
+  return [
+    el('h2', { class: 'section-title' }, 'Stories'),
+    el('p', { class: 'muted section-note' }, 'Go along each row, then down to the next. Every level is open.'),
+    el('section', { class: 'level-grid', 'aria-label': 'Story levels' },
+      pos(el('div', { class: 'level-arrow' }, 'Questions get harder →'), 1, `2 / span ${cols}`),
+      ...Array.from({ length: cols }, (_, c) => pos(el('div', { class: `level-col-head c${c + 1}` },
+        el('span', { class: 'lc-marks', 'aria-hidden': 'true' }, ...[1, 2, 3].map(n => el('span', { class: n <= c + 1 ? 'on' : '' }))),
+        el('b', {}, LEVEL_COLS[c]?.[0] || `Questions ${c + 1}`), el('span', {}, LEVEL_COLS[c]?.[1] || '')), 2, c + 2)),
+      ...Array.from({ length: rows }, (_, r) => pos(el('div', { class: `level-row-head row-${r + 1}` },
+        el('b', {}, LEVEL_ROWS[r]?.[0] || `Sentences ${r + 1}`), el('span', {}, LEVEL_ROWS[r]?.[1] || '')), r + 3, 1)),
+      ...levels.map(L => levelTile(L, { here: L === hereL }))),
+  ];
+}
+
+// The level page: its stories as cards with covers, read ones ticked, the next one outlined; the level's
+// sentence / question mix once at the top (its stories share it). Grouped by season when stories carry one (M3b).
+function levelScreen(L) {
+  const top = topOf(L.stories);
+  const read = L.stories.filter(s => getStoryDone(s.id)).length;
+  const seasons = [...new Set(L.stories.map(s => s.season || ''))];
+  const group = name => {
+    const list = L.stories.filter(s => (s.season || '') === name);
+    return [name ? el('h3', { class: 'season-head' }, name) : '',
+      el('div', { class: 'shelf-row' }, ...list.map(s => storyCard(s, s === top && !getStoryDone(s.id) ? 'is-next' : '')))];
+  };
+  pageScreen(`Level ${L.n}`, button('home', 'Home', homeScreen, 'btn-small'), [
+    el('p', { class: 'muted level-sub' }, [LEVEL_ROWS[L.r - 1]?.[0], LEVEL_COLS[L.c - 1]?.[0], `${read} of ${L.stories.length} read`].filter(Boolean).join('  ·  ')),
+    el('div', { class: 'level-mix' }, storyMix(L.stories[0]), mixLegend()),
+    ...seasons.flatMap(group),
   ]);
 }
 
@@ -332,35 +406,13 @@ function mixLegend() {
       'one dot per question; Q1 find it → Q7 the big picture, darker is more abstract'));
 }
 
-function storyGridSection() {
-  const cells = STORIES.filter(s => s.grid);
+// Stories outside the levels: the benchmark and the longer reads (listed under "More stories").
+function moreStoriesSection() {
   const bench = STORIES.find(s => s.id === BENCHMARK);
   const longer = STORIES.filter(isLonger);
-  if (!cells.length && !longer.length && !bench) return [];
-  const rows = Math.max(0, ...cells.map(s => s.grid[0])), cols = Math.max(0, ...cells.map(s => s.grid[1]));
-  const at = (r, c) => cells.filter(s => s.grid[0] === r && s.grid[1] === c);   // a cell holds a stack (shelves step 2)
-  const reached = new Set();
-  for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) if (cellReached(at(r, c))) reached.add(`${r},${c}`);
-  // Shelves step 3 (owner 2026-12-26: nothing is ever locked): a reached cell gets a quiet check, the cell
-  // below and the cell to the right a soft outline. A suggestion only; every cell stays open.
-  const ready = (r, c) => !reached.has(`${r},${c}`) && at(r, c).length && (reached.has(`${r - 1},${c}`) || reached.has(`${r},${c - 1}`));
-  // Shelves step 1 (owner 2026-12-26): rows sit on faint teal bands (deeper going down), columns
-  // carry an amber rule (deeper going right). Placement via --r/--c so narrow screens can stack.
-  const at_ = (node, r, c, span) => { node.style.setProperty('--r', r); node.style.setProperty('--c', span || c); return node; };
-  const grid = cells.length ? el('section', { class: 'story-grid', 'aria-label': 'Story grid' },
-    ...Array.from({ length: rows }, (_, r) => at_(el('div', { class: `grid-band b${Math.min(r + 1, 3)}`, 'aria-hidden': 'true' }), r + 2, 0, '1 / -1')),
-    ...Array.from({ length: cols }, (_, c) => at_(el('div', { class: `grid-col-head c${Math.min(c + 1, 3)}` },
-      el('b', {}, GRID_COLS[c]?.[0] || `Questions ${c + 1}`), GRID_COLS[c]?.[1] || ''), 1, c + 2)),
-    ...Array.from({ length: rows }, (_, r) => [
-      at_(el('div', { class: 'grid-row-head' }, GRID_ROWS[r] || `Sentences ${r + 1}`), r + 2, 1),
-      ...Array.from({ length: cols }, (_, c) => at_(gridCell(at(r + 1, c + 1), { reached: reached.has(`${r + 1},${c + 1}`), ready: ready(r + 1, c + 1) }), r + 2, c + 2))]).flat(),
-    at_(el('div', { class: 'grid-arrow' }, 'Harder questions →'), rows + 2, 0, `2 / span ${cols}`)) : '';
   return [
-    el('h2', { class: 'section-title' }, 'The story grid'),
     bench ? el('div', { class: 'grid-bench' }, el('span', { class: 'grid-bench-k' }, 'Just right: the benchmark'), storyCard(bench, 'bench')) : '',
-    grid,
-    mixLegend(),
-    longer.length ? el('h2', { class: 'section-title' }, 'Longer reads') : '',
+    longer.length ? el('h3', { class: 'sub-title' }, 'Longer reads') : '',
     longer.length ? el('p', { class: 'muted section-note' }, 'The same steps, with longer sentences and harder words.') : '',
     longer.length ? el('div', { class: 'longer-row' }, ...longer.map(s => storyCard(s))) : '',
   ];
@@ -400,16 +452,42 @@ function homeScreen() {
     next ? el('div', { class: 'level-list' },
       el('h2', { class: 'section-title' }, st.started ? 'Continue' : 'Next story'),
       storyButton(next, 'btn-large btn-continue')) : '',
-    ...storyGridSection(),
+    ...levelsSection(),
+    ...everydaySection(),
+    ...wordsSection(),
     el('h2', { class: 'section-title' }, 'More stories'),
+    ...moreStoriesSection(),
     ...storyGroups(),
     allStepsGroup(),
     ...legacySection(),
     el('h2', { class: 'section-title' }, 'Sentence practice'),
     el('div', { class: 'level-list' },
-      ...LEVELS.map(level =>
+      ...LEVELS.filter(l => !isWordSet(l)).map(level =>
         button(`#${level.id}`, level.name, () => startLevel(level), 'btn-large'))),
   ]);
+}
+
+// ---------- the word row (M3a): 3 sets of 12 single words and short phrases, each with a picture ----------
+// In levels.json as sets with "row": "words"; they play in the sentence-practice screen (read, then choose a picture).
+const isWordSet = level => level.row === 'words';
+function wordsSection() {
+  const sets = LEVELS.filter(isWordSet);
+  if (!sets.length) return [];
+  return [
+    el('h2', { class: 'section-title' }, 'Words'),
+    el('p', { class: 'muted section-note' }, 'Single words and short phrases, each with a picture.'),
+    el('div', { class: 'doc-row word-row' }, ...sets.map(set => {
+      const done = getStoryDone(`words-${set.id}`);
+      const first = set.items[0];
+      let pic = '';
+      try { pic = picture(first.scene); pic.setAttribute('aria-hidden', 'true'); } catch { pic = ''; }
+      return el('button', { type: 'button', class: `story-card word-tile${done ? ' is-read' : ''}`, onclick: () => startLevel(set) },
+        el('span', { class: 'word-pic' }, pic),
+        el('span', { class: 'story-card-body' },
+          el('span', { class: 'story-card-title' }, set.name, done ? icon('check') : ''),
+          el('span', { class: 'story-card-sub' }, `${set.items.length} words`)));
+    })),
+  ];
 }
 
 // ---------- who is reading (profiles) ----------
@@ -585,7 +663,7 @@ function progressScreen({ details = false } = {}) {
         ...['easy', 'medium', 'hard'].map(k => el('p', { class: 'felt-line' }, icon(k),
           `You said ${FELT[k]}: ${d.felt[k].right} right first try, ${d.felt[k].wrong} not first try.`))),
       el('div', { class: 'p-counts' },
-        ...[[storiesFinished(), 'stories finished'], [d.counts.questions, 'questions answered'],
+        ...[[storiesFinished(id => STORIES.some(s => s.id === id)), 'stories finished'], [d.counts.questions, 'questions answered'],
             [d.counts.pictures, 'pictures chosen']].map(([n, l]) =>
           el('div', { class: 'p-count' }, el('span', { class: 'p-num' }, String(n)), el('span', {}, l)))),
       el('p', { class: 'p-rule' }, `A step is reached at 8 out of 10 right first try. Practice answers (re-reads) are not counted: ${d.counts.practice} so far.`));
@@ -750,7 +828,7 @@ function readScreen(session) {
   show([
     el('div', { class: 'topbar story-top' },
       button('home', 'Home', homeScreen, 'btn-small'),
-      el('h1', { class: 'story-title' }, `Level ${session.level.id}: ${session.level.name}`),
+      el('h1', { class: 'story-title' }, isWordSet(session.level) ? `Words: ${session.level.name}` : `Level ${session.level.id}: ${session.level.name}`),
       el('p', { class: 'story-meta' }, `${session.index + 1} / ${session.queue.length}`)),
     el('div', { class: 'text-panel level-panel' },
       el('div', { class: 'read-row' }, speaker,
@@ -767,9 +845,10 @@ function nextInLevel(session) {
 }
 
 function levelDoneScreen(session) {
+  if (isWordSet(session.level)) markStoryDone(`words-${session.level.id}`);
   frameScreen({
     topButton: button('home', 'Home', homeScreen, 'btn-small'),
-    title: 'Level complete',
+    title: isWordSet(session.level) ? 'Set done' : 'Level complete',
     body: [el('p', { class: 'muted big' }, `You finished “${session.level.name}”.`)],
     right: guardedButton('again', 'Again', () => startLevel(session.level), 'btn-primary'),
   });
@@ -1265,5 +1344,6 @@ function storyEndScreen(story, { afterHarder = false } = {}) {
 applyTextSize();
 startSync();                       // Claude-hosted only: progress mirrored to the artifact's db
 setCheckContext({ show, home: homeScreen });
+setEverydayContext({ show, home: homeScreen, textSizeControl, showNextLater, showRatingLater });
 await initCheck();
 profileScreen();
