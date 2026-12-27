@@ -159,3 +159,30 @@ export function exportData() {
   }
   return { app: 'reading-therapy', exported: new Date().toISOString(), data };
 }
+
+// Read a saved copy back (the file exportData made). Returns { data, exported } or null if
+// the text is not one of our copies. Only our own keys are ever accepted.
+export function parseCopy(text) {
+  let copy;
+  try { copy = JSON.parse(text); } catch { return null; }
+  if (!copy || copy.app !== 'reading-therapy' || typeof copy.data !== 'object' || !copy.data) return null;
+  const keys = Object.keys(copy.data);
+  if (!keys.length || keys.some(k => !k.startsWith('reading-therapy:'))) return null;
+  return { data: copy.data, exported: copy.exported || '' };
+}
+
+// Replace everything the app keeps on this device with the copy. False if storage refused.
+export function restoreData(data) {
+  try {
+    const ours = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith('reading-therapy:')) ours.push(k);
+    }
+    ours.forEach(k => localStorage.removeItem(k));
+    for (const [k, v] of Object.entries(data)) {
+      localStorage.setItem(k, JSON.stringify(v));   // the app stores everything as JSON
+    }
+    return true;
+  } catch { return false; }
+}

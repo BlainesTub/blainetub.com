@@ -1,7 +1,7 @@
 // Small shared UI pieces (used by main.js and assessment.js).
 import { icon } from './icons.js';
 
-export const WRONG_TRIES_BEFORE_REVEAL = 2;   // aphasia expert: then show the answer calmly
+export const WRONG_TRIES_BEFORE_REVEAL = 3;   // owner 2026-12-27 (was 2, aphasia expert): then show the answer calmly
 
 // ---------- helpers ----------
 export function el(tag, attrs = {}, ...children) {

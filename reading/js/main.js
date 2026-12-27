@@ -5,7 +5,7 @@ import { LEVELS, STORIES } from './content.js';
 import { speak, speakSequence, stopSpeaking, speechAvailable } from './speech.js';
 import { recordResult, recordEvent, summarize, loadStats } from './stats.js';
 import { getStoryIndex, setStoryIndex, getStoryDone, markStoryDone, storiesFinished } from './progress.js';
-import { insights, exportData, REACH } from './insights.js';
+import { insights, exportData, parseCopy, restoreData, REACH } from './insights.js';
 import { STEPS, stepInfo, anyStepInfo, MINI_STORY, QUESTION_LEVELS, levelInfo } from './info.js';
 import { getSettings, setSetting, isTester, dataKey, PROFILES, TEXT_SIZES, applyTextSize } from './settings.js';
 import { startSync } from './sync.js';
@@ -468,7 +468,37 @@ function saveCopyScreen({ back }) {
     el('section', { class: 'p-card' },
       el('p', {}, `${answers} answers on this device, for this reader.`),
       el('p', { class: 'muted' }, 'Download the file, or copy the text and paste it into a message to send it.'),
-      el('div', { class: 'copy-actions' }, copy, download), note, box)]);
+      el('div', { class: 'copy-actions' }, copy, download), note, box),
+    restoreCard()]);
+}
+
+// Restore a saved copy: pick the file, see what it holds, then confirm on the page (no popup).
+function restoreCard() {
+  const status = el('div', { 'aria-live': 'polite' });
+  const input = el('input', { type: 'file', accept: '.json,application/json', hidden: '' });
+  input.addEventListener('change', async () => {
+    const file = input.files[0]; input.value = '';
+    if (!file) return;
+    const copy = parseCopy(await file.text());
+    if (!copy) { status.replaceChildren(el('p', {}, 'This file is not a saved copy from this app. Nothing was changed.')); return; }
+    const when = copy.exported ? new Date(copy.exported).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'an unknown day';
+    const stats = copy.data[dataKey('stats:v1')];
+    const answers = Array.isArray(stats) ? stats.filter(r => !r.event).length : 0;
+    const replace = button('check', 'Replace', () => {
+      status.replaceChildren(el('p', {}, restoreData(copy.data)
+        ? 'Restored. The progress from the copy is on this device now.'
+        : 'This device would not save it. Nothing was changed.'));
+    }, 'btn-small btn-primary');
+    const cancel = button('cross', 'Cancel', () => status.replaceChildren(el('p', { class: 'muted' }, 'Nothing was changed.')), 'btn-small');
+    status.replaceChildren(
+      el('p', {}, `Copy from ${when}: ${answers} answers for this reader. Replace the progress on this device with it?`),
+      el('div', { class: 'copy-actions' }, replace, cancel));
+  });
+  return el('section', { class: 'p-card' },
+    el('h2', {}, 'Restore a copy'),
+    el('p', { class: 'muted' }, 'Put progress back from a file saved with Download file, for example on a new device.'),
+    el('div', { class: 'copy-actions' }, button('again', 'Choose file', () => input.click(), 'btn-small')),
+    input, status);
 }
 
 // A long page: topbar + scrolling column (frame layout, content from the top).

@@ -2,6 +2,9 @@
 
 The app and the release check both read these files.
 
+**Editing by script:** keep each file's layout, or the diff becomes the whole file. `scenes.json`: `json.dumps(..., indent=2)`, no newline at the end;
+`items.json`, `lookalikes.json`: `indent=2`; `levels.json`, `stories.json` are laid out by hand: edit them as text.
+
 | File | What it holds |
 |---|---|
 | `items.json` | Every picture: `id → { label, file }`. `label` is what the picture shows (used as alt text and as the expected answer in blind naming). |
