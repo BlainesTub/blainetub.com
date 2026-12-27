@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "name": "Single words",
+    "items": [
+      {
+        "id": "l1-01",
+        "text": "cat",
+        "scene": ["cat"],
+        "distractors": [["dog"], ["bird"], ["house"]]
+      },
+      {
+        "id": "l1-02",
+        "text": "apple",
+        "scene": ["apple"],
+        "distractors": [["banana"], ["bread"], ["tree"]]
+      },
+      {
+        "id": "l1-03",
+        "text": "house",
+        "scene": ["house"],
+        "distractors": [["car"], ["fish"], ["tree"]]
+      },
+      {
+        "id": "l1-04",
+        "text": "key",
+        "scene": ["key"],
+        "distractors": [["umbrella"], ["clock"], ["glasses"]]
+      },
+      {
+        "id": "l1-05",
+        "text": "umbrella",
+        "scene": ["umbrella"],
+        "distractors": [["chair"], ["key"], ["lamp"]]
+      },
+      {
+        "id": "l1-06",
+        "text": "bus",
+        "scene": ["bus"],
+        "distractors": [["car"], ["bicycle"], ["house"]]
+      },
+      {
+        "id": "l1-07",
+        "text": "clock",
+        "scene": ["clock"],
+        "distractors": [["lamp"], ["glasses"], ["bicycle"]]
+      },
+      {
+        "id": "l1-08",
+        "text": "dog",
+        "scene": ["dog"],
+        "distractors": [["cat"], ["bird"], ["fish"]]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Actions",
+    "items": [
+      {
+        "id": "l2-01",
+        "text": "I drink.",
+        "scene": ["drink"],
+        "distractors": [["knit"], ["water_plants"], ["sleep"]]
+      },
+      {
+        "id": "l2-02",
+        "text": "I read a book.",
+        "scene": ["read"],
+        "distractors": [["write"], ["cook"], ["drink"]]
+      },
+      {
+        "id": "l2-03",
+        "text": "I walk the dog.",
+        "scene": ["walk_dog"],
+        "distractors": [["walk"], ["ride_bike"], ["drive"]],
+        "nearMiss": [["walk"]]
+      },
+      {
+        "id": "l2-04",
+        "text": "I cook dinner.",
+        "scene": ["cook"],
+        "distractors": [["eat"], ["wash_hands"], ["read"]]
+      },
+      {
+        "id": "l2-05",
+        "text": "I wash my hands.",
+        "scene": ["wash_hands"],
+        "distractors": [["write"], ["sleep"], ["cook"]]
+      },
+      {
+        "id": "l2-06",
+        "text": "I sit on a chair.",
+        "scene": ["sit"],
+        "distractors": [["walk"], ["sleep"], ["cook"]]
+      },
+      {
+        "id": "l2-07",
+        "text": "I drive.",
+        "scene": ["drive"],
+        "distractors": [["walk"], ["ride_bike"], ["sit"]]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Details",
+    "items": [
+      {
+        "id": "l3-01",
+        "text": "She wears a red hat and walks her dog.",
+        "scene": ["woman_redhat_walkdog"],
+        "distractors": [["woman_bluehat_walkdog"], ["woman_redhat_sitdog"], ["woman_walkdog_doghat"]]
+      },
+      {
+        "id": "l3-02",
+        "text": "He wears a blue hat and walks his dog.",
+        "scene": ["man_bluehat_walkdog"],
+        "distractors": [["man_redhat_walkdog"], ["woman_bluehat_walkdog"], ["man_walkdog_doghat"]]
+      }
+    ]
+  }
+]

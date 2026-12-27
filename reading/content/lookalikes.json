@@ -1,0 +1,47 @@
+[
+  {
+    "a": "water_plants",
+    "b": "dig",
+    "why": "both read as \"gardening\""
+  },
+  {
+    "a": "eat",
+    "b": "drink",
+    "why": "same face, hand to mouth"
+  },
+  {
+    "a": "s5-3-p4-answer",
+    "b": "s5-3-p4-clock",
+    "why": "round wall thermostat and round wall clock look alike at tile size"
+  },
+  {
+    "a": "eat",
+    "b": "write",
+    "why": "same chair and table"
+  },
+  {
+    "a": "read",
+    "b": "knit",
+    "why": "same man seated in the same armchair"
+  },
+  {
+    "a": "rosa_water_plants",
+    "b": "water_plants",
+    "why": "same action, only the person differs"
+  },
+  {
+    "a": "rosa_vacuum",
+    "b": "vacuum",
+    "why": "same action, only the person differs"
+  },
+  {
+    "a": "rosa_cook",
+    "b": "cook",
+    "why": "same action, only the person differs"
+  },
+  {
+    "a": "rosa_iron",
+    "b": "iron",
+    "why": "same action, only the person differs"
+  }
+]

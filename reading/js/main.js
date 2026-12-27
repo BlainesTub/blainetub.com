@@ -1,0 +1,1239 @@
+import { picture } from './picture.js';
+import { objectSVG } from './scenes/index.js';
+import { icon } from './icons.js';
+import { LEVELS, STORIES } from './content.js';
+import { speak, speakSequence, stopSpeaking, speechAvailable } from './speech.js';
+import { recordResult, recordEvent, summarize, loadStats } from './stats.js';
+import { getStoryIndex, setStoryIndex, getStoryDone, markStoryDone, storiesFinished } from './progress.js';
+import { insights, exportData, REACH } from './insights.js';
+import { STEPS, stepInfo, anyStepInfo, MINI_STORY, QUESTION_LEVELS, levelInfo } from './info.js';
+import { getSettings, setSetting, isTester, dataKey, PROFILES, TEXT_SIZES, applyTextSize } from './settings.js';
+import { startSync } from './sync.js';
+import { el, button, guardedButton, shuffle, choiceGroup, speakerButton, ensureVisible, placeSpeaker } from './ui.js';
+import { setCheckContext, initCheck, checkHome, checkResults, checkSummary, checkStory } from './assessment.js';
+import { buildTask } from './build.js';
+
+const app = document.getElementById('app');
+
+// Re-run on resize / rotation / late font load (set by the story screen).
+let reanchor = null;
+const runReanchor = () => reanchor && reanchor();
+window.addEventListener('resize', runReanchor);
+window.addEventListener('orientationchange', runReanchor);
+document.fonts?.ready.then(runReanchor);
+
+// The story text's scroll position, carried from one screen of a story to the next
+// (story <-> inline question <-> settings), so the text never jumps back to the top.
+let carried = { story: null, top: 0 };
+const carriedTop = story => (carried.story === story.id ? carried.top : null);
+
+// Text size − / + (owner: like browser zoom, for the reading text). Same place on
+// every story and question screen, beside Settings. Remembered on this device.
+function textSizeControl() {
+  const at = () => Math.max(0, TEXT_SIZES.indexOf(getSettings().textSize));
+  const minus = button('minus', 'Smaller', () => change(-1), 'btn-small');
+  const plus = button('plus', 'Bigger', () => change(1), 'btn-small');
+  minus.setAttribute('aria-label', 'Smaller text'); plus.setAttribute('aria-label', 'Bigger text');
+  const sync = () => { minus.disabled = at() === 0; plus.disabled = at() === TEXT_SIZES.length - 1; };
+  function change(d) {
+    const i = Math.min(TEXT_SIZES.length - 1, Math.max(0, at() + d));
+    applyTextSize(setSetting('textSize', TEXT_SIZES[i]).textSize);
+    sync();
+    requestAnimationFrame(runReanchor);
+  }
+  sync();
+  return el('div', { class: 'text-size', role: 'group', 'aria-label': 'Text size' }, minus, plus);
+}
+
+function show(nodes, { mode = '' } = {}) {
+  stopSpeaking();
+  const panel = app.querySelector('.text-panel[data-story]');
+  if (panel) carried = { story: panel.dataset.story, top: panel.scrollTop };
+  reanchor = null;
+  app.className = mode ? `app ${mode}` : 'app';
+  app.replaceChildren(...nodes);
+  // Tester mode: a tag on every screen, so tests are never mistaken for his attempts.
+  document.body.classList.toggle('tester-mode', isTester());
+  window.scrollTo(0, 0);
+  // Put keyboard / screen-reader focus on the main text of the new screen.
+  const focusTarget = app.querySelector('[data-focus]');
+  if (focusTarget) focusTarget.focus({ preventScroll: true });
+}
+
+// The standard frame: back/home button top-left, title, content, and the action
+// bar (left and right slots) at the bottom, in the same place on every screen.
+function frameScreen({ topButton, title, body = [], left = '', right = '' }) {
+  show([
+    el('div', { class: 'topbar story-top' }, topButton,
+      el('h1', { class: 'story-title', tabindex: '-1', 'data-focus': '' }, title),
+      el('span', { class: 'topbar-spacer', 'aria-hidden': 'true' })),
+    el('div', { class: 'frame-main' }, ...body),
+    el('div', { class: 'action-bar' },
+      el('div', { class: 'action-slot' }, left), el('div', { class: 'action-slot' }, right)),
+  ], { mode: 'frame-mode' });
+}
+
+const sameScene = (a, b) => a.length === b.length && a.every(i => b.includes(i));
+
+// After an answer: a short pause, then Next appears in the right slot.
+function showNextLater(actions, nextLabel, onNext) {
+  setTimeout(() => {
+    if (!actions.isConnected) return; // user already left this screen
+    const nextBtn = guardedButton('next', nextLabel, onNext, 'btn-primary');
+    actions.replaceChildren(nextBtn);
+    nextBtn.focus();
+  }, 400);
+}
+
+// After a question is answered: three Next buttons that also say how hard it felt.
+// Any of them moves on (no extra tap). Taps are ignored for a moment after they
+// appear, so a fast double tap on the answer can't land on a rating.
+const RATINGS = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']];
+function showRatingLater(actions, onRate) {
+  setTimeout(() => {
+    if (!actions.isConnected) return;
+    const shownAt = Date.now();
+    let fired = false;                       // one rating only, even on a double tap
+    const group = el('div', { class: 'rating', role: 'group', tabindex: '-1',
+      'aria-label': 'How hard was it? Choose one to go on.' },
+      el('span', { class: 'rating-caption', 'aria-hidden': 'true' }, 'How hard was it?'),
+      el('div', { class: 'rating-buttons' }, ...RATINGS.map(([value, label]) =>
+        button(value, label, e => {
+          if (fired || Date.now() - shownAt < 600) return;
+          fired = true;
+          e.currentTarget.classList.add('chosen');
+          setTimeout(() => onRate(value), 150);
+        }, `btn-rating rate-${value}`))));
+    actions.replaceChildren(group);
+    group.focus({ preventScroll: true });
+  }, 400);
+}
+
+
+// ---------- shared picture task ----------
+// 4 picture choices + feedback. Shown at once, or (setting "Pictures: After Ready")
+// only after the reader presses Ready. Records the result in the stats.
+function pictureTask(item, { context, listened, onAnswered, answered = false, practice = false }) {
+  const options = shuffle([
+    { value: item.scene, correct: true },
+    ...item.distractors.map(d => ({ value: d, correct: false })),
+  ]).map(o => ({ ...o, node: picture(o.value) }));
+  const task = { revealed: answered || practice || getSettings().pictures !== 'ready' };
+  const group = choiceGroup(options, {
+    label: 'Pictures. Choose the one that matches.', cls: 'choices', answered,
+    onFinish: r => {
+      recordResult({
+        ...context, itemId: item.id, task: 'picture', ...r, listened: listened(),
+        nearMiss: r.wrongPicks.some(w => (item.nearMiss || []).some(n => sameScene(n, w))),
+      });
+      onAnswered();
+    },
+  });
+  return Object.assign(task, { area: group.area, feedback: group.feedback, isDone: () => group.state.done });
+}
+
+// Build the picture inside a story (M2, D-262): tap one tile per row, then Check. Tap only.
+function storyBuildTask(item, { context, listened, onAnswered, practice = false }) {
+  const task = { revealed: practice || getSettings().pictures !== 'ready' };
+  let b = null;
+  const checkBtn = button('check', 'Check', () => b.check(), 'btn-outline-primary build-check');
+  b = buildTask(item, {
+    onChange: () => { checkBtn.className = `btn ${b.isFilled() ? 'btn-primary' : 'btn-outline-primary'} build-check`; },
+    onFinish: r => {
+      checkBtn.hidden = true;
+      recordResult({ ...context, itemId: item.id, task: 'build', firstTry: r.firstTry, attempts: r.attempts,
+        revealed: r.revealed, wrongPicks: r.wrongPicks, listened: listened() });
+      onAnswered();
+    },
+  });
+  const area = el('div', { class: 'story-build' }, el('div', { class: 'story-build-box' }, b.area), checkBtn);
+  return Object.assign(task, { area, feedback: b.feedback, isDone: b.isDone });
+}
+
+const readPlaceholder = (ready) => el('div', { class: 'placeholder' }, icon('book'),
+  el('span', {}, ready ? 'Read the sentence. Then press Ready.' : 'Read'));
+
+// ---------- home ----------
+// Where a story stands: { at, label (second line), started }.
+function storyState(story) {
+  const total = story.sentences.length;
+  const nq = normalQuestions(story).length;
+  const saved = getStoryIndex(story.id);
+  const at = saved <= total + nq ? saved : 0;  // past `total` = in the questions; total+nq = end screen
+  const done = getStoryDone(story.id);
+  let label = '';
+  if (at === total + nq && at) label = 'All questions done';
+  else if (at >= total) label = getSettings().questions === 'inline' ? 'Questions at the end' : `Questions ${at - total + 1} of ${nq}`;
+  else if (at) label = `Sentence ${at + 1} of ${total}`;
+  else if (done) label = done.count > 1 ? `Read ${done.count} times` : 'Read';
+  return { at, label, started: at > 0, done: Boolean(done) };
+}
+
+// The story to offer next: the one in progress, else the first unread after `after`.
+// Reading order for "Next story": the grid follows the flat tire; "Longer reads" come last.
+const isLonger = s => s.group === 'longer';
+const isLegacy = s => s.group === 'legacy';      // kept for reference (owner: gym stories), listed last
+const gridOrder = s => (s.grid ? s.grid[0] * 100 + s.grid[1] : 0);
+const ORDERED = () => [...STORIES.filter(s => !isLonger(s) && !isLegacy(s) && !s.grid),
+  ...STORIES.filter(s => s.grid).sort((a, b) => gridOrder(a) - gridOrder(b)), ...STORIES.filter(isLonger), ...STORIES.filter(isLegacy)];
+
+function nextStory(after = null) {
+  const all = ORDERED();
+  const inProgress = all.find(s => s !== after && storyState(s).started);
+  if (inProgress) return inProgress;
+  const start = after ? all.indexOf(after) + 1 : 0;
+  const order = [...all.slice(start), ...all.slice(0, start)].filter(s => s !== after);
+  return order.find(s => !getStoryDone(s.id)) || order[0] || null;
+}
+
+function storyButton(story, cls = 'btn-large') {
+  const st = storyState(story);
+  const b = button(st.started ? 'next' : st.done ? 'check' : 'book', story.title,
+    () => storyScreen(story, st.at), `${cls}${st.done && !st.started ? ' is-read' : ''}`);
+  const levelTag = story.steps?.max ? `Up to step ${story.steps.max}` : '';
+  const sub = [levelTag, st.label].filter(Boolean).join('  ·  ');
+  if (sub) b.querySelector('.btn-label').append(el('span', { class: 'btn-sub' }, sub));
+  return b;
+}
+
+// Stories grouped by how hard their sentences get (the highest step they use,
+// see docs/difficulty.md), easiest first. Each group shows a little step bar.
+const STORY_BANDS = [
+  { upTo: 3, name: 'Short sentences' },
+  { upTo: 8, name: 'Everyday sentences' },
+  { upTo: 10, name: 'Longer sentences' },
+  { upTo: Infinity, name: 'Complex sentences' },
+];
+const LADDER_TOP = 10;   // steps shown in the bar (the ladder in js/info.js)
+
+function storyGroups() {
+  const bandOf = s => STORY_BANDS.find(b => (s.steps?.max || 1) <= b.upTo);
+  return STORY_BANDS.map((band, n) => {
+    const stories = STORIES.filter(s => bandOf(s) === band && !s.grid && !isLonger(s) && !isLegacy(s) && s.id !== BENCHMARK);
+    if (!stories.length) return '';
+    const top = Math.max(...stories.map(s => s.steps?.max || 1));
+    const low = n === 0 ? 1 : STORY_BANDS[n - 1].upTo + 1;
+    const range = top > low ? `Steps ${low} to ${top}` : `Step ${top}`;
+    const bar = el('span', { class: 'band-bar', 'aria-hidden': 'true' },
+      ...Array.from({ length: Math.max(LADDER_TOP, top) }, (_, i) =>
+        el('span', { class: i < top ? 'on' : '', style: `height:${8 + i * 2}px` })));
+    const headId = `band-${n}`;
+    return el('section', { class: `story-group band-${n}`, 'aria-labelledby': headId },
+      el('div', { class: 'story-group-head' },
+        el('h3', { id: headId }, band.name, el('span', { class: 'band-range' }, range)), bar),
+      el('div', { class: 'level-list' }, ...stories.map(story => storyButton(story))));
+  });
+}
+
+// ---------- story grid (owner 2026-12-24) ----------
+// Down: harder sentences (the step mix). Across: harder questions (facts to link).
+// Each card shows its mix: one teal square per sentence, grouped by step (darker = harder,
+// the step number under each group), and one amber mark per question (dots = facts to link).
+const GRID_ROWS = ['Like the flat tire', 'More long sentences', 'New kinds of sentence'];
+const GRID_COLS = [['In the story', 'answers as written'], ['In other words', 'reworded, why from the story'], ['Reading between the lines', 'why, feelings, the big picture']];
+const BENCHMARK = 's5-2';
+const stepShade = n => (n <= 8 ? 'sq-8' : n >= 12 ? 'sq-12' : `sq-${n}`);
+const countBy = (list, f) => list.reduce((m, x) => m.set(f(x), (m.get(f(x)) || 0) + 1), new Map());
+// Question abstraction (docs/difficulty.md, Scale B): 4 bands of the levels Q1-Q7.
+const bandOf = lvl => ({ Q1: 1, Q2: 1, Q3: 2, Q4: 2, Q5: 3, Q6: 3, Q7: 4 })[lvl] || 1;
+const qDot = lvl => el('span', { class: `qd a${bandOf(lvl)}` });
+const absMeter = lvl => el('span', { class: 'abs-meter' },
+  ...[1, 2, 3, 4].map(n => el('span', { class: n <= bandOf(lvl) ? `on a${bandOf(lvl)}` : '' })));
+
+function storyMix(story) {
+  const steps = [...countBy(story.sentences, s => (s.step <= 8 ? 8 : Math.min(s.step, 12)))].sort((a, b) => a[0] - b[0]);
+  const levels = [...countBy(story.questions || [], q => q.level || 'Q1')].sort((a, b) => a[0].localeCompare(b[0]));
+  const stepText = steps.map(([n, c]) => `${c} at step ${n <= 8 ? 'up to 8' : n >= 12 ? '12 or more' : n}`).join(', ');
+  const qText = levels.map(([l, c]) => `${c} at level ${l.slice(1)}`).join(', ');
+  return el('div', { class: 'mix', role: 'img', 'aria-label': `Sentences: ${stepText}. Questions: ${qText}.` },
+    el('div', { class: 'mix-row' }, ...steps.map(([n, c]) => el('span', { class: 'mix-grp' },
+      el('span', { class: 'units' }, ...Array.from({ length: c }, () => el('span', { class: `sq ${stepShade(n)}` }))),
+      el('span', { class: 'mix-n' }, n <= 8 ? '≤8' : n >= 12 ? '12+' : String(n))))),
+    levels.length ? el('div', { class: 'mix-row' }, ...levels.map(([l, c]) => el('span', { class: 'mix-grp' },
+      el('span', { class: 'units' }, ...Array.from({ length: c }, () => qDot(l))),
+      el('span', { class: 'mix-n' }, l)))) : '');
+}
+
+// Cover "spine" on each card (owner 2026-12-24): one object from our own picture library on a
+// soft tint, from the story's "cover": { object, tint } in stories.json.
+function coverSpine(story) {
+  const { object: kind, tint } = story.cover || {};
+  if (!kind) return '';
+  const spine = el('span', { class: 'cover', style: `background:${tint}`, 'aria-hidden': 'true' });
+  try { spine.innerHTML = objectSVG(kind, {}, { colour: true }); } catch { return ''; }
+  requestAnimationFrame(() => {                       // fit the drawing once it is on screen
+    const svgEl = spine.querySelector('svg'); if (!svgEl?.isConnected) return;
+    try {
+      const bb = svgEl.querySelector(':scope > g').getBBox(); if (!bb.width) return;
+      const m = Math.max(bb.width, bb.height) * 0.14, size = Math.max(bb.width, bb.height) + 2 * m;
+      svgEl.setAttribute('viewBox', `${bb.x + bb.width / 2 - size / 2} ${bb.y + bb.height / 2 - size / 2} ${size} ${size}`);
+    } catch { /* not rendered */ }
+  });
+  return spine;
+}
+
+function storyCard(story, cls = '') {
+  const st = storyState(story);
+  const cover = coverSpine(story);
+  const b = el('button', { type: 'button', class: `story-card ${cls}${st.done ? ' is-read' : ''}${cover ? ' has-cover' : ''}`,
+    onclick: () => storyScreen(story, st.at) },
+    cover,
+    el('span', { class: 'story-card-body' },
+      el('span', { class: 'story-card-title' }, story.title, st.done ? icon('check') : ''),
+      st.label ? el('span', { class: 'story-card-sub' }, st.label) : '',
+      storyMix(story)));
+  return b;
+}
+
+// The story a stack offers: the one in progress, else the first unread, else the first.
+const topOf = list => list.find(s => storyState(s).started) || list.find(s => !getStoryDone(s.id)) || list[0];
+
+// A cell is reached when its stories are read (2, or all if fewer) and its first tries are mostly right
+// (REACH in insights.js: >= 10 items, >= 80%). Q6 (everyday knowledge) is left out: a right answer
+// there says little about the text (brain/clinical/comprehension-questions.md).
+function cellReached(list) {
+  if (!list.length) return false;
+  const ids = new Set(list.map(s => s.id));
+  const recs = loadStats().filter(r => !r.event && !r.practice && ids.has(r.story) && r.level !== 'Q6');
+  const read = list.filter(s => getStoryDone(s.id)).length;
+  return read >= Math.min(REACH.minStories, list.length) && recs.length >= REACH.minItems
+    && recs.filter(r => r.firstTry).length / recs.length >= REACH.accuracy;
+}
+
+// One grid cell: the top story's card; with more stories, card edges peek out behind it and a
+// "More" button opens the shelf (the card itself always opens a story, as everywhere).
+function gridCell(list, { reached = false, ready = false } = {}) {
+  reached = ready = false;   // owner 2026-12-27 (D-260): no check or dashed outline on the grid until the set tiles land
+  if (!list.length) return el('div', { class: 'story-card empty' });
+  const top = topOf(list);
+  const card = storyCard(top, reached ? 'cell-reached' : '');
+  const body = card.querySelector('.story-card-body');
+  if (reached) body.append(el('span', { class: 'cell-mark' }, icon('check'), 'Reached'));
+  if (ready && getSettings().marks !== 'hide') body.append(el('span', { class: 'cell-ready' }, 'Ready when you are'));
+  const kids = [card];
+  if (list.length > 1) kids.push(button('book', 'More here', () => shelfScreen(list), 'btn-small shelf-more'));
+  return el('div', { class: `grid-cell${list.length > 1 ? ' is-stack' : ''}${list.length > 2 ? ' is-stack3' : ''}${ready ? ' is-ready' : ''}` }, ...kids);
+}
+
+// Shelf: every story of one cell, side by side as covers; read ones checked, the next one outlined.
+// The cell's mix shows once on each card (stories of a cell share it).
+function shelfScreen(list) {
+  const top = topOf(list);
+  pageScreen('Stories at this level', button('home', 'Home', homeScreen, 'btn-small'), [
+    el('div', { class: 'shelf-row' }, ...list.map(s => storyCard(s, s === top ? 'is-next' : ''))),
+  ]);
+}
+
+function mixLegend() {
+  return el('div', { class: 'mix-legend', 'aria-hidden': 'true' },
+    el('span', {}, el('span', { class: 'units' }, ...[9, 10, 11, 12].map(n => el('span', { class: `sq ${stepShade(n)}` }))),
+      'one square per sentence; the number is its step, darker is harder'),
+    el('span', {}, el('span', { class: 'units' }, ...['Q1', 'Q3', 'Q5', 'Q7'].map(qDot)),
+      'one dot per question; Q1 find it → Q7 the big picture, darker is more abstract'));
+}
+
+function storyGridSection() {
+  const cells = STORIES.filter(s => s.grid);
+  const bench = STORIES.find(s => s.id === BENCHMARK);
+  const longer = STORIES.filter(isLonger);
+  if (!cells.length && !longer.length && !bench) return [];
+  const rows = Math.max(0, ...cells.map(s => s.grid[0])), cols = Math.max(0, ...cells.map(s => s.grid[1]));
+  const at = (r, c) => cells.filter(s => s.grid[0] === r && s.grid[1] === c);   // a cell holds a stack (shelves step 2)
+  const reached = new Set();
+  for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) if (cellReached(at(r, c))) reached.add(`${r},${c}`);
+  // Shelves step 3 (owner 2026-12-26: nothing is ever locked): a reached cell gets a quiet check, the cell
+  // below and the cell to the right a soft outline. A suggestion only; every cell stays open.
+  const ready = (r, c) => !reached.has(`${r},${c}`) && at(r, c).length && (reached.has(`${r - 1},${c}`) || reached.has(`${r},${c - 1}`));
+  // Shelves step 1 (owner 2026-12-26): rows sit on faint teal bands (deeper going down), columns
+  // carry an amber rule (deeper going right). Placement via --r/--c so narrow screens can stack.
+  const at_ = (node, r, c, span) => { node.style.setProperty('--r', r); node.style.setProperty('--c', span || c); return node; };
+  const grid = cells.length ? el('section', { class: 'story-grid', 'aria-label': 'Story grid' },
+    ...Array.from({ length: rows }, (_, r) => at_(el('div', { class: `grid-band b${Math.min(r + 1, 3)}`, 'aria-hidden': 'true' }), r + 2, 0, '1 / -1')),
+    ...Array.from({ length: cols }, (_, c) => at_(el('div', { class: `grid-col-head c${Math.min(c + 1, 3)}` },
+      el('b', {}, GRID_COLS[c]?.[0] || `Questions ${c + 1}`), GRID_COLS[c]?.[1] || ''), 1, c + 2)),
+    ...Array.from({ length: rows }, (_, r) => [
+      at_(el('div', { class: 'grid-row-head' }, GRID_ROWS[r] || `Sentences ${r + 1}`), r + 2, 1),
+      ...Array.from({ length: cols }, (_, c) => at_(gridCell(at(r + 1, c + 1), { reached: reached.has(`${r + 1},${c + 1}`), ready: ready(r + 1, c + 1) }), r + 2, c + 2))]).flat(),
+    at_(el('div', { class: 'grid-arrow' }, 'Harder questions →'), rows + 2, 0, `2 / span ${cols}`)) : '';
+  return [
+    el('h2', { class: 'section-title' }, 'The story grid'),
+    bench ? el('div', { class: 'grid-bench' }, el('span', { class: 'grid-bench-k' }, 'Just right: the benchmark'), storyCard(bench, 'bench')) : '',
+    grid,
+    mixLegend(),
+    longer.length ? el('h2', { class: 'section-title' }, 'Longer reads') : '',
+    longer.length ? el('p', { class: 'muted section-note' }, 'The same steps, with longer sentences and harder words.') : '',
+    longer.length ? el('div', { class: 'longer-row' }, ...longer.map(s => storyCard(s))) : '',
+  ];
+}
+function legacySection() {
+  const old = STORIES.filter(isLegacy);
+  return old.length ? [el('h2', { class: 'section-title' }, 'Legacy'),
+    el('p', { class: 'muted section-note' }, 'Earlier stories, kept for reference.'),
+    el('div', { class: 'longer-row' }, ...old.map(s => storyCard(s)))] : [];
+}
+
+// The all-steps story (js/assessment.js): one story from step 1 to 19, in chapters.
+// His first tries give a reading of where he stands (shown on Progress).
+function allStepsGroup() {
+  const cs = checkStory();
+  if (!cs) return '';
+  const b = button(cs.done ? 'check' : cs.started ? 'next' : 'book', cs.title, checkHome, `btn-large${cs.done ? ' is-read' : ''}`);
+  b.querySelector('.btn-label').append(el('span', { class: 'btn-sub' }, ['Steps 1 to 19', cs.label].filter(Boolean).join('  ·  ')));
+  return el('section', { class: 'story-group band-all', 'aria-labelledby': 'band-all' },
+    el('div', { class: 'story-group-head' },
+      el('h3', { id: 'band-all' }, 'All the steps', el('span', { class: 'band-range' }, 'Easy to hard, in three chapters'))),
+    el('div', { class: 'level-list' }, b));
+}
+
+// ---------- home ----------
+// A big "Continue" card first (the story in progress, or the next unread one),
+// then all stories, then sentence practice.
+function homeScreen() {
+  const next = nextStory();
+  const st = next && storyState(next);
+  show([
+    el('h1', { tabindex: '-1', 'data-focus': '' }, 'Reading Practice'),
+    el('div', { class: 'home-tools' },
+      profileChip(),
+      button('chart', 'Progress', progressScreen, 'btn-small'),
+      button('settings', 'Settings', settingsScreen, 'btn-small')),
+    next ? el('div', { class: 'level-list' },
+      el('h2', { class: 'section-title' }, st.started ? 'Continue' : 'Next story'),
+      storyButton(next, 'btn-large btn-continue')) : '',
+    ...storyGridSection(),
+    el('h2', { class: 'section-title' }, 'More stories'),
+    ...storyGroups(),
+    allStepsGroup(),
+    ...legacySection(),
+    el('h2', { class: 'section-title' }, 'Sentence practice'),
+    el('div', { class: 'level-list' },
+      ...LEVELS.map(level =>
+        button(`#${level.id}`, level.name, () => startLevel(level), 'btn-large'))),
+  ]);
+}
+
+// ---------- who is reading (profiles) ----------
+// Shown at every start (UX): one tap, no password. The last one used is outlined, not
+// pre-chosen. Progress, answers and stats are kept per profile (dataKey); settings are shared.
+const currentProfile = () => PROFILES.find(p => p.id === getSettings().reader) || PROFILES[0];
+function profileBadge(p, cls) {
+  return el('span', { class: cls, style: `background:${p.tint}`, 'aria-hidden': 'true' }, p.name[0]);
+}
+function profileChip() {
+  const p = currentProfile();
+  const b = el('button', { class: 'btn btn-small profile-chip', type: 'button', onclick: () => profileScreen({ fromHome: true }) },
+    profileBadge(p, 'profile-dot'), el('span', { class: 'btn-label' }, p.name));
+  b.setAttribute('aria-label', `${p.name} is reading. Change`);
+  return b;
+}
+function profileScreen({ fromHome = false } = {}) {
+  const last = getSettings().reader;
+  show([
+    fromHome ? el('div', { class: 'home-tools' }, button('home', 'Home', homeScreen, 'btn-small')) : '',
+    el('h1', { tabindex: '-1', 'data-focus': '' }, 'Who is reading?'),
+    el('div', { class: 'profile-cards' }, ...PROFILES.map(p => {
+      const b = el('button', { class: `btn profile-card${p.id === last ? ' last' : ''}`, type: 'button',
+        onclick: () => { setSetting('reader', p.id); homeScreen(); } },
+        profileBadge(p, 'profile-initial'), el('span', { class: 'profile-name' }, p.name),
+        p.note ? el('span', { class: 'profile-note' }, p.note) : '',
+        // "Last time": a small chip, not an outline (an outline looks like the focus ring)
+        p.id === last ? el('span', { class: 'profile-last' }, icon('time'), 'Last time') : '');
+      return b;
+    })),
+  ]);
+}
+
+// ---------- progress ----------
+// Save a copy (for the owner / therapist). Inside the Claude app the page sits in a
+// frame that may block downloads silently, so the data is also shown as text with Copy.
+function saveCopyScreen({ back }) {
+  const json = JSON.stringify(exportData());
+  const name = `reading-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  const box = el('textarea', { class: 'copy-box', readonly: '', rows: '6', 'aria-label': 'Progress data' });
+  box.value = json;
+  const note = el('p', { class: 'muted', 'aria-live': 'polite' }, '');
+  const download = button('save', 'Download file', () => {
+    const a = el('a', { href: URL.createObjectURL(new Blob([json], { type: 'application/json' })), download: name });
+    document.body.append(a); a.click(); a.remove();
+    note.textContent = 'If no file appeared, use Copy instead.';
+  }, 'btn-small');
+  const copy = button('check', 'Copy', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(json); ok = true; } catch { /* blocked in a frame */ }
+    if (!ok) { box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch { /* old browser */ } }
+    note.textContent = ok ? 'Copied. Paste it into a message or a note.' : 'Select the text above and copy it.';
+  }, 'btn-small btn-primary');
+  const answers = (exportData().data[dataKey('stats:v1')] || []).filter(r => !r.event).length;
+  pageScreen('Save a copy', button('back', 'Back', back, 'btn-small'), [
+    el('section', { class: 'p-card' },
+      el('p', {}, `${answers} answers on this device, for this reader.`),
+      el('p', { class: 'muted' }, 'Download the file, or copy the text and paste it into a message to send it.'),
+      el('div', { class: 'copy-actions' }, copy, download), note, box)]);
+}
+
+// A long page: topbar + scrolling column (frame layout, content from the top).
+function pageScreen(title, topButton, body) {
+  show([
+    el('div', { class: 'topbar story-top' }, topButton,
+      el('h1', { class: 'story-title', tabindex: '-1', 'data-focus': '' }, title),
+      el('span', { class: 'topbar-spacer', 'aria-hidden': 'true' })),
+    el('div', { class: 'frame-main page-scroll', tabindex: '0', role: 'region', 'aria-label': title }, ...body),
+  ], { mode: 'frame-mode page-mode' });
+}
+
+const card = (title, info, ...children) => el('section', { class: 'p-card' },
+  el('div', { class: 'p-card-head' }, el('h2', {}, title), info || ''), ...children);
+
+const FELT = { easy: 'Easy', medium: 'Medium', hard: 'Hard', mixed: 'mixed' };
+const srOnly = text => el('span', { class: 'visually-hidden' }, text);
+// Question groups: named by what the question asks, so they don't clash with
+// his own Easy / Medium / Hard ratings.
+const Q_GROUPS = [['Find and check', ['Q1', 'Q2']], ['Connect', ['Q3', 'Q4']], ['Why, and the big picture', ['Q5', 'Q6', 'Q7']]];
+const STATUS_TEXT = { reached: 'reached', working: 'working on', tried: 'tried', 'not-yet': 'not yet' };
+
+// What he can do now, what's next, and how it has gone. All visible to him
+// (owner: "he'll see errors reduce"). No praise words, no streaks; never red;
+// a level, once reached, never goes down. Listen is never shown as a rate.
+// The main view is short; the rest is behind "More details".
+function progressScreen({ details = false } = {}) {
+  navigator.storage?.persist?.();
+  const d = insights();
+  const now = anyStepInfo(d.now);
+  const next = nextStory();
+  const nextSt = next && anyStepInfo(next.steps?.max);
+
+  // 1. The horizon: one plain line, its example, and the next story.
+  const horizon = el('section', { class: 'p-card horizon' },
+    el('p', { class: 'horizon-now' }, `You are on step ${now.n}: ${now.name.toLowerCase()}`),
+    el('p', { class: 'horizon-ex' }, now.ex[0], el('mark', {}, now.ex[1]), now.ex[2]),
+    d.top ? el('p', { class: 'muted' }, `Reached: step ${d.top}.`) : '',
+    next ? el('div', { class: 'horizon-next' },
+      el('span', {}, `Next story: ${next.title}`,
+        nextSt ? el('span', { class: 'btn-sub' }, `Up to step ${nextSt.n}: ${nextSt.name.toLowerCase()}`) : ''),
+      button('next', 'Start', () => storyScreen(next, storyState(next).at), 'btn-small btn-primary')) : '');
+
+  // 2. Reading steps 1-10. Status by shape as well as colour (check = reached).
+  const cells = el('div', { class: 'step-cells', role: 'list', 'aria-label': `Reading steps 1 to ${d.steps.length}` },
+    ...d.steps.map(s => {
+      const score = s.items >= 3 ? `${s.right} of ${s.items}` : s.items ? `${s.items} so far` : '';
+      return el('div', { class: `step-cell ${s.status}`, role: 'listitem' },
+        srOnly(`Step ${s.n}, ${anyStepInfo(s.n).name}: ${STATUS_TEXT[s.status]}${score ? `, ${score} right first try` : ''}.`),
+        el('span', { class: 'step-n', 'aria-hidden': 'true' }, String(s.n)),
+        s.status === 'reached' ? el('span', { class: 'step-mark', 'aria-hidden': 'true' }, icon('check'))
+          : el('span', { class: 'step-score', 'aria-hidden': 'true' }, s.status === 'working' ? 'now' : s.items >= 3 ? `${s.right}/${s.items}` : ''));
+    }));
+  const legend = el('p', { class: 'p-legend', 'aria-hidden': 'true' },
+    el('span', { class: 'swatch reached' }), 'reached', el('span', { class: 'swatch working' }), 'working on',
+    el('span', { class: 'swatch tried' }), 'tried', el('span', { class: 'swatch not-yet' }), 'not yet');
+
+  // 3. Questions by kind; his own rating in its own column ("You said").
+  const qRows = Q_GROUPS.map(([group, lv]) => el('div', { class: 'q-band' },
+    el('span', { class: 'q-band-name' }, group),
+    ...lv.map(l => {
+      const x = d.levels.find(v => v.level === l);
+      return el('div', { class: 'q-row' },
+        el('span', { class: 'q-name' }, levelInfo(l).name),
+        el('span', { class: 'bar', 'aria-hidden': 'true' }, el('span', { class: 'bar-fill', style: `width:${x.pct || 0}%` })),
+        el('span', { class: 'q-score' }, x.items ? `${x.right} of ${x.items} right` : 'not tried'),
+        el('span', { class: 'q-felt' }, ...(x.felt
+          ? [x.felt !== 'mixed' ? icon(x.felt) : '', `You said: ${FELT[x.felt]}`] : [])));
+    })));
+
+  // 4. Details: story by story, how it felt vs how it went, the rule.
+  const detailNodes = [];
+  if (details) {
+    const stories = d.byStory.length
+      ? el('div', { class: 'story-bars' }, ...d.byStory.map(s => el('div', { class: `story-bar${s.harder ? ' harder' : ''}` },
+          el('span', { class: 'story-bar-col', 'aria-hidden': 'true' }, el('span', { class: 'bar-fill', style: `height:${s.pct}%` })),
+          el('span', { class: 'story-bar-label' }, s.title, s.harder ? srOnly(' (a harder story)') : ''),
+          el('span', { class: 'story-bar-pct' }, `${s.right} of ${s.items}`))))
+      : el('p', { class: 'muted' }, 'Finish a story to see it here.');
+    detailNodes.push(
+      card('Right first try, story by story', '', stories,
+        d.byStory.some(s => s.harder) ? el('p', { class: 'p-legend' }, el('span', { class: 'harder-mark', 'aria-hidden': 'true' }, '▲'), 'a harder story started here') : ''),
+      card('What you said, and how it went', '',
+        ...['easy', 'medium', 'hard'].map(k => el('p', { class: 'felt-line' }, icon(k),
+          `You said ${FELT[k]}: ${d.felt[k].right} right first try, ${d.felt[k].wrong} not first try.`))),
+      el('div', { class: 'p-counts' },
+        ...[[storiesFinished(), 'stories finished'], [d.counts.questions, 'questions answered'],
+            [d.counts.pictures, 'pictures chosen']].map(([n, l]) =>
+          el('div', { class: 'p-count' }, el('span', { class: 'p-num' }, String(n)), el('span', {}, l)))),
+      el('p', { class: 'p-rule' }, `A step is reached at 8 out of 10 right first try. Practice answers (re-reads) are not counted: ${d.counts.practice} so far.`));
+  }
+
+  const save = button('save', 'Save a copy', () => saveCopyScreen({ back: () => progressScreen({ details }) }), 'btn-small');
+
+  // The reading check (a benchmark of steps 1-19), when one was done.
+  const chk = checkSummary();
+  const list = st => chk.res.filter(r => r.status === st).map(r => r.step);
+  const checkCard = chk ? card('Elm Street story: first tries', button('chart', 'How it went', () => checkResults({ back: () => progressScreen() }), 'btn-small'),
+    ...[['managing', 'Read well'], ['nearly', 'Nearly there'], ['notyet', 'Still working on']]
+      .filter(([st]) => list(st).length)
+      .map(([st, label]) => el('p', { class: 'felt-line' }, `${label}: step${list(st).length > 1 ? 's' : ''} ${list(st).join(', ')}`))) : '';
+
+  pageScreen('Progress', button('home', 'Home', homeScreen, 'btn-small'), [
+    horizon,
+    card('Reading steps', button('info', 'How it works', stepsInfoScreen, 'btn-small'), cells, legend),
+    checkCard,
+    card('Questions', button('info', 'How it works', questionsInfoScreen, 'btn-small'), ...qRows),
+    ...detailNodes,
+    el('div', { class: 'p-foot' },
+      details ? button('back', 'Fewer details', () => progressScreen(), 'btn-small')
+              : button('chart', 'More details', () => progressScreen({ details: true }), 'btn-small'),
+      save),
+  ]);
+  if (details) app.querySelector('.page-scroll').scrollTop = app.querySelector('.page-scroll').scrollHeight;
+}
+
+// ---------- how it works ----------
+function stepsInfoScreen() {
+  const d = insights();
+  pageScreen('Reading steps', button('back', 'Back', progressScreen, 'btn-small'), [
+    el('p', { class: 'info-lead' }, 'Each step adds one thing. The new part is marked. Stories go up one step at a time.'),
+    el('ol', { class: 'ladder' }, ...STEPS.map(s => {
+      const st = d.steps.find(x => x.n === s.n);
+      return el('li', { class: `ladder-row ${st.status}${s.n === d.now ? ' now' : ''}` },
+        el('span', { class: 'ladder-n' }, String(s.n)),
+        el('span', { class: 'ladder-text' }, s.ex[0], el('mark', {}, s.ex[1]), s.ex[2]),
+        el('span', { class: 'ladder-tag' }, s.n === d.now ? 'You are here' : `+ ${s.name.toLowerCase()}`),
+        st.status === 'reached' ? srOnly(' (reached)') : '');
+    })),
+  ]);
+}
+
+function questionsInfoScreen() {
+  const dots = from => el('span', { class: 'src-dots' },
+    srOnly(from === 'know' ? 'Answer from what you know.' : from === 'all' ? 'Answer from the whole story.'
+      : `Answer from sentence ${from.join(', ')}.`),
+    ...(from === 'know' ? [el('span', { class: 'src-know', 'aria-hidden': 'true' }, 'what you know')]
+      : MINI_STORY.map((_, i) => el('span', { class: `src-dot${from === 'all' || from.includes(i + 1) ? ' on' : ''}`, 'aria-hidden': 'true' }))));
+  pageScreen('Question levels', button('back', 'Back', progressScreen, 'btn-small'), [
+    el('ol', { class: 'mini-story' }, ...MINI_STORY.map(t => el('li', {}, t))),
+    el('p', { class: 'info-lead' }, 'The dots show which sentences the answer comes from. Going down, the answer is harder to find.'),
+    ...Q_GROUPS.map(([group, lv]) => el('div', { class: 'q-band info' },
+      el('span', { class: 'q-band-name' }, group),
+      ...QUESTION_LEVELS.filter(x => lv.includes(x.level)).map(x => el('div', { class: 'info-q' },
+        el('span', { class: 'q-name' }, x.name, el('span', { class: 'q-code' }, x.level)),
+        el('span', { class: 'info-qa' }, el('span', {}, x.q), el('strong', {}, x.a), el('span', { class: 'muted' }, x.how)),
+        dots(x.from))))),
+  ]);
+}
+
+// ---------- settings ----------
+// A row of big option buttons (icon-free words, aria-pressed), one per choice.
+function optionRow(title, hint, name, choices) {
+  const current = getSettings()[name];
+  const hintId = `hint-${name}`;
+  const buttons = choices.map(([value, label]) => {
+    const b = el('button', { class: 'btn option', type: 'button', 'aria-pressed': String(current === value),
+      'aria-describedby': hintId }, label);
+    b.addEventListener('click', () => {
+      setSetting(name, value);
+      if (name === 'textSize') applyTextSize(value);
+      buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.body.classList.toggle('tester-mode', isTester());
+    });
+    return b;
+  });
+  return el('div', { class: 'toggle-row', role: 'group', 'aria-label': title },
+    el('span', {}, title, el('span', { class: 'toggle-hint', id: hintId }, hint)),
+    el('span', { class: 'option-group' }, ...buttons));
+}
+
+// Erase all progress and answers (settings are kept). Two taps: the first only asks.
+function startFreshRow() {
+  const status = el('span', { class: 'toggle-hint', 'aria-live': 'polite' }, `Erase ${currentProfile().name}'s progress, answers and ratings. Settings stay.`);
+  let armed = false;
+  const b = button('again', 'Start fresh', () => {
+    if (!armed) {
+      armed = true;
+      b.querySelector('.btn-label').textContent = 'Yes, erase';
+      status.textContent = `Tap "Yes, erase" to erase ${currentProfile().name}'s progress. This cannot be undone.`;
+      return;
+    }
+    // Only the current reader's data (the patient's, or the tester's copy).
+    const prefix = dataKey('');
+    for (const k of Object.keys(localStorage))
+      if (k.startsWith(prefix) && !k.startsWith('reading-therapy:settings') &&
+          (isTester() || !k.startsWith('reading-therapy:tester:'))) localStorage.removeItem(k);
+    homeScreen();
+  }, 'btn-small');
+  return el('div', { class: 'toggle-row' }, el('span', {}, 'Progress', status), el('span', { class: 'option-group' }, b));
+}
+
+// From a story, `back` returns to the same place in it (the story keeps its state).
+function settingsScreen({ back = null } = {}) {
+  // A scrolling page (fix 2026-12-26: as a frame, the rows were squashed and the top ones cut off on a landscape tablet).
+  pageScreen('Settings', back ? button('book', 'Story', back, 'btn-small') : button('home', 'Home', homeScreen, 'btn-small'), [
+      optionRow('Rest of the story', 'Show upcoming sentences in grey, or hide them until you reach them.',
+        'showRest', [[true, 'Show'], [false, 'Hide']]),
+      optionRow('Highlight', 'Strong: a clear band. Subtle: the sentence is just dark blue, for reading in context.',
+        'highlight', [['strong', 'Strong'], ['subtle', 'Subtle']]),
+      optionRow('Layout', 'Lines: one sentence per line. Paragraph: the story as normal paragraphs (smaller tap areas: Back and Next always work).',
+        'layout', [['lines', 'Lines'], ['paragraph', 'Paragraph']]),
+      optionRow('Pictures', 'At once: the pictures show with the sentence. After Ready: read first, then press Ready to see them.',
+        'pictures', [['now', 'At once'], ['ready', 'After Ready']]),
+      optionRow('Questions', 'With each sentence: a question comes right after the sentences it is about. At the end: all questions after the story.',
+        'questions', [['inline', 'With each sentence'], ['end', 'At the end']]),
+      optionRow('Question sentences', 'Highlight the sentences a question is about, for every question (with each sentence, at the end, and the harder ones).',
+        'sources', [['show', 'Show'], ['hide', 'Hide']]),
+      optionRow('Difficulty marks', 'On a question: a small amber meter (more filled, a more abstract question), and its sentences get a teal edge (darker, a harder sentence). Same colours as the story grid.',
+        'marks', [['show', 'Show'], ['hide', 'Hide']]),
+      optionRow('Text size', 'The − and + buttons beside Settings change it too.',
+        'textSize', [[0.85, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Larger'], [1.5, 'Largest']]),
+      startFreshRow(),
+  ]);
+}
+
+// ---------- levels ----------
+function startLevel(level) {
+  readScreen({ level, queue: level.items, index: 0 });
+}
+
+function readScreen(session) {
+  const item = session.queue[session.index];
+  let listened = false;
+  const actions = el('div', { class: 'action-slot' });
+  const hint = () => el('div', { class: 'slot-hint', 'aria-hidden': 'true' }, icon('pointer'), 'Choose a picture');
+  const task = pictureTask(item, {
+    context: { level: session.level.id },
+    listened: () => listened,
+    onAnswered: () => showNextLater(actions, 'Next', () => nextInLevel(session)),
+  });
+  const taskPanel = el('div', { class: 'task-panel' });
+  if (task.revealed) {
+    taskPanel.append(task.area, task.feedback);
+    actions.append(hint());
+  } else {
+    const placeholder = readPlaceholder(true);
+    taskPanel.append(placeholder);
+    actions.append(guardedButton('check', 'Ready', () => {
+      task.revealed = true;
+      taskPanel.replaceChildren(task.area, task.feedback);
+      actions.replaceChildren(hint());
+      task.area.querySelector('.choice')?.focus();
+    }, 'btn-primary'));
+  }
+  const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(item.text); }) : '';
+
+  // Same split layout as stories, so controls are always in the same place.
+  show([
+    el('div', { class: 'topbar story-top' },
+      button('home', 'Home', homeScreen, 'btn-small'),
+      el('h1', { class: 'story-title' }, `Level ${session.level.id}: ${session.level.name}`),
+      el('p', { class: 'story-meta' }, `${session.index + 1} / ${session.queue.length}`)),
+    el('div', { class: 'text-panel level-panel' },
+      el('div', { class: 'read-row' }, speaker,
+        el('p', { class: 'sentence', tabindex: '-1', 'data-focus': '' }, item.text))),
+    taskPanel,
+    el('div', { class: 'action-bar' }, el('div', { class: 'action-slot' }), actions),
+  ], { mode: 'story-mode' });
+}
+
+function nextInLevel(session) {
+  session.index++;
+  if (session.index < session.queue.length) readScreen(session);
+  else levelDoneScreen(session);
+}
+
+function levelDoneScreen(session) {
+  frameScreen({
+    topButton: button('home', 'Home', homeScreen, 'btn-small'),
+    title: 'Level complete',
+    body: [el('p', { class: 'muted big' }, `You finished “${session.level.name}”.`)],
+    right: guardedButton('again', 'Again', () => startLevel(session.level), 'btn-primary'),
+  });
+}
+
+// ---------- stories ----------
+// Split screen: the whole story on the left, the picture task on the right.
+// The screen stays put while the reader moves: only the highlight (and the Listen
+// button beside it) moves. Tap any sentence read so far to go back to it; tap the
+// next one (or Next) to go on. You can never skip past an unanswered picture.
+//   furthest: the furthest sentence reached (saved, so Pause / resume work)
+//   view:     the highlighted sentence (screen only)
+
+function storyText(story, current, { showRest }) {
+  const text = el('div', { class: 'story-text' });
+  story.paragraphs.forEach(para => {
+    const p = el('p', { class: 'story-para' });
+    for (const s of para) {
+      const i = story.sentences.findIndex(x => x.id === s.id);
+      let cls = 'story-s';
+      const attrs = { 'data-i': String(i) };
+      if (i < current) cls += ' earlier';
+      else if (i === current) cls += ' current';
+      else {
+        cls += showRest ? ' upcoming' : ' hidden';
+        if (!showRest) attrs['aria-hidden'] = 'true';
+      }
+      p.append(el('span', { class: cls, ...attrs }, s.text), ' ');
+    }
+    text.append(p);
+  });
+  return text;
+}
+
+// Scrolling: the text stays still. The panel only scrolls when the current
+// sentence is (partly) out of view, and then brings it to one third down.
+
+function storyScreen(story, startIndex) {
+  const total = story.sentences.length;
+  if (startIndex >= total) {
+    const qi = startIndex - total;
+    return qi < normalQuestions(story).length ? questionScreen(story, qi) : storyEndScreen(story);
+  }
+  if (startIndex === 0) clearAsked(story);                // a fresh reading asks every question
+  let settings = getSettings();
+  let furthest = startIndex, view = startIndex, lastMove = 0, rereadTimer;
+  setStoryIndex(story.id, furthest);
+  const tasks = new Map();         // sentence index -> picture task (kept while the story is open)
+  const listened = new Set();      // sentence indexes the reader listened to
+
+  const panelCls = () => 'text-panel story-panel' + (settings.highlight === 'subtle' ? ' hl-subtle' : '') +
+    (settings.layout === 'paragraph' ? ' layout-para' : '');
+  const textEl = storyText(story, view, settings);
+  const textPanel = el('div', { class: panelCls(), 'data-story': story.id,
+    tabindex: '0', role: 'region', 'aria-label': 'Story. Tap a sentence, or use the arrow keys, to move.' }, textEl);
+  const spans = [...textEl.querySelectorAll('.story-s')];
+  const speaker = speechAvailable ? speakerButton(() => {
+    listened.add(view);
+    ensureVisible(textPanel);
+    speak(story.sentences[view].text);
+  }) : null;
+  if (speaker) textEl.prepend(speaker);
+
+  const counter = el('span', {});
+  const dots = story.paragraphs.map(() => el('span', { class: 'dot', 'aria-hidden': 'true' }));
+  const top = el('div', { class: 'topbar story-top' },
+    button('pause', 'Pause', homeScreen, 'btn-small'),
+    el('h1', { class: 'story-title' }, story.title),
+    el('div', { class: 'story-meta' }, ...dots, counter, textSizeControl(),
+      button('settings', 'Settings', () => { stopSpeaking(); settingsScreen({ back: resume }); }, 'btn-small btn-settings')));
+  const taskPanel = el('div', { class: 'task-panel' });
+  const status = el('p', { class: 'visually-hidden', 'aria-live': 'polite' }, '');
+  const leftSlot = el('div', { class: 'action-slot' });
+  const rightSlot = el('div', { class: 'action-slot' });
+
+  const item = i => story.sentences[i];
+  // Tasks answered before where this visit started: shown fresh, optional (practice).
+  // A story finished before (Read again): every task is practice and optional.
+  const reread = Boolean(getStoryDone(story.id));
+  const answeredBefore = new Set();
+  for (let i = 0; i < (reread ? total : startIndex); i++) answeredBefore.add(i);
+  const taskFor = (i, { fresh = false } = {}) => {
+    if (!item(i).hasTask) return null;
+    // Answered in an earlier visit: fresh pictures, to try again as practice.
+    // Answered in this visit: stays answered (a redo right away would be pointless).
+    if (fresh && answeredBefore.has(i) && tasks.get(i)?.isDone()) tasks.delete(i);
+    if (!tasks.has(i)) {
+      const practice = answeredBefore.has(i);
+      tasks.set(i, (item(i).isBuild ? storyBuildTask : pictureTask)(item(i), {
+        context: { story: story.id, ...(practice ? { practice: true } : {}) },
+        listened: () => listened.has(i),
+        practice,
+        onAnswered: () => {
+          // Save as soon as it is answered, so Pause then resume doesn't repeat it.
+          if (i === furthest) setStoryIndex(story.id, i + 1);
+          setTimeout(() => { if (view === i && rightSlot.isConnected) renderActions(true); }, 400);
+          paint();
+        },
+      }));
+    }
+    return tasks.get(i);
+  };
+  const answered = i => !item(i).hasTask || answeredBefore.has(i) || taskFor(i).isDone();
+  // Tester profile: every sentence counts as done, so Skip / Next always work (nothing recorded).
+  const isDone = i => isTester() || answered(i);
+  // Which sentences a tap can move to.
+  const canGo = i => i >= 0 && i < total && i !== view &&
+    (i <= furthest || (i === furthest + 1 && isDone(furthest) && settings.showRest));
+
+  function paint() {
+    spans.forEach((sp, j) => {
+      let cls = 'story-s';
+      if (j === view) cls += ' current';
+      else if (j <= furthest) cls += ' earlier';
+      else cls += settings.showRest ? ' upcoming' : ' hidden';
+      if (canGo(j)) cls += ' tappable';
+      if (j === view && sp.classList.contains('arrive')) cls += ' arrive';
+      sp.className = cls;
+      if (j === view) sp.setAttribute('aria-current', 'true'); else sp.removeAttribute('aria-current');
+      if (j > furthest && !settings.showRest) sp.setAttribute('aria-hidden', 'true');
+      else sp.removeAttribute('aria-hidden');
+    });
+    counter.textContent = `${view + 1} / ${total}`;
+    dots.forEach((d, p) => d.classList.toggle('done', p < item(furthest).para));
+  }
+
+  function renderTask() {
+    const t = taskFor(view);
+    if (!t) return taskPanel.replaceChildren(readPlaceholder(false));
+    if (!t.revealed) return taskPanel.replaceChildren(readPlaceholder(true));
+    taskPanel.replaceChildren(t.area, t.feedback);
+  }
+
+  function renderActions(focusNext = false) {
+    const back = button('back', 'Back', () => moveTo(view - 1));
+    if (view === 0) back.style.visibility = 'hidden';   // keeps its place: nothing shifts
+    leftSlot.replaceChildren(back);
+    const t = taskFor(view);
+    if (t && !t.revealed) {
+      rightSlot.replaceChildren(button('check', 'Ready', () => {
+        if (Date.now() - lastMove < 400) return;
+        t.revealed = true; renderTask(); renderActions();
+        t.area.querySelector('.choice')?.focus();
+      }, 'btn-primary'));
+    } else if (t && !isDone(view)) {
+      rightSlot.replaceChildren(el('div', { class: 'slot-hint', 'aria-hidden': 'true' },
+        icon('pointer'), 'Choose a picture'));
+    } else {
+      const skipping = t && !answered(view);           // tester, picture not answered
+      const next = button(skipping ? 'skip' : 'next', skipping ? 'Skip' : view === total - 1 ? 'Finish' : 'Next', goNext, 'btn-primary');
+      rightSlot.replaceChildren(next);
+      if (focusNext) next.focus();
+    }
+  }
+
+  function goNext() {
+    if (Date.now() - lastMove < 400 || !isDone(view)) return;
+    // Questions with each sentence (setting): ask the ones about this sentence first.
+    // Only on new ground (QA): a question passed without asking (older progress, a setting
+    // change) waits for the end, so going Back and Next never sets progress back.
+    if (view === furthest && pendingInline(story, view).length) { stopSpeaking(); return askInline(story, view); }
+    if (view === total - 1) {
+      setStoryIndex(story.id, total);
+      return storyScreen(story, total);   // questions (if any), then the end screen
+    }
+    moveTo(view + 1, { force: true });
+  }
+
+  function moveTo(i, { force = false } = {}) {
+    if (Date.now() - lastMove < 400) return;              // a double tap moves one step only
+    if (!(canGo(i) || (force && i === view + 1 && isDone(view)))) return;
+    const hadFocus = document.activeElement;
+    const backHadFocus = leftSlot.contains(hadFocus);
+    stopSpeaking();
+    // Log a re-read only if the reader stays there a moment (not a mis-tap).
+    clearTimeout(rereadTimer);
+    if (i < view) rereadTimer = setTimeout(() => { if (view === i && textPanel.isConnected)
+      recordEvent({ event: 'reread', story: story.id, sentence: i }); }, 1500);
+    const prev = spans[view];
+    prev.classList.remove('arrive');
+    view = i;
+    if (view > furthest) { furthest = view; setStoryIndex(story.id, furthest); }
+    taskFor(view, { fresh: true });                       // an answered task can be tried again
+    paint();
+    const cur = spans[view];
+    void cur.offsetWidth;                                  // restart the arrival glow
+    cur.classList.add('arrive');
+    renderTask();
+    renderActions();
+    ensureVisible(textPanel, cur, true);
+    placeSpeaker(speaker, cur, true);
+    lastMove = Date.now();
+    status.textContent = `Sentence ${view + 1} of ${total}`;
+    // Keep keyboard focus somewhere sensible if its button was replaced.
+    // Keep keyboard focus somewhere sensible if its button was replaced:
+    // Back stays on Back; otherwise Next (or the first picture of a new task).
+    if (hadFocus && !hadFocus.isConnected) {
+      const back = leftSlot.querySelector('button');
+      const target = backHadFocus
+        ? (view > 0 ? back : textPanel)
+        : (rightSlot.querySelector('button') || taskPanel.querySelector('.choice:not([aria-disabled="true"])') || textPanel);
+      target.focus();
+    }
+  }
+
+  // Tapping a sentence: press and release on the same sentence, little movement,
+  // and no scrolling in between (forgiving for a shaky or non-dominant hand).
+  // A tap in the gap between sentences counts for the nearest one (within 24px),
+  // so every sentence has a tall target without moving any text.
+  const sentenceAt = e => {
+    const hit = e.target.closest('.story-s');
+    if (hit) return hit;
+    let best = null, bestD = 24;
+    for (const sp of spans) {
+      if (sp.classList.contains('hidden')) continue;
+      for (const r of sp.getClientRects()) {
+        if (e.clientX < r.left - 24 || e.clientX > r.right + 24) continue;
+        const d = e.clientY < r.top ? r.top - e.clientY : e.clientY > r.bottom ? e.clientY - r.bottom : 0;
+        if (d < bestD) { bestD = d; best = sp; }
+      }
+    }
+    return best;
+  };
+  let press = null;
+  textPanel.addEventListener('pointerdown', e => {
+    const sp = sentenceAt(e);
+    press = sp && !e.target.closest('.speaker')
+      ? { sp, x: e.clientX, y: e.clientY, scroll: textPanel.scrollTop } : null;
+  });
+  textPanel.addEventListener('pointercancel', () => { press = null; });
+  textPanel.addEventListener('pointerup', e => {
+    const p = press; press = null;
+    if (!p || sentenceAt(e) !== p.sp) return;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 16 || Math.abs(textPanel.scrollTop - p.scroll) > 4) return;
+    const i = Number(p.sp.dataset.i);
+    if (i === furthest + 1 && i === view + 1) goNext(); else moveTo(i);
+  });
+  textPanel.addEventListener('keydown', e => {
+    if (e.target !== textPanel) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (view < furthest) moveTo(view + 1);
+      else if (view < total - 1) goNext();   // the last sentence needs the Finish button
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); moveTo(view - 1); }
+  });
+
+  const actionBar = el('div', { class: 'action-bar' }, leftSlot, rightSlot);
+  const reAnchor = () => { ensureVisible(textPanel); placeSpeaker(speaker, spans[view], false); };
+  function display() {
+    paint();
+    renderTask();
+    renderActions();
+    const keep = carriedTop(story);
+    show([top, textPanel, taskPanel, actionBar, status], { mode: 'story-mode' });
+    if (keep !== null) textPanel.scrollTop = keep;
+    textPanel.focus({ preventScroll: true });
+    reanchor = reAnchor;
+    reAnchor();
+  }
+  // Back from Settings: same sentence, same answers, the new settings applied.
+  function resume() {
+    settings = getSettings();
+    textPanel.className = panelCls();
+    const t = tasks.get(view);
+    if (t && !t.revealed && settings.pictures !== 'ready') t.revealed = true;
+    lastMove = 0;
+    display();
+  }
+  display();
+  // The story font may arrive after the screen is shown and re-wrap the text
+  // (or the layout setting changes it): keep the Listen button on its sentence.
+  // (A detached panel reports no resizes, so the observer is simply idle on other screens.)
+  const ro = window.ResizeObserver && new ResizeObserver(() => {
+    if (textPanel.isConnected) placeSpeaker(speaker, spans[view], false);
+  });
+  ro?.observe(textEl);
+  document.fonts?.load('400 1.75rem "Atkinson Hyperlegible Next"').then(() => textPanel.isConnected && reAnchor());
+}
+
+// ---------- comprehension questions ----------
+// Two sets (aphasia expert): the normal set, then an opt-in harder set offered on
+// the end screen: "why" questions (Q5, Q6) and anything linking 3+ facts.
+const isHarder = q => q.level === 'Q5' || q.level === 'Q6' || (q.hops || 1) >= 3;
+const normalQuestions = story => (story.questions || []).filter(q => !isHarder(q));
+const harderQuestions = story => (story.questions || []).filter(isHarder);
+
+// Questions with each sentence (owner + aphasia expert, 2026-12-23): a normal question
+// is asked right after the last sentence it is about; big-picture questions (Q7) and
+// any without sources wait for the end. Answered ones are remembered for this reading,
+// so moving back and forth never asks twice; the end only asks what is left.
+const askedKey = story => dataKey(`asked:${story.id}`);
+const askedSet = story => { try { return new Set(JSON.parse(localStorage.getItem(askedKey(story))) || []); } catch { return new Set(); } };
+const markAsked = (story, id) => { const a = askedSet(story); a.add(id);
+  try { localStorage.setItem(askedKey(story), JSON.stringify([...a])); } catch { /* storage blocked */ } };
+const clearAsked = story => { try { localStorage.removeItem(askedKey(story)); } catch { /* storage blocked */ } };
+function inlineAt(story, q) {
+  if (q.level === 'Q7' || !q.source?.length) return -1;
+  return Math.max(...q.source.map(id => story.sentences.findIndex(x => x.id === id)));
+}
+function pendingInline(story, sentence) {
+  if (getSettings().questions !== 'inline') return [];
+  const asked = askedSet(story);
+  return normalQuestions(story).map((q, qi) => ({ q, qi }))
+    .filter(({ q }) => !asked.has(q.id) && inlineAt(story, q) === sentence).map(({ qi }) => qi);
+}
+function askInline(story, sentence) {
+  const [qi] = pendingInline(story, sentence);
+  if (qi === undefined) return storyScreen(story, sentence + 1);
+  questionScreen(story, qi, { inlineAfter: sentence });
+}
+
+// This sitting's first-try results, for the end screen summary.
+// readBefore: how often the story was finished before this sitting (0 = first reading).
+let tally = { story: null, normal: [], harder: [], readBefore: 0 };
+const tallyFor = (story, { reset = false } = {}) => {
+  if (reset || tally.story !== story.id)
+    tally = { story: story.id, normal: [], harder: [], readBefore: getStoryDone(story.id)?.count || 0 };
+  return tally;
+};
+
+// After the last sentence. The whole story stays visible on the left (aphasia
+// expert: answering is about understanding, not memory). Answers are chosen:
+// 3 words, Yes / No, or 3 pictures. Progress index = total + question number.
+function questionScreen(story, qi, { harder = false, inlineAfter = null } = {}) {
+  const total = story.sentences.length;
+  const list = harder ? harderQuestions(story) : normalQuestions(story);
+  const q = list[qi];
+  const nq = list.length;
+  const inline = inlineAfter !== null;
+  // At the end: a question already asked with its sentence is not asked again.
+  if (!harder && !inline && askedSet(story).has(q.id)) return storyScreen(story, total + qi + 1);
+  if (!harder && !inline) setStoryIndex(story.id, total + qi);
+  const settings = getSettings();
+  const next = harder
+    ? () => (qi + 1 < nq ? questionScreen(story, qi + 1, { harder }) : storyEndScreen(story, { afterHarder: true }))
+    : inline ? () => askInline(story, inlineAfter)
+    : () => storyScreen(story, total + qi + 1);
+  // A story read before: answers are practice (only the first reading counts), no rating.
+  const practice = tallyFor(story, { reset: !harder && askedSet(story).size === 0 }).readBefore > 0;
+
+  // Inline: the story up to here, with the sentences the question is about highlighted.
+  // (storyText highlights index `current`: inlineAfter + 0.5 greys the story so far and highlights none.)
+  const storyEl = storyText(story, inline ? inlineAfter + 0.5 : total, settings);
+  // Every question (with each sentence, at the end, harder): its sentences highlighted, unless
+  // Settings -> Question sentences is Hide (owner 2026-12-24).
+  if (settings.sources !== 'hide') storyEl.querySelectorAll('.story-s').forEach(sp => {
+    const sn = story.sentences[+sp.dataset.i];
+    if ((q.source || []).includes(sn?.id)) {
+      sp.classList.add('source'); sp.setAttribute('aria-current', 'true');
+      if (settings.marks !== 'hide') sp.classList.add(`sq-mark-${sn.step <= 8 ? 8 : Math.min(sn.step, 12)}`);
+    }
+  });
+  const textPanel = el('div', { class: `text-panel${settings.layout === 'paragraph' ? ' layout-para' : ''}`, 'data-story': story.id,
+    tabindex: '0', role: 'region', 'aria-label': 'Story' }, storyEl);
+
+  let options;
+  if (q.type === 'yesno') {
+    options = [['yes', 'check', 'Yes'], ['no', 'cross', 'No']].map(([value, ic, label]) => ({
+      value, correct: q.answer === value,
+      node: el('span', { class: 'answer-label' }, icon(ic), label),
+    }));                                  // Yes / No keep a fixed order
+  } else if (q.type === 'picture') {
+    options = shuffle(q.options.map(o => ({ value: o, correct: sameScene(o, q.answer), node: picture(o) })));
+  } else {
+    options = shuffle(q.options.map(o => ({ value: o, correct: o === q.answer,
+      node: el('span', { class: 'answer-label' }, o) })));
+  }
+
+  let listened = false;
+  const actions = el('div', { class: 'action-slot' },
+    el('div', { class: 'slot-hint', 'aria-hidden': 'true' }, icon('pointer'), 'Choose an answer'));
+  // Harder questions can be skipped (logged as skipped, never as wrong).
+  // Tester profile: Skip on every question (not recorded), to look through a story quickly.
+  const skipSlot = el('div', { class: 'action-slot' }, harder || isTester() ? guardedButton('skip', 'Skip', () => {
+    if (!isTester()) recordEvent({ event: 'skipped', story: story.id, itemId: q.id, level: q.level });
+    else if (!harder) markAsked(story, q.id);
+    if (isTester() && !harder && !inline) setStoryIndex(story.id, total + qi + 1);
+    next();
+  }) : '');
+  const { area, feedback } = choiceGroup(options, {
+    label: 'Answers. Choose one.',
+    cls: q.type === 'picture' ? 'choices choices-3' : `answers answers-${q.type}`,
+    rightText: 'That is right.',
+    onFinish: r => {
+      recordResult({ story: story.id, question: true, qtype: q.type, kind: q.kind, level: q.level, hops: q.hops,
+        harder, inline, itemId: q.id, ...r, listened, ...(practice ? { practice: true } : {}) });
+      tallyFor(story)[harder ? 'harder' : 'normal'].push(r.firstTry);
+      if (!harder) markAsked(story, q.id);
+      if (!harder && !inline) setStoryIndex(story.id, total + qi + 1);
+      skipSlot.replaceChildren();
+      if (practice) return showNextLater(actions, qi === nq - 1 && !inline ? 'Finish' : 'Next', next);
+      showRatingLater(actions, rating => {
+        recordEvent({ event: 'rating', story: story.id, itemId: q.id, level: q.level, rating });
+        next();
+      });
+    },
+  });
+
+  // Listen reads the question, then the choices (so he can check them too).
+  const spoken = q.type === 'word' ? `${q.text} ${q.options.slice(0, -1).join(', ')}, or ${q.options.at(-1)}?`
+    : q.text;
+  const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(spoken); }) : '';
+
+  show([
+    el('div', { class: 'topbar story-top' },
+      button('pause', 'Pause', homeScreen, 'btn-small'),
+      el('h1', { class: 'story-title' }, story.title),
+      el('div', { class: 'story-meta' }, el('span', {}, inline || (!harder && settings.questions === 'inline') ? 'Question'
+        : `${harder ? 'Harder question' : 'Question'} ${qi + 1} / ${nq}`), textSizeControl())),
+    textPanel,
+    el('div', { class: 'task-panel' },
+      el('div', { class: 'read-row question-card arrive' }, speaker,
+        el('p', { class: 'question-text', tabindex: '-1', 'data-focus': '' }, q.text),
+        settings.marks !== 'hide' ? el('span', { class: 'q-mark', 'aria-hidden': 'true' }, absMeter(q.level)) : ''),
+      area, feedback),
+    el('div', { class: 'action-bar' }, skipSlot, actions),
+  ], { mode: 'story-mode question-mode' });
+  // Keep the text where it was; scroll only if the sentences it asks about are out of view.
+  const keep = carriedTop(story);
+  if (keep !== null) textPanel.scrollTop = keep;
+  ensureVisible(textPanel, textPanel.querySelector('.source') || textPanel.querySelector('.story-s.earlier:last-of-type'));
+}
+
+function storyEndScreen(story, { afterHarder = false } = {}) {
+  setStoryIndex(story.id, 0);
+  clearAsked(story);
+  if (!afterHarder) markStoryDone(story.id);
+  const lines = [];
+  const text = el('div', { class: `end-text${getSettings().layout === 'paragraph' ? ' layout-para' : ''}` },
+    ...story.paragraphs.map(para => el('p', { class: 'story-para' },
+      ...para.flatMap(s => { const sp = el('span', { class: 'story-s' }, s.text); lines.push(sp); return [sp, ' ']; }))));
+
+  let listenBtn = '';
+  if (speechAvailable) {
+    const setPlaying = playing => {
+      listenBtn.replaceChildren(...button(playing ? 'stop' : 'listen', playing ? 'Stop' : 'Listen to the story').childNodes);
+    };
+    const stopped = () => {
+      delete listenBtn.dataset.playing;
+      lines.forEach(l => l.classList.remove('speaking'));
+      setPlaying(false);
+    };
+    listenBtn = button('listen', 'Listen to the story', () => {
+      if (listenBtn.dataset.playing) { stopSpeaking(); stopped(); return; }
+      listenBtn.dataset.playing = '1';
+      setPlaying(true);
+      speakSequence(story.sentences.map(sn => sn.text), i => {
+        if (i === -1) return stopped();
+        lines.forEach((l, n) => l.classList.toggle('speaking', n === i));
+      });
+    });
+  }
+
+  // Bottom right (where Next has been all story) goes ON to the next story;
+  // Read again is the quieter choice on the left.
+  const following = nextStory(story);
+  const nq = normalQuestions(story).length;
+  const t = tallyFor(story);
+  const firstTry = list => list.filter(Boolean).length;
+  // Summary: what he did, plainly (he sees his results; Listen is never counted).
+  const summary = nq && t.normal.length === nq
+    ? `${firstTry(t.normal)} of ${nq} questions right first try` : nq ? `${nq} questions done` : '';
+  // The harder questions: an extra he can choose. Not taking them is simply finishing.
+  const hq = harderQuestions(story);
+  let offer = '';
+  if (hq.length && afterHarder) {
+    offer = el('div', { class: 'offer-card done' }, icon('hard'),
+      el('span', {}, t.harder.length
+        ? `Harder questions: ${firstTry(t.harder)} of ${t.harder.length} right first try`
+        : 'Harder questions: skipped'));
+  } else if (hq.length) {
+    offer = el('div', { class: 'offer-card' }, icon('hard'),
+      el('span', { class: 'offer-text' }, `${hq.length} harder questions: why things happen`),
+      guardedButton('hard', 'Try them', () => questionScreen(story, 0, { harder: true })));
+  }
+  frameScreen({
+    topButton: button('home', 'Home', homeScreen, 'btn-small'),
+    title: 'Story finished',
+    body: [
+      el('p', { class: 'end-title' }, story.title),
+      summary ? el('p', { class: 'end-summary' }, summary) : '',
+      offer,
+      listenBtn ? el('div', { class: 'end-listen' }, listenBtn) : '',
+      text],
+    left: guardedButton('again', 'Read again', () => storyScreen(story, 0)),
+    right: following
+      ? guardedButton('next', 'Next story', () => storyScreen(following, storyState(following).at), 'btn-primary')
+      : guardedButton('home', 'Home', homeScreen, 'btn-primary'),
+  });
+}
+
+applyTextSize();
+startSync();                       // Claude-hosted only: progress mirrored to the artifact's db
+setCheckContext({ show, home: homeScreen });
+await initCheck();
+profileScreen();
