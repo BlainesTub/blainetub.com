@@ -1,0 +1,13 @@
+{
+  "_about": "Short picture specs (docs/picture-specs.md). scripts/pictures.py write expands them.",
+  "g-r1c1b-p1": { "sentence": "g-r1c1b-02", "who": "joe", "does": "walk", "where": "street",
+                  "foils": ["who=amy", "does=wave", "where=park"] },
+  "g-r1c1b-p2": { "sentence": "g-r1c1b-06", "who": "amy", "does": "hold", "what": "paintcan", "colour": "yellow", "where": "hardware",
+                  "build": ["what", "colour", "where"] },
+  "g-r1c1b-p3": { "sentence": "g-r1c1b-08", "who": "carl", "does": "give", "to": "joe", "what": "toolbox", "colour": "red", "where": "yard",
+                  "foils": ["role", "colour=blue", "who=stranger"] },
+  "g-r1c1b-p4": { "sentence": "g-r1c1b-09", "who": "joe", "does": "crouch", "what": "mailbox", "where": "street",
+                  "foils": ["who=amy", "object", "place"] },
+  "g-r1c1b-p5": { "sentence": "g-r1c1b-11", "who": "amy", "does": "give", "to": "carl", "what": "pie", "where": "yard",
+                  "foils": ["role", "who=joe", "object"] }
+}

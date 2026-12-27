@@ -57,7 +57,7 @@
   "colours": ["red", "blue", "yellow"],
   "confusable": {
     "_why": "Look-alike things and actions (lessons R3, R5): never generated as a foil for each other.",
-    "things": [["wrench", "hammer"], ["hammer", "saw"], ["box", "toolbox"], ["coffeepot", "mug"], ["pie", "cookies"],
+    "things": [["wrench", "hammer"], ["hammer", "saw"], ["box", "toolbox"], ["coffeepot", "mug"], ["pie", "cookies"], ["pie", "sandwich"],
                ["broom", "rake"], ["rake", "shovel"], ["gascan", "wateringcan"], ["gascan", "paintcan"], ["bucket", "paintcan"],
                ["letter", "newspaper"], ["cooler", "toolbox"]],
     "actions": [["walk", "carry"], ["stand", "hold"], ["wave", "point"]]

@@ -12,6 +12,7 @@
 // "@key" anywhere in the scene (or inside a chosen value) is replaced by that slot's
 // chosen value; an empty slot is simply left out of the picture.
 import { sceneSVG, objectSVG } from './scenes/index.js';
+import { ANSWER } from './scenes/palette.js';
 import { el, button, shuffle, WRONG_TRIES_BEFORE_REVEAL } from './ui.js';
 import { icon } from './icons.js';
 
@@ -63,7 +64,9 @@ const svg = desc => {
   if (desc.swatch) return el('span', { class: `picture swatch swatch-${desc.swatch}`, 'aria-hidden': 'true' });
   if (desc.object) {
     const w = el('span', { class: 'picture picture-object', 'aria-hidden': 'true' });
-    try { w.innerHTML = objectSVG(desc.object, desc.opts); } catch (e) { console.error(e); }
+    // "colour": true draws it in flat colour (story build tiles), with an answer colour name as its colour
+    const opts = desc.opts?.colour && ANSWER[desc.opts.colour] ? { ...desc.opts, colour: ANSWER[desc.opts.colour] } : desc.opts;
+    try { w.innerHTML = objectSVG(desc.object, opts, { colour: Boolean(desc.colour) }); } catch (e) { console.error(e); }
     requestAnimationFrame(() => fitObject(w));
     return w;
   }

@@ -2,54 +2,144 @@
   {
     "id": "s1",
     "title": "My morning",
-    "cover": { "object": "mug", "tint": "#E9E1D2" },
+    "cover": {
+      "object": "mug",
+      "tint": "#E9E1D2"
+    },
     "level": "S1",
-    "steps": { "max": 2, "typical": 1 },
+    "steps": {
+      "max": 2,
+      "typical": 1
+    },
     "paragraphs": [
       [
         {
           "id": "s1-01",
           "text": "I wash my hands.",
-          "scene": ["wash_hands"],
-          "distractors": [["sleep"], ["iron"], ["knit"]],
-          "tests": ["action", "action", "action"],
+          "scene": [
+            "wash_hands"
+          ],
+          "distractors": [
+            [
+              "sleep"
+            ],
+            [
+              "iron"
+            ],
+            [
+              "knit"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "action"
+          ],
           "step": 2,
           "task": "choose"
         },
         {
           "id": "s1-02",
           "text": "I cook.",
-          "scene": ["cook"],
-          "distractors": [["water_plants"], ["read"], ["dance"]],
-          "tests": ["action", "action", "action"],
+          "scene": [
+            "cook"
+          ],
+          "distractors": [
+            [
+              "water_plants"
+            ],
+            [
+              "read"
+            ],
+            [
+              "dance"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "action"
+          ],
           "step": 1,
           "task": "choose"
         },
         {
           "id": "s1-03",
           "text": "I eat.",
-          "scene": ["eat"],
-          "distractors": [["vacuum"], ["ride_bike"], ["walk"]],
-          "tests": ["action", "action", "action"],
+          "scene": [
+            "eat"
+          ],
+          "distractors": [
+            [
+              "vacuum"
+            ],
+            [
+              "ride_bike"
+            ],
+            [
+              "walk"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "action"
+          ],
           "step": 1,
           "task": "choose"
         },
         {
           "id": "s1-04",
           "text": "I drink.",
-          "scene": ["drink"],
-          "distractors": [["dig"], ["sit"], ["write"]],
-          "tests": ["action", "action", "action"],
+          "scene": [
+            "drink"
+          ],
+          "distractors": [
+            [
+              "dig"
+            ],
+            [
+              "sit"
+            ],
+            [
+              "write"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "action"
+          ],
           "step": 1,
           "task": "choose"
         },
         {
           "id": "s1-05",
           "text": "I walk the dog.",
-          "scene": ["walk_dog"],
-          "distractors": [["feed_dog"], ["drive"], ["knit"]],
-          "nearMiss": [["feed_dog"]],
-          "tests": ["action", "action", "action"],
+          "scene": [
+            "walk_dog"
+          ],
+          "distractors": [
+            [
+              "feed_dog"
+            ],
+            [
+              "drive"
+            ],
+            [
+              "knit"
+            ]
+          ],
+          "nearMiss": [
+            [
+              "feed_dog"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "action"
+          ],
           "step": 2,
           "task": "choose"
         }
@@ -59,9 +149,15 @@
   {
     "id": "s4-1",
     "title": "Next door",
-    "cover": { "object": "cookies", "tint": "#EADFD0" },
+    "cover": {
+      "object": "cookies",
+      "tint": "#EADFD0"
+    },
     "level": "S4",
-    "steps": { "max": 8, "typical": 5 },
+    "steps": {
+      "max": 8,
+      "typical": 5
+    },
     "characters": [
       {
         "name": "Rosa",
@@ -90,9 +186,25 @@
           "id": "s4-1-03",
           "text": "Every morning, Rosa waters her plants.",
           "task": "choose",
-          "scene": ["rosa_water_plants"],
-          "distractors": [["rosa_vacuum"], ["rosa_cook"], ["rosa_iron"]],
-          "tests": ["action", "action", "action"],
+          "scene": [
+            "rosa_water_plants"
+          ],
+          "distractors": [
+            [
+              "rosa_vacuum"
+            ],
+            [
+              "rosa_cook"
+            ],
+            [
+              "rosa_iron"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "action"
+          ],
           "step": 5
         },
         {
@@ -119,9 +231,25 @@
           "id": "s4-1-07",
           "text": "He gives Rosa his key.",
           "task": "choose",
-          "scene": ["s4-1-p1-answer"],
-          "distractors": [["s4-1-p1-a"], ["s4-1-p1-b"], ["s4-1-p1-c"]],
-          "tests": ["role", "object", "action"],
+          "scene": [
+            "s4-1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s4-1-p1-a"
+            ],
+            [
+              "s4-1-p1-b"
+            ],
+            [
+              "s4-1-p1-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "action"
+          ],
           "step": 6
         },
         {
@@ -166,9 +294,25 @@
           "id": "s4-1-14",
           "text": "He makes a cup of tea for Rosa.",
           "task": "choose",
-          "scene": ["s4-1-p2-answer"],
-          "distractors": [["s4-1-p2-a"], ["s4-1-p2-b"], ["s4-1-p2-c"]],
-          "tests": ["role", "object", "object"],
+          "scene": [
+            "s4-1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s4-1-p2-a"
+            ],
+            [
+              "s4-1-p2-b"
+            ],
+            [
+              "s4-1-p2-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "object"
+          ],
           "step": 6
         },
         {
@@ -184,22 +328,34 @@
         "id": "s4-1-q1",
         "text": "Where does Rosa live?",
         "type": "word",
-        "options": ["Hill Street", "Park Street", "Main Street"],
+        "options": [
+          "Hill Street",
+          "Park Street",
+          "Main Street"
+        ],
         "answer": "Hill Street",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s4-1-01"],
+        "source": [
+          "s4-1-01"
+        ],
         "hops": 1
       },
       {
         "id": "s4-1-q3",
         "text": "Who does Frank go to see?",
         "type": "word",
-        "options": ["his sister", "his son", "his doctor"],
+        "options": [
+          "his sister",
+          "his son",
+          "his doctor"
+        ],
         "answer": "his sister",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s4-1-06"],
+        "source": [
+          "s4-1-06"
+        ],
         "hops": 1
       },
       {
@@ -209,7 +365,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s4-1-03"],
+        "source": [
+          "s4-1-03"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -220,7 +378,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s4-1-12"],
+        "source": [
+          "s4-1-12"
+        ],
         "changed": "time",
         "lure": "Monday",
         "hops": 1
@@ -229,22 +389,44 @@
         "id": "s4-1-q8",
         "text": "How do Frank's plants look?",
         "type": "word",
-        "options": ["good", "dry", "brown"],
+        "options": [
+          "good",
+          "dry",
+          "brown"
+        ],
         "answer": "good",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s4-1-13", "s4-1-15"],
+        "source": [
+          "s4-1-13",
+          "s4-1-15"
+        ],
         "hops": 1
       },
       {
         "id": "s4-1-q4",
         "text": "How does Frank go to see his sister?",
         "type": "picture",
-        "options": [["bus"], ["car"], ["bicycle"]],
-        "answer": ["bus"],
+        "options": [
+          [
+            "bus"
+          ],
+          [
+            "car"
+          ],
+          [
+            "bicycle"
+          ]
+        ],
+        "answer": [
+          "bus"
+        ],
         "kind": "literal",
         "level": "Q4",
-        "source": ["s4-1-06", "s4-1-10"],
+        "source": [
+          "s4-1-06",
+          "s4-1-10"
+        ],
         "hops": 2,
         "link": false
       },
@@ -252,11 +434,18 @@
         "id": "s4-1-q5",
         "text": "Why does Frank give Rosa his key?",
         "type": "word",
-        "options": ["to water his plants", "to feed his cat", "to clean his house"],
+        "options": [
+          "to water his plants",
+          "to feed his cat",
+          "to clean his house"
+        ],
         "answer": "to water his plants",
         "kind": "inference",
         "level": "Q5",
-        "source": ["s4-1-07", "s4-1-08"],
+        "source": [
+          "s4-1-07",
+          "s4-1-08"
+        ],
         "hops": 2,
         "link": false
       },
@@ -264,11 +453,19 @@
         "id": "s4-1-q9",
         "text": "Why does Rosa need Frank's key?",
         "type": "word",
-        "options": ["His plants are in his house.", "She lost her key.", "Her door is broken."],
+        "options": [
+          "His plants are in his house.",
+          "She lost her key.",
+          "Her door is broken."
+        ],
         "answer": "His plants are in his house.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s4-1-05", "s4-1-07", "s4-1-08"],
+        "source": [
+          "s4-1-05",
+          "s4-1-07",
+          "s4-1-08"
+        ],
         "hops": 3,
         "link": false
       },
@@ -279,7 +476,11 @@
         "answer": "yes",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s4-1-08", "s4-1-09", "s4-1-11"],
+        "source": [
+          "s4-1-08",
+          "s4-1-09",
+          "s4-1-11"
+        ],
         "hops": 2,
         "link": false
       }
@@ -288,9 +489,15 @@
   {
     "id": "s4-2",
     "title": "The dripping faucet",
-    "cover": { "object": "wrench", "tint": "#DCE6E8" },
+    "cover": {
+      "object": "wrench",
+      "tint": "#DCE6E8"
+    },
     "level": "S4",
-    "steps": { "max": 8, "typical": 5 },
+    "steps": {
+      "max": 8,
+      "typical": 5
+    },
     "characters": [
       {
         "name": "Walt",
@@ -325,9 +532,25 @@
           "id": "s4-2-04",
           "text": "On Saturday, he walks to the hardware store.",
           "task": "choose",
-          "scene": ["s4-2-p1-answer"],
-          "distractors": [["s4-2-p1-a"], ["s4-2-p1-b"], ["s4-2-p1-c"]],
-          "tests": ["action", "action", "who"],
+          "scene": [
+            "s4-2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s4-2-p1-a"
+            ],
+            [
+              "s4-2-p1-b"
+            ],
+            [
+              "s4-2-p1-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "who"
+          ],
           "step": 5
         }
       ],
@@ -342,9 +565,25 @@
           "id": "s4-2-06",
           "text": "She wears a red apron.",
           "task": "choose",
-          "scene": ["s4-2-p2-answer"],
-          "distractors": [["s4-2-p2-a"], ["s4-2-p2-b"], ["s4-2-p2-c"]],
-          "tests": ["binding", "colour", "object"],
+          "scene": [
+            "s4-2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s4-2-p2-a"
+            ],
+            [
+              "s4-2-p2-b"
+            ],
+            [
+              "s4-2-p2-c"
+            ]
+          ],
+          "tests": [
+            "binding",
+            "colour",
+            "object"
+          ],
           "step": 4
         },
         {
@@ -357,9 +596,25 @@
           "id": "s4-2-08",
           "text": "Pam gives him a wrench.",
           "task": "choose",
-          "scene": ["s4-2-p3-answer"],
-          "distractors": [["s4-2-p3-a"], ["s4-2-p3-b"], ["s4-2-p3-c"]],
-          "tests": ["role", "object", "object"],
+          "scene": [
+            "s4-2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s4-2-p3-a"
+            ],
+            [
+              "s4-2-p3-b"
+            ],
+            [
+              "s4-2-p3-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "object"
+          ],
           "step": 6
         },
         {
@@ -380,9 +635,25 @@
           "id": "s4-2-11",
           "text": "At home, Walt fixes the faucet.",
           "task": "choose",
-          "scene": ["s4-2-p4-answer"],
-          "distractors": [["s4-2-p4-a"], ["s4-2-p4-b"], ["s4-2-p4-c"]],
-          "tests": ["who", "action", "action"],
+          "scene": [
+            "s4-2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s4-2-p4-a"
+            ],
+            [
+              "s4-2-p4-b"
+            ],
+            [
+              "s4-2-p4-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "action"
+          ],
           "step": 5
         },
         {
@@ -407,9 +678,25 @@
           "id": "s4-2-15",
           "text": "On Monday, he brings Pam a box of cookies.",
           "task": "choose",
-          "scene": ["s4-2-p5-answer"],
-          "distractors": [["s4-2-p5-a"], ["s4-2-p5-b"], ["s4-2-p5-c"]],
-          "tests": ["role", "object", "object"],
+          "scene": [
+            "s4-2-p5-answer"
+          ],
+          "distractors": [
+            [
+              "s4-2-p5-a"
+            ],
+            [
+              "s4-2-p5-b"
+            ],
+            [
+              "s4-2-p5-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "object"
+          ],
           "step": 6
         },
         {
@@ -425,33 +712,51 @@
         "id": "s4-2-q1",
         "text": "Where does Walt live?",
         "type": "word",
-        "options": ["Oak Street", "Elm Street", "Main Street"],
+        "options": [
+          "Oak Street",
+          "Elm Street",
+          "Main Street"
+        ],
         "answer": "Oak Street",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s4-2-01"],
+        "source": [
+          "s4-2-01"
+        ],
         "hops": 1
       },
       {
         "id": "s4-2-q2",
         "text": "What drips in Walt's kitchen?",
         "type": "word",
-        "options": ["the faucet", "the roof", "the fridge"],
+        "options": [
+          "the faucet",
+          "the roof",
+          "the fridge"
+        ],
         "answer": "the faucet",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s4-2-02"],
+        "source": [
+          "s4-2-02"
+        ],
         "hops": 1
       },
       {
         "id": "s4-2-q4",
         "text": "What does Pam give Walt?",
         "type": "word",
-        "options": ["a wrench", "a hammer", "a saw"],
+        "options": [
+          "a wrench",
+          "a hammer",
+          "a saw"
+        ],
         "answer": "a wrench",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s4-2-08"],
+        "source": [
+          "s4-2-08"
+        ],
         "hops": 1
       },
       {
@@ -461,7 +766,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s4-2-05"],
+        "source": [
+          "s4-2-05"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -472,7 +779,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s4-2-04"],
+        "source": [
+          "s4-2-04"
+        ],
         "changed": "action",
         "hops": 1
       },
@@ -480,11 +789,17 @@
         "id": "s4-2-q8",
         "text": "How does Walt sleep at the start?",
         "type": "word",
-        "options": ["badly", "well", "late"],
+        "options": [
+          "badly",
+          "well",
+          "late"
+        ],
         "answer": "badly",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s4-2-03"],
+        "source": [
+          "s4-2-03"
+        ],
         "lure": "well",
         "hops": 1
       },
@@ -492,11 +807,19 @@
         "id": "s4-2-q9",
         "text": "What does Walt do first?",
         "type": "word",
-        "options": ["walks to the store", "pays Pam", "brings Pam cookies"],
+        "options": [
+          "walks to the store",
+          "pays Pam",
+          "brings Pam cookies"
+        ],
         "answer": "walks to the store",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s4-2-04", "s4-2-11", "s4-2-15"],
+        "source": [
+          "s4-2-04",
+          "s4-2-11",
+          "s4-2-15"
+        ],
         "hops": 2,
         "link": false
       },
@@ -504,11 +827,21 @@
         "id": "s4-2-q5",
         "text": "Why does Walt sleep well?",
         "type": "word",
-        "options": ["the faucet is fixed", "he reads a book", "the store is closed"],
+        "options": [
+          "the faucet is fixed",
+          "he reads a book",
+          "the store is closed"
+        ],
         "answer": "the faucet is fixed",
         "kind": "inference",
         "level": "Q5",
-        "source": ["s4-2-02", "s4-2-03", "s4-2-11", "s4-2-13", "s4-2-14"],
+        "source": [
+          "s4-2-02",
+          "s4-2-03",
+          "s4-2-11",
+          "s4-2-13",
+          "s4-2-14"
+        ],
         "hops": 3,
         "link": false
       },
@@ -516,11 +849,18 @@
         "id": "s4-2-q10",
         "text": "Why does Pam give Walt a wrench?",
         "type": "word",
-        "options": ["to fix the faucet", "to fix his car", "as a gift"],
+        "options": [
+          "to fix the faucet",
+          "to fix his car",
+          "as a gift"
+        ],
         "answer": "to fix the faucet",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s4-2-07", "s4-2-08"],
+        "source": [
+          "s4-2-07",
+          "s4-2-08"
+        ],
         "hops": 2,
         "link": false
       },
@@ -528,11 +868,18 @@
         "id": "s4-2-q6",
         "text": "Why does Walt bring Pam cookies?",
         "type": "word",
-        "options": ["to say thank you", "to sell them", "for her birthday"],
+        "options": [
+          "to say thank you",
+          "to sell them",
+          "for her birthday"
+        ],
         "answer": "to say thank you",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s4-2-15", "s4-2-16"],
+        "source": [
+          "s4-2-15",
+          "s4-2-16"
+        ],
         "hops": 1,
         "link": false
       }
@@ -541,9 +888,15 @@
   {
     "id": "s45-1",
     "title": "The yard sale",
-    "cover": { "object": "books", "tint": "#E8E0CC" },
+    "cover": {
+      "object": "books",
+      "tint": "#E8E0CC"
+    },
     "level": "S4",
-    "steps": { "max": 10, "typical": 4 },
+    "steps": {
+      "max": 10,
+      "typical": 4
+    },
     "note": "S4+ (upper S4): 3 people, two of them men, so 'he' must be tracked; one First/Then sequence; on/under/next to; size and color adjectives.",
     "characters": [
       {
@@ -577,9 +930,25 @@
           "id": "s45-1-03",
           "text": "First, they carry a long table to the yard.",
           "task": "choose",
-          "scene": ["s45-1-p1-answer"],
-          "distractors": [["s45-1-p1-a"], ["s45-1-p1-b"], ["s45-1-p1-c"]],
-          "tests": ["count", "object", "action"],
+          "scene": [
+            "s45-1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s45-1-p1-a"
+            ],
+            [
+              "s45-1-p1-b"
+            ],
+            [
+              "s45-1-p1-c"
+            ]
+          ],
+          "tests": [
+            "count",
+            "object",
+            "action"
+          ],
           "step": 5
         },
         {
@@ -600,9 +969,25 @@
           "id": "s45-1-06",
           "text": "Joe puts an old lamp on the table.",
           "task": "choose",
-          "scene": ["s45-1-p2-answer"],
-          "distractors": [["s45-1-p2-a"], ["s45-1-p2-b"], ["s45-1-p2-c"]],
-          "tests": ["place", "object", "who"],
+          "scene": [
+            "s45-1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s45-1-p2-a"
+            ],
+            [
+              "s45-1-p2-b"
+            ],
+            [
+              "s45-1-p2-c"
+            ]
+          ],
+          "tests": [
+            "place",
+            "object",
+            "who"
+          ],
           "step": 4
         },
         {
@@ -615,9 +1000,25 @@
           "id": "s45-1-08",
           "text": "Amy puts a big clock next to the lamp.",
           "task": "choose",
-          "scene": ["s45-1-p3-answer"],
-          "distractors": [["s45-1-p3-a"], ["s45-1-p3-b"], ["s45-1-p3-c"]],
-          "tests": ["who", "size", "place"],
+          "scene": [
+            "s45-1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s45-1-p3-a"
+            ],
+            [
+              "s45-1-p3-b"
+            ],
+            [
+              "s45-1-p3-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "size",
+            "place"
+          ],
           "step": 4
         },
         {
@@ -644,9 +1045,25 @@
           "id": "s45-1-12",
           "text": "He is eighty and walks with a cane.",
           "task": "choose",
-          "scene": ["s45-1-p4-answer"],
-          "distractors": [["s45-1-p4-a"], ["s45-1-p4-b"], ["s45-1-p4-c"]],
-          "tests": ["binding", "object", "object"],
+          "scene": [
+            "s45-1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s45-1-p4-a"
+            ],
+            [
+              "s45-1-p4-b"
+            ],
+            [
+              "s45-1-p4-c"
+            ]
+          ],
+          "tests": [
+            "binding",
+            "object",
+            "object"
+          ],
           "step": 8
         },
         {
@@ -659,9 +1076,25 @@
           "id": "s45-1-14",
           "text": "Then he sees a small red radio.",
           "task": "choose",
-          "scene": ["s45-1-p5-answer"],
-          "distractors": [["s45-1-p5-a"], ["s45-1-p5-b"], ["s45-1-p5-c"]],
-          "tests": ["size", "colour", "object"],
+          "scene": [
+            "s45-1-p5-answer"
+          ],
+          "distractors": [
+            [
+              "s45-1-p5-a"
+            ],
+            [
+              "s45-1-p5-b"
+            ],
+            [
+              "s45-1-p5-c"
+            ]
+          ],
+          "tests": [
+            "size",
+            "colour",
+            "object"
+          ],
           "step": 5
         },
         {
@@ -688,9 +1121,25 @@
           "id": "s45-1-18",
           "text": "At noon, Joe and Amy sit down on two chairs.",
           "task": "choose",
-          "scene": ["s45-1-p6-answer"],
-          "distractors": [["s45-1-p6-a"], ["s45-1-p6-b"], ["s45-1-p6-c"]],
-          "tests": ["action", "count", "who"],
+          "scene": [
+            "s45-1-p6-answer"
+          ],
+          "distractors": [
+            [
+              "s45-1-p6-a"
+            ],
+            [
+              "s45-1-p6-b"
+            ],
+            [
+              "s45-1-p6-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "count",
+            "who"
+          ],
           "step": 5
         },
         {
@@ -718,33 +1167,59 @@
         "id": "s45-1-q1",
         "text": "Who helps Joe with the yard sale?",
         "type": "word",
-        "options": ["his daughter", "his son", "his sister"],
+        "options": [
+          "his daughter",
+          "his son",
+          "his sister"
+        ],
         "answer": "his daughter",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s45-1-02"],
+        "source": [
+          "s45-1-02"
+        ],
         "hops": 1
       },
       {
         "id": "s45-1-q2",
         "text": "What do Joe and Amy do first?",
         "type": "word",
-        "options": ["carry a table", "put up a sign", "count the money"],
+        "options": [
+          "carry a table",
+          "put up a sign",
+          "count the money"
+        ],
         "answer": "carry a table",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s45-1-03"],
+        "source": [
+          "s45-1-03"
+        ],
         "hops": 1
       },
       {
         "id": "s45-1-q3",
         "text": "Where is the box of books?",
         "type": "picture",
-        "options": [["s45-1-pq1-answer"], ["s45-1-pq1-a"], ["s45-1-pq1-b"]],
-        "answer": ["s45-1-pq1-answer"],
+        "options": [
+          [
+            "s45-1-pq1-answer"
+          ],
+          [
+            "s45-1-pq1-a"
+          ],
+          [
+            "s45-1-pq1-b"
+          ]
+        ],
+        "answer": [
+          "s45-1-pq1-answer"
+        ],
         "kind": "literal",
         "level": "Q1",
-        "source": ["s45-1-07"],
+        "source": [
+          "s45-1-07"
+        ],
         "hops": 1
       },
       {
@@ -754,7 +1229,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s45-1-08"],
+        "source": [
+          "s45-1-08"
+        ],
         "changed": "size",
         "hops": 1
       },
@@ -765,7 +1242,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s45-1-14"],
+        "source": [
+          "s45-1-14"
+        ],
         "changed": "size",
         "lure": "big",
         "hops": 1
@@ -774,22 +1253,36 @@
         "id": "s45-1-q6",
         "text": "How much does Carl pay for the radio?",
         "type": "word",
-        "options": ["nothing", "two dollars", "ten dollars"],
+        "options": [
+          "nothing",
+          "two dollars",
+          "ten dollars"
+        ],
         "answer": "nothing",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s45-1-15", "s45-1-16"],
+        "source": [
+          "s45-1-15",
+          "s45-1-16"
+        ],
         "hops": 1
       },
       {
         "id": "s45-1-q4",
         "text": "Who walks with a cane?",
         "type": "word",
-        "options": ["Carl", "Joe", "Amy"],
+        "options": [
+          "Carl",
+          "Joe",
+          "Amy"
+        ],
         "answer": "Carl",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s45-1-11", "s45-1-12"],
+        "source": [
+          "s45-1-11",
+          "s45-1-12"
+        ],
         "hops": 2,
         "link": false
       },
@@ -797,11 +1290,18 @@
         "id": "s45-1-q9",
         "text": "Why does Joe take the clock from Amy?",
         "type": "word",
-        "options": ["It is heavy.", "It is broken.", "It is too loud."],
+        "options": [
+          "It is heavy.",
+          "It is broken.",
+          "It is too loud."
+        ],
         "answer": "It is heavy.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["s45-1-09", "s45-1-10"],
+        "source": [
+          "s45-1-09",
+          "s45-1-10"
+        ],
         "hops": 2,
         "link": false
       },
@@ -809,11 +1309,18 @@
         "id": "s45-1-q10",
         "text": "Why does Amy put a sign on the fence?",
         "type": "word",
-        "options": ["to tell people about the sale", "to fix the fence", "to sell the fence"],
+        "options": [
+          "to tell people about the sale",
+          "to fix the fence",
+          "to sell the fence"
+        ],
         "answer": "to tell people about the sale",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s45-1-04", "s45-1-05"],
+        "source": [
+          "s45-1-04",
+          "s45-1-05"
+        ],
         "hops": 2,
         "link": false
       },
@@ -824,7 +1331,10 @@
         "answer": "yes",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s45-1-20", "s45-1-21"],
+        "source": [
+          "s45-1-20",
+          "s45-1-21"
+        ],
         "hops": 2,
         "link": false
       }
@@ -833,9 +1343,15 @@
   {
     "id": "s5-1",
     "title": "The storm",
-    "cover": { "object": "umbrella", "tint": "#DDE3EC" },
+    "cover": {
+      "object": "umbrella",
+      "tint": "#DDE3EC"
+    },
     "level": "S5",
-    "steps": { "max": 10, "typical": 5 },
+    "steps": {
+      "max": 10,
+      "typical": 5
+    },
     "characters": [
       {
         "name": "Ray",
@@ -861,9 +1377,25 @@
         {
           "id": "s5-1-02",
           "text": "Nora and her son Ben live upstairs.",
-          "scene": ["s5-1-p1-answer"],
-          "distractors": [["s5-1-p1-a"], ["s5-1-p1-b"], ["s5-1-p1-c"]],
-          "tests": ["place", "place", "place"],
+          "scene": [
+            "s5-1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p1-a"
+            ],
+            [
+              "s5-1-p1-b"
+            ],
+            [
+              "s5-1-p1-c"
+            ]
+          ],
+          "tests": [
+            "place",
+            "place",
+            "place"
+          ],
           "step": 3,
           "task": "choose"
         },
@@ -896,9 +1428,25 @@
         {
           "id": "s5-1-07",
           "text": "At nine o'clock, all the lights go out.",
-          "scene": ["s5-1-p2-answer"],
-          "distractors": [["s5-1-p2-a"], ["s5-1-p2-b"], ["s5-1-p2-c"]],
-          "tests": ["quantifier", "quantifier", "state"],
+          "scene": [
+            "s5-1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p2-a"
+            ],
+            [
+              "s5-1-p2-b"
+            ],
+            [
+              "s5-1-p2-c"
+            ]
+          ],
+          "tests": [
+            "quantifier",
+            "quantifier",
+            "state"
+          ],
           "step": 5,
           "task": "choose"
         },
@@ -911,9 +1459,25 @@
         {
           "id": "s5-1-09",
           "text": "Upstairs, Nora and Ben find a flashlight.",
-          "scene": ["s5-1-p3-answer"],
-          "distractors": [["s5-1-p3-a"], ["s5-1-p3-b"], ["s5-1-p3-c"]],
-          "tests": ["place", "object", "binding"],
+          "scene": [
+            "s5-1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p3-a"
+            ],
+            [
+              "s5-1-p3-b"
+            ],
+            [
+              "s5-1-p3-c"
+            ]
+          ],
+          "tests": [
+            "place",
+            "object",
+            "binding"
+          ],
           "step": 5,
           "task": "choose"
         },
@@ -952,9 +1516,25 @@
         {
           "id": "s5-1-15",
           "text": "Ben gives Ray the flashlight.",
-          "scene": ["s5-1-p4-answer"],
-          "distractors": [["s5-1-p4-a"], ["s5-1-p4-b"], ["s5-1-p4-c"]],
-          "tests": ["role", "who", "object"],
+          "scene": [
+            "s5-1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p4-a"
+            ],
+            [
+              "s5-1-p4-b"
+            ],
+            [
+              "s5-1-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "who",
+            "object"
+          ],
           "step": 6,
           "task": "choose"
         },
@@ -975,9 +1555,25 @@
         {
           "id": "s5-1-18",
           "text": "Ray lights two candles on the table.",
-          "scene": ["s5-1-p5-answer"],
-          "distractors": [["s5-1-p5-a"], ["s5-1-p5-b"], ["s5-1-p5-c"]],
-          "tests": ["number", "number", "who"],
+          "scene": [
+            "s5-1-p5-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p5-a"
+            ],
+            [
+              "s5-1-p5-b"
+            ],
+            [
+              "s5-1-p5-c"
+            ]
+          ],
+          "tests": [
+            "number",
+            "number",
+            "who"
+          ],
           "step": 4,
           "task": "choose"
         },
@@ -1002,9 +1598,25 @@
         {
           "id": "s5-1-22",
           "text": "Nora makes hot cocoa on Ray's gas stove.",
-          "scene": ["s5-1-p6-answer"],
-          "distractors": [["s5-1-p6-a"], ["s5-1-p6-b"], ["s5-1-p6-c"]],
-          "tests": ["who", "object", "action"],
+          "scene": [
+            "s5-1-p6-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p6-a"
+            ],
+            [
+              "s5-1-p6-b"
+            ],
+            [
+              "s5-1-p6-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "action"
+          ],
           "step": 4,
           "task": "choose"
         }
@@ -1019,9 +1631,25 @@
         {
           "id": "s5-1-24",
           "text": "Ben is asleep on Ray's couch.",
-          "scene": ["s5-1-p7-answer"],
-          "distractors": [["s5-1-p7-a"], ["s5-1-p7-b"], ["s5-1-p7-c"]],
-          "tests": ["who", "state", "place"],
+          "scene": [
+            "s5-1-p7-answer"
+          ],
+          "distractors": [
+            [
+              "s5-1-p7-a"
+            ],
+            [
+              "s5-1-p7-b"
+            ],
+            [
+              "s5-1-p7-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "state",
+            "place"
+          ],
           "step": 3,
           "task": "choose"
         },
@@ -1044,33 +1672,51 @@
         "id": "s5-1-q1",
         "text": "Who lives upstairs?",
         "type": "word",
-        "options": ["Nora and Ben", "Ray", "Ray and Ben"],
+        "options": [
+          "Nora and Ben",
+          "Ray",
+          "Ray and Ben"
+        ],
         "answer": "Nora and Ben",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-1-02"],
+        "source": [
+          "s5-1-02"
+        ],
         "hops": 1
       },
       {
         "id": "s5-1-q3",
         "text": "Who gives Ray the flashlight?",
         "type": "word",
-        "options": ["Ben", "Nora", "Ray's sister"],
+        "options": [
+          "Ben",
+          "Nora",
+          "Ray's sister"
+        ],
         "answer": "Ben",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-1-15"],
+        "source": [
+          "s5-1-15"
+        ],
         "hops": 1
       },
       {
         "id": "s5-1-q4",
         "text": "What happened to Ray's car last winter?",
         "type": "word",
-        "options": ["A tree fell on it.", "It got stuck in snow.", "He sold it."],
+        "options": [
+          "A tree fell on it.",
+          "It got stuck in snow.",
+          "He sold it."
+        ],
         "answer": "A tree fell on it.",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-1-20"],
+        "source": [
+          "s5-1-20"
+        ],
         "hops": 1
       },
       {
@@ -1080,7 +1726,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-1-18"],
+        "source": [
+          "s5-1-18"
+        ],
         "changed": "number",
         "hops": 1
       },
@@ -1091,7 +1739,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-1-13"],
+        "source": [
+          "s5-1-13"
+        ],
         "changed": "negation",
         "hops": 1
       },
@@ -1099,11 +1749,18 @@
         "id": "s5-1-q9",
         "text": "How is Ray when Nora knocks?",
         "type": "word",
-        "options": ["all right", "hurt", "sick"],
+        "options": [
+          "all right",
+          "hurt",
+          "sick"
+        ],
         "answer": "all right",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s5-1-11", "s5-1-12"],
+        "source": [
+          "s5-1-11",
+          "s5-1-12"
+        ],
         "hops": 1
       },
       {
@@ -1113,7 +1770,11 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s5-1-02", "s5-1-10", "s5-1-24"],
+        "source": [
+          "s5-1-02",
+          "s5-1-10",
+          "s5-1-24"
+        ],
         "hops": 2,
         "link": false
       },
@@ -1121,11 +1782,18 @@
         "id": "s5-1-q7",
         "text": "Why does Ray want to buy a flashlight?",
         "type": "word",
-        "options": ["He did not have one.", "His flashlight is old.", "Ben wants one."],
+        "options": [
+          "He did not have one.",
+          "His flashlight is old.",
+          "Ben wants one."
+        ],
         "answer": "He did not have one.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["s5-1-13", "s5-1-26"],
+        "source": [
+          "s5-1-13",
+          "s5-1-26"
+        ],
         "hops": 2,
         "link": true
       },
@@ -1133,11 +1801,18 @@
         "id": "s5-1-q6",
         "text": "Why can Nora make a hot drink with no power?",
         "type": "word",
-        "options": ["The stove uses gas.", "The stove is new.", "Ben helps her."],
+        "options": [
+          "The stove uses gas.",
+          "The stove is new.",
+          "Ben helps her."
+        ],
         "answer": "The stove uses gas.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s5-1-07", "s5-1-22"],
+        "source": [
+          "s5-1-07",
+          "s5-1-22"
+        ],
         "hops": 2,
         "link": false
       },
@@ -1145,11 +1820,21 @@
         "id": "s5-1-q10",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["neighbors helping", "a broken car", "a guitar lesson"],
+        "options": [
+          "neighbors helping",
+          "a broken car",
+          "a guitar lesson"
+        ],
         "answer": "neighbors helping",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s5-1-09", "s5-1-10", "s5-1-11", "s5-1-14", "s5-1-15"],
+        "source": [
+          "s5-1-09",
+          "s5-1-10",
+          "s5-1-11",
+          "s5-1-14",
+          "s5-1-15"
+        ],
         "hops": 3,
         "link": false
       }
@@ -1158,9 +1843,15 @@
   {
     "id": "s5-2",
     "title": "The flat tire",
-    "cover": { "object": "tire", "tint": "#E4E2DA" },
+    "cover": {
+      "object": "tire",
+      "tint": "#E4E2DA"
+    },
     "level": "S5",
-    "steps": { "max": 11, "typical": 10 },
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Past tense throughout (step 9), typical step 10. Stretch sentences s5-2-13 and s5-2-15 are step 11 (after he...: told out of order). No question uses them. Pictures: docs/illustration-plan.md (s5-2-p1..p5).",
     "characters": [
       {
@@ -1197,9 +1888,25 @@
           "text": "The back tire was flat.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-2-p1-answer"],
-          "distractors": [["s5-2-p1-a"], ["s5-2-p1-b"], ["s5-2-p1-c"]],
-          "tests": ["place", "state", "object"]
+          "scene": [
+            "s5-2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s5-2-p1-a"
+            ],
+            [
+              "s5-2-p1-b"
+            ],
+            [
+              "s5-2-p1-c"
+            ]
+          ],
+          "tests": [
+            "place",
+            "state",
+            "object"
+          ]
         }
       ],
       [
@@ -1214,9 +1921,25 @@
           "text": "Carl came over and brought his car jack.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-2-p2-answer"],
-          "distractors": [["s5-2-p2-a"], ["s5-2-p2-b"], ["s5-2-p2-c"]],
-          "tests": ["who", "object", "object"]
+          "scene": [
+            "s5-2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s5-2-p2-a"
+            ],
+            [
+              "s5-2-p2-b"
+            ],
+            [
+              "s5-2-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "object"
+          ]
         },
         {
           "id": "s5-2-07",
@@ -1237,9 +1960,25 @@
           "text": "Then he used a wrench to take off the wheel.",
           "step": 10,
           "task": "choose",
-          "scene": ["s5-2-p3-answer"],
-          "distractors": [["s5-2-p3-a"], ["s5-2-p3-b"], ["s5-2-p3-c"]],
-          "tests": ["object", "object", "action"]
+          "scene": [
+            "s5-2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s5-2-p3-a"
+            ],
+            [
+              "s5-2-p3-b"
+            ],
+            [
+              "s5-2-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "action"
+          ]
         },
         {
           "id": "s5-2-10",
@@ -1252,9 +1991,25 @@
           "text": "Carl gave Joe the spare tire.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-2-p4-answer"],
-          "distractors": [["s5-2-p4-a"], ["s5-2-p4-b"], ["s5-2-p4-c"]],
-          "tests": ["who", "object", "object"]
+          "scene": [
+            "s5-2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s5-2-p4-a"
+            ],
+            [
+              "s5-2-p4-b"
+            ],
+            [
+              "s5-2-p4-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "object"
+          ]
         },
         {
           "id": "s5-2-12",
@@ -1275,9 +2030,25 @@
           "text": "Joe shook Carl's hand and said, \"Thank you!\"",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-2-p5-answer"],
-          "distractors": [["s5-2-p5-a"], ["s5-2-p5-b"], ["s5-2-p5-c"]],
-          "tests": ["action", "who", "action"]
+          "scene": [
+            "s5-2-p5-answer"
+          ],
+          "distractors": [
+            [
+              "s5-2-p5-a"
+            ],
+            [
+              "s5-2-p5-b"
+            ],
+            [
+              "s5-2-p5-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "who",
+            "action"
+          ]
         },
         {
           "id": "s5-2-15",
@@ -1298,11 +2069,17 @@
         "id": "s5-2-q1",
         "text": "What did Joe put on the car?",
         "type": "word",
-        "options": ["the spare tire", "a new seat", "the jack"],
+        "options": [
+          "the spare tire",
+          "a new seat",
+          "the jack"
+        ],
         "answer": "the spare tire",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-2-12"],
+        "source": [
+          "s5-2-12"
+        ],
         "lure": "the jack",
         "hops": 1
       },
@@ -1313,7 +2090,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-2-05"],
+        "source": [
+          "s5-2-05"
+        ],
         "changed": "who",
         "hops": 1
       },
@@ -1324,7 +2103,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-2-10"],
+        "source": [
+          "s5-2-10"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -1335,18 +2116,27 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s5-2-03"],
+        "source": [
+          "s5-2-03"
+        ],
         "hops": 1
       },
       {
         "id": "s5-2-q5",
         "text": "Whose jack did Joe use?",
         "type": "word",
-        "options": ["Carl's", "his own", "Amy's"],
+        "options": [
+          "Carl's",
+          "his own",
+          "Amy's"
+        ],
         "answer": "Carl's",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s5-2-06", "s5-2-08"],
+        "source": [
+          "s5-2-06",
+          "s5-2-08"
+        ],
         "hops": 2,
         "link": false
       },
@@ -1354,11 +2144,17 @@
         "id": "s5-2-q6",
         "text": "Why did Joe do the lifting?",
         "type": "word",
-        "options": ["Carl walked with a cane.", "Carl was at work.", "The car was light."],
+        "options": [
+          "Carl walked with a cane.",
+          "Carl was at work.",
+          "The car was light."
+        ],
         "answer": "Carl walked with a cane.",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-2-07"],
+        "source": [
+          "s5-2-07"
+        ],
         "hops": 1,
         "link": true
       },
@@ -1366,11 +2162,18 @@
         "id": "s5-2-q7",
         "text": "Why was Joe late for work?",
         "type": "word",
-        "options": ["He fixed the tire first.", "He slept late.", "The bus was late."],
+        "options": [
+          "He fixed the tire first.",
+          "He slept late.",
+          "The bus was late."
+        ],
         "answer": "He fixed the tire first.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s5-2-12", "s5-2-16"],
+        "source": [
+          "s5-2-12",
+          "s5-2-16"
+        ],
         "hops": 2,
         "link": false
       },
@@ -1378,11 +2181,20 @@
         "id": "s5-2-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["fixing a flat tire", "buying a new car", "a day at work"],
+        "options": [
+          "fixing a flat tire",
+          "buying a new car",
+          "a day at work"
+        ],
         "answer": "fixing a flat tire",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s5-2-04", "s5-2-09", "s5-2-12", "s5-2-16"],
+        "source": [
+          "s5-2-04",
+          "s5-2-09",
+          "s5-2-12",
+          "s5-2-16"
+        ],
         "hops": 3,
         "link": false
       }
@@ -1391,10 +2203,16 @@
   {
     "id": "s5-3",
     "title": "The boiler",
-    "cover": { "object": "wirebrush", "tint": "#E6DED6" },
+    "cover": {
+      "object": "wirebrush",
+      "tint": "#E6DED6"
+    },
     "level": "S5",
     "group": "longer",
-    "steps": { "max": 10, "typical": 10 },
+    "steps": {
+      "max": 10,
+      "typical": 10
+    },
     "note": "Joe's own repair (owner's account). Past tense throughout (step 9), typical step 10. Stretch sentences s5-3-07 and s5-3-12 are really step 11 (after / before: told out of order); the gate only takes steps 1-10, so they are tagged 10. No question uses them. 'CO' appears once; 'fiberglass insulation' kept at the owner's request. Pictures: docs/illustration-plan.md (s5-3-p1..p4; p5 dropped).",
     "characters": [
       {
@@ -1435,9 +2253,25 @@
           "text": "He wore gloves to take out the fiberglass insulation.",
           "step": 10,
           "task": "choose",
-          "scene": ["s5-3-p1-answer"],
-          "distractors": [["s5-3-p1-a"], ["s5-3-p1-b"], ["s5-3-p1-c"]],
-          "tests": ["object", "object", "who"]
+          "scene": [
+            "s5-3-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s5-3-p1-a"
+            ],
+            [
+              "s5-3-p1-b"
+            ],
+            [
+              "s5-3-p1-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "who"
+          ]
         }
       ],
       [
@@ -1452,9 +2286,25 @@
           "text": "He cleaned the fins with a brush and a vacuum.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-3-p2-answer"],
-          "distractors": [["s5-3-p2-a"], ["s5-3-p2-b"], ["s5-3-p2-c"]],
-          "tests": ["object", "object", "who"]
+          "scene": [
+            "s5-3-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s5-3-p2-a"
+            ],
+            [
+              "s5-3-p2-b"
+            ],
+            [
+              "s5-3-p2-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "who"
+          ]
         },
         {
           "id": "s5-3-07",
@@ -1475,9 +2325,25 @@
           "text": "Joe put space heaters in the rooms to keep them warm.",
           "step": 10,
           "task": "choose",
-          "scene": ["s5-3-p3-answer"],
-          "distractors": [["s5-3-p3-a"], ["s5-3-p3-b"], ["s5-3-p3-c"]],
-          "tests": ["object", "object", "who"]
+          "scene": [
+            "s5-3-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s5-3-p3-a"
+            ],
+            [
+              "s5-3-p3-b"
+            ],
+            [
+              "s5-3-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "who"
+          ]
         },
         {
           "id": "s5-3-10",
@@ -1490,9 +2356,25 @@
           "text": "Joe checked the thermostat many times a day.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-3-p4-answer"],
-          "distractors": [["s5-3-p4-a"], ["s5-3-p4-b"], ["s5-3-p4-c"]],
-          "tests": ["object", "object", "who"]
+          "scene": [
+            "s5-3-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s5-3-p4-a"
+            ],
+            [
+              "s5-3-p4-b"
+            ],
+            [
+              "s5-3-p4-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "who"
+          ]
         },
         {
           "id": "s5-3-12",
@@ -1533,11 +2415,17 @@
         "id": "s5-3-q1",
         "text": "Who did Joe ask if they were warm?",
         "type": "word",
-        "options": ["Amy and Carl", "only Amy", "only Carl"],
+        "options": [
+          "Amy and Carl",
+          "only Amy",
+          "only Carl"
+        ],
         "answer": "Amy and Carl",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-3-10"],
+        "source": [
+          "s5-3-10"
+        ],
         "hops": 1
       },
       {
@@ -1547,7 +2435,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-3-13"],
+        "source": [
+          "s5-3-13"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -1558,7 +2448,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-3-02"],
+        "source": [
+          "s5-3-02"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -1569,18 +2461,27 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s5-3-16"],
+        "source": [
+          "s5-3-16"
+        ],
         "hops": 1
       },
       {
         "id": "s5-3-q5",
         "text": "What did Joe find under the insulation?",
         "type": "word",
-        "options": ["soot and carbon", "a broken valve", "water"],
+        "options": [
+          "soot and carbon",
+          "a broken valve",
+          "water"
+        ],
         "answer": "soot and carbon",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s5-3-04", "s5-3-05"],
+        "source": [
+          "s5-3-04",
+          "s5-3-05"
+        ],
         "lure": "a broken valve",
         "hops": 2,
         "link": false
@@ -1589,11 +2490,17 @@
         "id": "s5-3-q6",
         "text": "Why did the house get cold?",
         "type": "word",
-        "options": ["The boiler work took two days.", "A window was open.", "It snowed."],
+        "options": [
+          "The boiler work took two days.",
+          "A window was open.",
+          "It snowed."
+        ],
         "answer": "The boiler work took two days.",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-3-08"],
+        "source": [
+          "s5-3-08"
+        ],
         "hops": 1,
         "link": true
       },
@@ -1601,11 +2508,18 @@
         "id": "s5-3-q7",
         "text": "Why did Joe check the heat in each room?",
         "type": "word",
-        "options": ["One valve did not turn on.", "He lost his keys.", "Amy asked him to."],
+        "options": [
+          "One valve did not turn on.",
+          "He lost his keys.",
+          "Amy asked him to."
+        ],
         "answer": "One valve did not turn on.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["s5-3-14", "s5-3-15"],
+        "source": [
+          "s5-3-14",
+          "s5-3-15"
+        ],
         "hops": 2,
         "link": false
       },
@@ -1613,11 +2527,20 @@
         "id": "s5-3-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["fixing a boiler", "buying a heater", "a trip to the store"],
+        "options": [
+          "fixing a boiler",
+          "buying a heater",
+          "a trip to the store"
+        ],
         "answer": "fixing a boiler",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s5-3-03", "s5-3-06", "s5-3-13", "s5-3-16"],
+        "source": [
+          "s5-3-03",
+          "s5-3-06",
+          "s5-3-13",
+          "s5-3-16"
+        ],
         "hops": 3,
         "link": false
       }
@@ -1626,10 +2549,16 @@
   {
     "id": "s5-4",
     "title": "Gym day",
-    "cover": { "object": "kettlebell", "tint": "#E0E6DE" },
+    "cover": {
+      "object": "kettlebell",
+      "tint": "#E0E6DE"
+    },
     "level": "S5",
     "group": "legacy",
-    "steps": { "max": 10, "typical": 10 },
+    "steps": {
+      "max": 10,
+      "typical": 10
+    },
     "note": "Gym part 1 of 2: teaches four exercise names (stair machine, lat pulldown, chest press, kettlebell), one per sentence, each introduced by a picture task, then said again in Joe's answer to 'what did you do at the gym?'. Part 2 (s5-5) reviews them and adds sled, lunges, seated rows. Stretch sentence s5-4-08 is really step 11 (after he...); tagged 10 because the gate only takes 1-10. No question uses it.",
     "characters": [
       {
@@ -1660,9 +2589,25 @@
           "text": "But it was raining, so Amy drove him in her car.",
           "step": 10,
           "task": "choose",
-          "scene": ["s5-4-p1-answer"],
-          "distractors": [["s5-4-p1-a"], ["s5-4-p1-b"], ["s5-4-p1-c"]],
-          "tests": ["action", "action", "role"]
+          "scene": [
+            "s5-4-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s5-4-p1-a"
+            ],
+            [
+              "s5-4-p1-b"
+            ],
+            [
+              "s5-4-p1-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "role"
+          ]
         }
       ],
       [
@@ -1677,9 +2622,25 @@
           "text": "First, he climbed the stair machine for ten minutes.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-4-p2-answer"],
-          "distractors": [["s5-4-p2-a"], ["s5-4-p2-b"], ["s5-4-p2-c"]],
-          "tests": ["object", "object", "action"]
+          "scene": [
+            "s5-4-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s5-4-p2-a"
+            ],
+            [
+              "s5-4-p2-b"
+            ],
+            [
+              "s5-4-p2-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "action"
+          ]
         },
         {
           "id": "s5-4-06",
@@ -1692,9 +2653,25 @@
           "text": "Next, he sat at the lat pulldown and pulled the bar down.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-4-p3-answer"],
-          "distractors": [["s5-4-p3-a"], ["s5-4-p3-b"], ["s5-4-p3-c"]],
-          "tests": ["object", "action", "who"]
+          "scene": [
+            "s5-4-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s5-4-p3-a"
+            ],
+            [
+              "s5-4-p3-b"
+            ],
+            [
+              "s5-4-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "action",
+            "who"
+          ]
         }
       ],
       [
@@ -1709,9 +2686,25 @@
           "text": "Then he used the chest press to push the handles out.",
           "step": 10,
           "task": "choose",
-          "scene": ["s5-4-p4-answer"],
-          "distractors": [["s5-4-p4-a"], ["s5-4-p4-b"], ["s5-4-p4-c"]],
-          "tests": ["object", "action", "who"]
+          "scene": [
+            "s5-4-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s5-4-p4-a"
+            ],
+            [
+              "s5-4-p4-b"
+            ],
+            [
+              "s5-4-p4-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "action",
+            "who"
+          ]
         },
         {
           "id": "s5-4-10",
@@ -1726,9 +2719,25 @@
           "text": "Last, he swung a kettlebell with both hands.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-4-p5-answer"],
-          "distractors": [["s5-4-p5-a"], ["s5-4-p5-b"], ["s5-4-p5-c"]],
-          "tests": ["object", "object", "action"]
+          "scene": [
+            "s5-4-p5-answer"
+          ],
+          "distractors": [
+            [
+              "s5-4-p5-a"
+            ],
+            [
+              "s5-4-p5-b"
+            ],
+            [
+              "s5-4-p5-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "action"
+          ]
         },
         {
           "id": "s5-4-12",
@@ -1767,11 +2776,17 @@
         "id": "s5-4-q1",
         "text": "What did Amy ask Joe?",
         "type": "word",
-        "options": ["what he did at the gym", "where her car was", "if he was hungry"],
+        "options": [
+          "what he did at the gym",
+          "where her car was",
+          "if he was hungry"
+        ],
         "answer": "what he did at the gym",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-4-13"],
+        "source": [
+          "s5-4-13"
+        ],
         "hops": 1
       },
       {
@@ -1781,7 +2796,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-4-14"],
+        "source": [
+          "s5-4-14"
+        ],
         "changed": "object",
         "hops": 1
       },
@@ -1792,7 +2809,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-4-04"],
+        "source": [
+          "s5-4-04"
+        ],
         "changed": "number",
         "hops": 1
       },
@@ -1803,18 +2822,27 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s5-4-12"],
+        "source": [
+          "s5-4-12"
+        ],
         "hops": 1
       },
       {
         "id": "s5-4-q6",
         "text": "What made Joe's legs tired?",
         "type": "word",
-        "options": ["the stair machine", "the bike", "the treadmill"],
+        "options": [
+          "the stair machine",
+          "the bike",
+          "the treadmill"
+        ],
         "answer": "the stair machine",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s5-4-05", "s5-4-06"],
+        "source": [
+          "s5-4-05",
+          "s5-4-06"
+        ],
         "lure": "the bike",
         "hops": 2,
         "link": false
@@ -1823,11 +2851,17 @@
         "id": "s5-4-q7",
         "text": "Why did Joe choose a light weight?",
         "type": "word",
-        "options": ["so he could do it well", "so he could go home early", "because Amy told him to"],
+        "options": [
+          "so he could do it well",
+          "so he could go home early",
+          "because Amy told him to"
+        ],
         "answer": "so he could do it well",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-4-10"],
+        "source": [
+          "s5-4-10"
+        ],
         "hops": 1,
         "link": true
       },
@@ -1835,11 +2869,21 @@
         "id": "s5-4-q8",
         "text": "Why was Joe tired at the end?",
         "type": "word",
-        "options": ["He worked hard at the gym.", "He did not sleep.", "He walked home in the rain."],
+        "options": [
+          "He worked hard at the gym.",
+          "He did not sleep.",
+          "He walked home in the rain."
+        ],
         "answer": "He worked hard at the gym.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s5-4-05", "s5-4-07", "s5-4-09", "s5-4-11", "s5-4-16"],
+        "source": [
+          "s5-4-05",
+          "s5-4-07",
+          "s5-4-09",
+          "s5-4-11",
+          "s5-4-16"
+        ],
         "hops": 3,
         "link": false
       },
@@ -1850,7 +2894,10 @@
         "answer": "yes",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s5-4-12", "s5-4-16"],
+        "source": [
+          "s5-4-12",
+          "s5-4-16"
+        ],
         "hops": 2,
         "link": false
       }
@@ -1859,10 +2906,16 @@
   {
     "id": "s5-5",
     "title": "Back at the gym",
-    "cover": { "object": "waterbottle", "tint": "#DCE7E6" },
+    "cover": {
+      "object": "waterbottle",
+      "tint": "#DCE7E6"
+    },
     "level": "S5",
     "group": "legacy",
-    "steps": { "max": 10, "typical": 10 },
+    "steps": {
+      "max": 10,
+      "typical": 10
+    },
     "note": "Gym part 2 of 2 (read after s5-4 'Gym day'). Reviews the stair machine and the lat pulldown from part 1, teaches three new names (pushed the sled, lunges, seated rows), one per sentence with a picture task, then Joe says them again to Amy. Seated rows are set against the lat pulldown on purpose (s5-5-10, question q6). Stretch sentence s5-5-11 is really step 11 (after he...); tagged 10 because the gate only takes 1-10. No question uses it.",
     "characters": [
       {
@@ -1899,9 +2952,25 @@
           "text": "Then he pushed the sled from one wall to the other.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-5-p1-answer"],
-          "distractors": [["s5-5-p1-a"], ["s5-5-p1-b"], ["s5-5-p1-c"]],
-          "tests": ["action", "action", "who"]
+          "scene": [
+            "s5-5-p1-answer"
+          ],
+          "distractors": [
+            [
+              "s5-5-p1-a"
+            ],
+            [
+              "s5-5-p1-b"
+            ],
+            [
+              "s5-5-p1-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "who"
+          ]
         }
       ],
       [
@@ -1916,9 +2985,25 @@
           "text": "Next, he did lunges across the room.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-5-p2-answer"],
-          "distractors": [["s5-5-p2-a"], ["s5-5-p2-b"], ["s5-5-p2-c"]],
-          "tests": ["action", "action", "who"]
+          "scene": [
+            "s5-5-p2-answer"
+          ],
+          "distractors": [
+            [
+              "s5-5-p2-a"
+            ],
+            [
+              "s5-5-p2-b"
+            ],
+            [
+              "s5-5-p2-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "action",
+            "who"
+          ]
         },
         {
           "id": "s5-5-07",
@@ -1933,9 +3018,25 @@
           "text": "Then he sat down to do seated rows.",
           "step": 10,
           "task": "choose",
-          "scene": ["s5-5-p3-answer"],
-          "distractors": [["s5-5-p3-a"], ["s5-5-p3-b"], ["s5-5-p3-c"]],
-          "tests": ["object", "who", "place"]
+          "scene": [
+            "s5-5-p3-answer"
+          ],
+          "distractors": [
+            [
+              "s5-5-p3-a"
+            ],
+            [
+              "s5-5-p3-b"
+            ],
+            [
+              "s5-5-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "place"
+          ]
         },
         {
           "id": "s5-5-09",
@@ -1968,9 +3069,25 @@
           "text": "At the store, he put milk, eggs, and bread in a basket.",
           "step": 9,
           "task": "choose",
-          "scene": ["s5-5-p4-answer"],
-          "distractors": [["s5-5-p4-a"], ["s5-5-p4-b"], ["s5-5-p4-c"]],
-          "tests": ["object", "object", "object"]
+          "scene": [
+            "s5-5-p4-answer"
+          ],
+          "distractors": [
+            [
+              "s5-5-p4-a"
+            ],
+            [
+              "s5-5-p4-b"
+            ],
+            [
+              "s5-5-p4-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "object",
+            "object"
+          ]
         },
         {
           "id": "s5-5-14",
@@ -1997,11 +3114,17 @@
         "id": "s5-5-q1",
         "text": "What did Joe do to warm up?",
         "type": "word",
-        "options": ["the stair machine", "the sled", "lunges"],
+        "options": [
+          "the stair machine",
+          "the sled",
+          "lunges"
+        ],
         "answer": "the stair machine",
         "kind": "literal",
         "level": "Q1",
-        "source": ["s5-5-03"],
+        "source": [
+          "s5-5-03"
+        ],
         "hops": 1
       },
       {
@@ -2011,7 +3134,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-5-09"],
+        "source": [
+          "s5-5-09"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -2022,7 +3147,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["s5-5-04"],
+        "source": [
+          "s5-5-04"
+        ],
         "changed": "action",
         "hops": 1
       },
@@ -2033,18 +3160,27 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s5-5-02"],
+        "source": [
+          "s5-5-02"
+        ],
         "hops": 1
       },
       {
         "id": "s5-5-q6",
         "text": "What were the seated rows like?",
         "type": "word",
-        "options": ["the lat pulldown", "the chest press", "the stair machine"],
+        "options": [
+          "the lat pulldown",
+          "the chest press",
+          "the stair machine"
+        ],
         "answer": "the lat pulldown",
         "kind": "literal",
         "level": "Q4",
-        "source": ["s5-5-08", "s5-5-10"],
+        "source": [
+          "s5-5-08",
+          "s5-5-10"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2052,11 +3188,17 @@
         "id": "s5-5-q7",
         "text": "Why did Amy send Joe a text?",
         "type": "word",
-        "options": ["to ask him to get food", "to ask about the gym", "to say she was out"],
+        "options": [
+          "to ask him to get food",
+          "to ask about the gym",
+          "to say she was out"
+        ],
         "answer": "to ask him to get food",
         "kind": "literal",
         "level": "Q3",
-        "source": ["s5-5-12"],
+        "source": [
+          "s5-5-12"
+        ],
         "hops": 1,
         "link": false
       },
@@ -2064,11 +3206,18 @@
         "id": "s5-5-q5",
         "text": "Why did Joe's legs shake?",
         "type": "word",
-        "options": ["Lunges are hard on the legs.", "The room was cold.", "He was scared."],
+        "options": [
+          "Lunges are hard on the legs.",
+          "The room was cold.",
+          "He was scared."
+        ],
         "answer": "Lunges are hard on the legs.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["s5-5-06", "s5-5-07"],
+        "source": [
+          "s5-5-06",
+          "s5-5-07"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2076,11 +3225,20 @@
         "id": "s5-5-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["the gym and the store", "a long bike ride", "cooking dinner"],
+        "options": [
+          "the gym and the store",
+          "a long bike ride",
+          "cooking dinner"
+        ],
         "answer": "the gym and the store",
         "kind": "inference",
         "level": "Q7",
-        "source": ["s5-5-03", "s5-5-08", "s5-5-13", "s5-5-16"],
+        "source": [
+          "s5-5-03",
+          "s5-5-08",
+          "s5-5-13",
+          "s5-5-16"
+        ],
         "hops": 3,
         "link": false
       }
@@ -2089,10 +3247,19 @@
   {
     "id": "g-r1c1",
     "title": "The lawn mower",
-    "cover": { "object": "mower", "tint": "#DFE8D6" },
+    "cover": {
+      "object": "mower",
+      "tint": "#DFE8D6"
+    },
     "level": "S5",
-    "grid": [1, 1],
-    "steps": {"max": 11, "typical": 10},
+    "grid": [
+      1,
+      1
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Grid row 1, column 1. Steps: 9 x7, 10 x7, 11 x2. Questions (abstraction): Q1 x2, Q2 x2, Q3 x1, Q4 x1, Q6 x1, Q7 x1; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -2115,9 +3282,25 @@
         {
           "id": "g-r1c1-02",
           "text": "Joe pushed the lawn mower out of the garage.",
-          "scene": ["g-r1c1-p1-answer"],
-          "distractors": [["g-r1c1-p1-a"], ["g-r1c1-p1-b"], ["g-r1c1-p1-c"]],
-          "tests": ["who", "object", "place"],
+          "scene": [
+            "g-r1c1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1-p1-a"
+            ],
+            [
+              "g-r1c1-p1-b"
+            ],
+            [
+              "g-r1c1-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -2156,9 +3339,25 @@
         {
           "id": "g-r1c1-08",
           "text": "He gave Joe his red gas can.",
-          "scene": ["g-r1c1-p2-answer"],
-          "distractors": [["g-r1c1-p2-a"], ["g-r1c1-p2-b"], ["g-r1c1-p2-c"]],
-          "tests": ["role", "colour", "object"],
+          "scene": [
+            "g-r1c1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1-p2-a"
+            ],
+            [
+              "g-r1c1-p2-b"
+            ],
+            [
+              "g-r1c1-p2-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "colour",
+            "object"
+          ],
           "step": 9,
           "task": "choose"
         }
@@ -2167,9 +3366,25 @@
         {
           "id": "g-r1c1-09",
           "text": "Joe filled the tank, and the mower started again.",
-          "scene": ["g-r1c1-p3-answer"],
-          "distractors": [["g-r1c1-p3-a"], ["g-r1c1-p3-b"], ["g-r1c1-p3-c"]],
-          "tests": ["who", "object", "action"],
+          "scene": [
+            "g-r1c1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1-p3-a"
+            ],
+            [
+              "g-r1c1-p3-b"
+            ],
+            [
+              "g-r1c1-p3-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "action"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2182,9 +3397,25 @@
         {
           "id": "g-r1c1-11",
           "text": "Joe drank a bottle of water after he finished.",
-          "scene": ["g-r1c1-p4-answer"],
-          "distractors": [["g-r1c1-p4-a"], ["g-r1c1-p4-b"], ["g-r1c1-p4-c"]],
-          "tests": ["time", "object", "who"],
+          "scene": [
+            "g-r1c1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1-p4-a"
+            ],
+            [
+              "g-r1c1-p4-b"
+            ],
+            [
+              "g-r1c1-p4-c"
+            ]
+          ],
+          "tests": [
+            "time",
+            "object",
+            "who"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -2199,9 +3430,25 @@
         {
           "id": "g-r1c1-13",
           "text": "Carl sat on his porch, and Joe sat with him.",
-          "scene": ["g-r1c1-p5-answer"],
-          "distractors": [["g-r1c1-p5-a"], ["g-r1c1-p5-b"], ["g-r1c1-p5-c"]],
-          "tests": ["count", "action", "place"],
+          "scene": [
+            "g-r1c1-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1-p5-a"
+            ],
+            [
+              "g-r1c1-p5-b"
+            ],
+            [
+              "g-r1c1-p5-c"
+            ]
+          ],
+          "tests": [
+            "count",
+            "action",
+            "place"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2230,11 +3477,17 @@
         "id": "g-r1c1-q1",
         "text": "What did Carl give Joe?",
         "type": "word",
-        "options": ["a gas can", "a water bottle", "a rake"],
+        "options": [
+          "a gas can",
+          "a water bottle",
+          "a rake"
+        ],
         "answer": "a gas can",
         "kind": "literal",
         "level": "Q1",
-        "source": ["g-r1c1-08"],
+        "source": [
+          "g-r1c1-08"
+        ],
         "lure": "a water bottle",
         "hops": 1
       },
@@ -2242,11 +3495,17 @@
         "id": "g-r1c1-q2",
         "text": "Where did the two men sit?",
         "type": "word",
-        "options": ["on Carl's porch", "in Joe's kitchen", "in the car"],
+        "options": [
+          "on Carl's porch",
+          "in Joe's kitchen",
+          "in the car"
+        ],
         "answer": "on Carl's porch",
         "kind": "literal",
         "level": "Q1",
-        "source": ["g-r1c1-13"],
+        "source": [
+          "g-r1c1-13"
+        ],
         "hops": 1
       },
       {
@@ -2256,7 +3515,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r1c1-05"],
+        "source": [
+          "g-r1c1-05"
+        ],
         "changed": "who",
         "hops": 1
       },
@@ -2267,7 +3528,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r1c1-01"],
+        "source": [
+          "g-r1c1-01"
+        ],
         "changed": "size",
         "hops": 1
       },
@@ -2278,7 +3541,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r1c1-04"],
+        "source": [
+          "g-r1c1-04"
+        ],
         "hops": 1
       },
       {
@@ -2288,7 +3553,10 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q4",
-        "source": ["g-r1c1-05", "g-r1c1-08"],
+        "source": [
+          "g-r1c1-05",
+          "g-r1c1-08"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2296,11 +3564,18 @@
         "id": "g-r1c1-q7",
         "text": "Why did the mower stop?",
         "type": "word",
-        "options": ["It had no gas.", "It was too hot.", "Carl turned it off."],
+        "options": [
+          "It had no gas.",
+          "It was too hot.",
+          "Carl turned it off."
+        ],
         "answer": "It had no gas.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r1c1-03", "g-r1c1-04"],
+        "source": [
+          "g-r1c1-03",
+          "g-r1c1-04"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2308,11 +3583,506 @@
         "id": "g-r1c1-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["mowing the lawn", "fixing a car", "a hot day at the park"],
+        "options": [
+          "mowing the lawn",
+          "fixing a car",
+          "a hot day at the park"
+        ],
         "answer": "mowing the lawn",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r1c1-02", "g-r1c1-03", "g-r1c1-09", "g-r1c1-16"],
+        "source": [
+          "g-r1c1-02",
+          "g-r1c1-03",
+          "g-r1c1-09",
+          "g-r1c1-16"
+        ],
+        "hops": 3,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "g-r1c1b",
+    "title": "The new mailbox",
+    "cover": {
+      "object": "mailbox",
+      "tint": "#E2E6EE"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      1
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Grid row 1, column 1, second story (M2 test: pictures from short specs in content/specs.json). Steps: 9 x6, 10 x6, 11 x1. Questions (abstraction): Q1 x2, Q2 x2, Q3 x1, Q4 x1, Q5 x2, Q6 x1, Q7 x1; hops 1 x7, 2 x2, 3 x1. Pictures: 4 choose + 1 build (g-r1c1b-p1..p5).",
+    "characters": [
+      {
+        "name": "Joe",
+        "note": "Man, about 60. Bald with a short grey beard. Always a blue T-shirt, jeans, and a name card 'Joe'. Shown on the left of shared scenes."
+      },
+      {
+        "name": "Carl",
+        "note": "Man, about 80, the neighbor. White hair, clean-shaven, glasses, brown flat cap. Always a brown jacket and a name card 'Carl'. ALWAYS holds a wooden cane in his right hand. Shown on the right."
+      },
+      {
+        "name": "Amy",
+        "note": "Woman, about 30, Joe's daughter. Long dark hair worn down. Always a yellow sweater, dark pants, and a name card 'Amy'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "g-r1c1b-01",
+          "text": "A storm came through on Sunday night.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "g-r1c1b-02",
+          "text": "In the morning, Joe walked out to the street.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "g-r1c1b-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1b-p1-a"
+            ],
+            [
+              "g-r1c1b-p1-b"
+            ],
+            [
+              "g-r1c1b-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "place"
+          ]
+        },
+        {
+          "id": "g-r1c1b-03",
+          "text": "His mailbox lay on the ground, and the post was broken.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "g-r1c1b-04",
+          "text": "Joe's daughter Amy drove him to the hardware store.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "g-r1c1b-05",
+          "text": "Joe picked out a new mailbox, and Amy found paint.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "g-r1c1b-06",
+          "text": "In the hardware store, Amy held a yellow can of paint.",
+          "step": 9,
+          "task": "build",
+          "scene": {
+            "bg": "@where",
+            "people": [
+              "@what"
+            ]
+          },
+          "slots": [
+            {
+              "key": "what",
+              "label": "What",
+              "icon": "plus",
+              "options": [
+                {
+                  "id": "paintcan",
+                  "value": {
+                    "who": "amy",
+                    "pose": "stand",
+                    "holds": "paintcan",
+                    "holdColour": "@colour"
+                  },
+                  "label": "can of paint",
+                  "tile": {
+                    "object": "paintcan",
+                    "colour": true,
+                    "opts": {
+                      "colour": "@colour"
+                    }
+                  }
+                },
+                {
+                  "id": "toolbox",
+                  "value": {
+                    "who": "amy",
+                    "pose": "stand",
+                    "holds": "toolbox",
+                    "holdColour": "@colour"
+                  },
+                  "label": "toolbox",
+                  "tile": {
+                    "object": "toolbox",
+                    "colour": true,
+                    "opts": {
+                      "colour": "@colour"
+                    }
+                  }
+                },
+                {
+                  "id": "soupbowl",
+                  "value": {
+                    "who": "amy",
+                    "pose": "reach",
+                    "holds": "soupbowl",
+                    "holdColour": "@colour"
+                  },
+                  "label": "bowl of soup",
+                  "tile": {
+                    "object": "soupbowl",
+                    "colour": true,
+                    "opts": {
+                      "colour": "@colour"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "colour",
+              "label": "Colour",
+              "icon": "plus",
+              "options": [
+                {
+                  "id": "yellow",
+                  "value": "yellow",
+                  "label": "yellow",
+                  "tile": {
+                    "swatch": "yellow"
+                  }
+                },
+                {
+                  "id": "red",
+                  "value": "red",
+                  "label": "red",
+                  "tile": {
+                    "swatch": "red"
+                  }
+                },
+                {
+                  "id": "blue",
+                  "value": "blue",
+                  "label": "blue",
+                  "tile": {
+                    "swatch": "blue"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "where",
+              "label": "Where",
+              "icon": "home",
+              "options": [
+                {
+                  "id": "hardware",
+                  "value": "hardware",
+                  "label": "hardware"
+                },
+                {
+                  "id": "kitchen",
+                  "value": "kitchen",
+                  "label": "kitchen"
+                },
+                {
+                  "id": "livingroom",
+                  "value": "livingroom",
+                  "label": "livingroom"
+                }
+              ]
+            }
+          ],
+          "answer": {
+            "colour": "yellow",
+            "what": "paintcan",
+            "where": "hardware"
+          }
+        }
+      ],
+      [
+        {
+          "id": "g-r1c1b-07",
+          "text": "Joe could not find his tools, so he called Carl.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "g-r1c1b-08",
+          "text": "Carl came over and gave Joe his red toolbox.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "g-r1c1b-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1b-p3-a"
+            ],
+            [
+              "g-r1c1b-p3-b"
+            ],
+            [
+              "g-r1c1b-p3-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "colour",
+            "who"
+          ]
+        },
+        {
+          "id": "g-r1c1b-09",
+          "text": "Joe crouched by the new mailbox on the street.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "g-r1c1b-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1b-p4-a"
+            ],
+            [
+              "g-r1c1b-p4-b"
+            ],
+            [
+              "g-r1c1b-p4-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ]
+        },
+        {
+          "id": "g-r1c1b-10",
+          "text": "Then Amy painted the post yellow to match the house.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "g-r1c1b-11",
+          "text": "Later, Amy gave Carl a pie to thank him.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "g-r1c1b-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c1b-p5-a"
+            ],
+            [
+              "g-r1c1b-p5-b"
+            ],
+            [
+              "g-r1c1b-p5-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "g-r1c1b-12",
+          "text": "Carl went home after they ate the pie.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "g-r1c1b-13",
+          "text": "Joe was tired, but his new mailbox looked great.",
+          "step": 10,
+          "task": "none"
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "g-r1c1b-q1",
+        "text": "What did Carl give Joe?",
+        "type": "word",
+        "options": [
+          "a toolbox",
+          "a pie",
+          "a can of paint"
+        ],
+        "answer": "a toolbox",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "g-r1c1b-08"
+        ],
+        "lure": "a pie",
+        "hops": 1
+      },
+      {
+        "id": "g-r1c1b-q2",
+        "text": "Where did Amy drive Joe?",
+        "type": "word",
+        "options": [
+          "to the hardware store",
+          "to the park",
+          "to Carl's house"
+        ],
+        "answer": "to the hardware store",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "g-r1c1b-04"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "g-r1c1b-q3",
+        "text": "Did Amy give Carl a pie?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "g-r1c1b-11"
+        ],
+        "changed": "who",
+        "hops": 1
+      },
+      {
+        "id": "g-r1c1b-q4",
+        "text": "Was Carl's toolbox blue?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "g-r1c1b-08"
+        ],
+        "changed": "colour",
+        "hops": 1
+      },
+      {
+        "id": "g-r1c1b-q5",
+        "text": "Did Joe buy a new mailbox?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "g-r1c1b-05"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "g-r1c1b-q6",
+        "text": "Did Joe use his own tools?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q4",
+        "source": [
+          "g-r1c1b-07",
+          "g-r1c1b-08"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "g-r1c1b-q7",
+        "text": "Why did Joe call Carl?",
+        "type": "word",
+        "options": [
+          "He could not find his tools.",
+          "He needed a ride to the store.",
+          "He wanted to eat pie."
+        ],
+        "answer": "He could not find his tools.",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "g-r1c1b-07"
+        ],
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "g-r1c1b-q8",
+        "text": "Why did Amy paint the post yellow?",
+        "type": "word",
+        "options": [
+          "to match the house",
+          "to thank Carl",
+          "to fix the mailbox"
+        ],
+        "answer": "to match the house",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "g-r1c1b-10"
+        ],
+        "lure": "to thank Carl",
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "g-r1c1b-q9",
+        "text": "Why was Joe's mailbox on the ground?",
+        "type": "word",
+        "options": [
+          "A storm knocked it down.",
+          "Amy took it down.",
+          "Carl hit it with his car."
+        ],
+        "answer": "A storm knocked it down.",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "g-r1c1b-01",
+          "g-r1c1b-03"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "g-r1c1b-q10",
+        "text": "What is the story mostly about?",
+        "type": "word",
+        "options": [
+          "putting up a new mailbox",
+          "baking a pie",
+          "a trip to the park"
+        ],
+        "answer": "putting up a new mailbox",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "g-r1c1b-03",
+          "g-r1c1b-05",
+          "g-r1c1b-09",
+          "g-r1c1b-13"
+        ],
         "hops": 3,
         "link": false
       }
@@ -2321,10 +4091,19 @@
   {
     "id": "g-r1c2",
     "title": "The lost keys",
-    "cover": { "object": "keys", "tint": "#ECE3CF" },
+    "cover": {
+      "object": "keys",
+      "tint": "#ECE3CF"
+    },
     "level": "S5",
-    "grid": [1, 2],
-    "steps": {"max": 11, "typical": 10},
+    "grid": [
+      1,
+      2
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Grid row 1, column 2. Steps: 9 x7, 10 x7, 11 x2. Questions (abstraction): Q2 x2, Q3 x2, Q4 x1, Q5 x2, Q7 x1; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -2359,9 +4138,25 @@
         {
           "id": "g-r1c2-04",
           "text": "Joe looked under the couch, but he did not find them.",
-          "scene": ["g-r1c2-p1-answer"],
-          "distractors": [["g-r1c2-p1-a"], ["g-r1c2-p1-b"], ["g-r1c2-p1-c"]],
-          "tests": ["who", "object", "action"],
+          "scene": [
+            "g-r1c2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c2-p1-a"
+            ],
+            [
+              "g-r1c2-p1-b"
+            ],
+            [
+              "g-r1c2-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "action"
+          ],
           "step": 10,
           "task": "choose"
         }
@@ -2370,9 +4165,25 @@
         {
           "id": "g-r1c2-05",
           "text": "Joe called Amy on the phone to ask for help.",
-          "scene": ["g-r1c2-p2-answer"],
-          "distractors": [["g-r1c2-p2-a"], ["g-r1c2-p2-b"], ["g-r1c2-p2-c"]],
-          "tests": ["object", "action", "who"],
+          "scene": [
+            "g-r1c2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c2-p2-a"
+            ],
+            [
+              "g-r1c2-p2-b"
+            ],
+            [
+              "g-r1c2-p2-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "action",
+            "who"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2417,9 +4228,25 @@
         {
           "id": "g-r1c2-12",
           "text": "Amy found the keys under the porch bench.",
-          "scene": ["g-r1c2-p3-answer"],
-          "distractors": [["g-r1c2-p3-a"], ["g-r1c2-p3-b"], ["g-r1c2-p3-c"]],
-          "tests": ["who", "object", "place"],
+          "scene": [
+            "g-r1c2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c2-p3-a"
+            ],
+            [
+              "g-r1c2-p3-b"
+            ],
+            [
+              "g-r1c2-p3-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ],
           "step": 9,
           "task": "choose"
         }
@@ -2428,9 +4255,25 @@
         {
           "id": "g-r1c2-13",
           "text": "She gave Joe the keys with a big smile.",
-          "scene": ["g-r1c2-p4-answer"],
-          "distractors": [["g-r1c2-p4-a"], ["g-r1c2-p4-b"], ["g-r1c2-p4-c"]],
-          "tests": ["role", "object", "action"],
+          "scene": [
+            "g-r1c2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c2-p4-a"
+            ],
+            [
+              "g-r1c2-p4-b"
+            ],
+            [
+              "g-r1c2-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "action"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -2449,9 +4292,25 @@
         {
           "id": "g-r1c2-16",
           "text": "Before he left for the bank, Joe waved to Amy.",
-          "scene": ["g-r1c2-p5-answer"],
-          "distractors": [["g-r1c2-p5-a"], ["g-r1c2-p5-b"], ["g-r1c2-p5-c"]],
-          "tests": ["role", "action", "place"],
+          "scene": [
+            "g-r1c2-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c2-p5-a"
+            ],
+            [
+              "g-r1c2-p5-b"
+            ],
+            [
+              "g-r1c2-p5-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "action",
+            "place"
+          ],
           "step": 11,
           "task": "choose"
         }
@@ -2465,7 +4324,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r1c2-01"],
+        "source": [
+          "g-r1c2-01"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -2476,7 +4337,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r1c2-12"],
+        "source": [
+          "g-r1c2-12"
+        ],
         "changed": "object",
         "hops": 1
       },
@@ -2484,22 +4347,34 @@
         "id": "g-r1c2-q9",
         "text": "What did Joe read on the porch?",
         "type": "word",
-        "options": ["the newspaper", "a book", "a letter"],
+        "options": [
+          "the newspaper",
+          "a book",
+          "a letter"
+        ],
         "answer": "the newspaper",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r1c2-10"],
+        "source": [
+          "g-r1c2-10"
+        ],
         "hops": 1
       },
       {
         "id": "g-r1c2-q10",
         "text": "How did Amy look when she gave Joe the keys?",
         "type": "word",
-        "options": ["happy", "angry", "tired"],
+        "options": [
+          "happy",
+          "angry",
+          "tired"
+        ],
         "answer": "happy",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r1c2-13"],
+        "source": [
+          "g-r1c2-13"
+        ],
         "hops": 1
       },
       {
@@ -2509,7 +4384,10 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q4",
-        "source": ["g-r1c2-10", "g-r1c2-12"],
+        "source": [
+          "g-r1c2-10",
+          "g-r1c2-12"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2517,11 +4395,17 @@
         "id": "g-r1c2-q11",
         "text": "Why did Joe call Amy?",
         "type": "word",
-        "options": ["to ask for help", "to say hello", "to ask about the bank"],
+        "options": [
+          "to ask for help",
+          "to say hello",
+          "to ask about the bank"
+        ],
         "answer": "to ask for help",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r1c2-05"],
+        "source": [
+          "g-r1c2-05"
+        ],
         "hops": 1,
         "link": true
       },
@@ -2529,11 +4413,18 @@
         "id": "g-r1c2-q7",
         "text": "Why were the keys under the porch bench?",
         "type": "word",
-        "options": ["Joe sat there last night.", "Amy hid them there.", "Joe dropped them at the bank."],
+        "options": [
+          "Joe sat there last night.",
+          "Amy hid them there.",
+          "Joe dropped them at the bank."
+        ],
         "answer": "Joe sat there last night.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r1c2-10", "g-r1c2-12"],
+        "source": [
+          "g-r1c2-10",
+          "g-r1c2-12"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2541,11 +4432,20 @@
         "id": "g-r1c2-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["looking for lost keys", "a trip to the bank", "reading the paper"],
+        "options": [
+          "looking for lost keys",
+          "a trip to the bank",
+          "reading the paper"
+        ],
         "answer": "looking for lost keys",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r1c2-02", "g-r1c2-04", "g-r1c2-12", "g-r1c2-15"],
+        "source": [
+          "g-r1c2-02",
+          "g-r1c2-04",
+          "g-r1c2-12",
+          "g-r1c2-15"
+        ],
         "lure": "a trip to the bank",
         "hops": 3,
         "link": false
@@ -2555,10 +4455,19 @@
   {
     "id": "g-r1c3",
     "title": "Lights out",
-    "cover": { "object": "flashlight", "tint": "#DCDFEA" },
+    "cover": {
+      "object": "flashlight",
+      "tint": "#DCDFEA"
+    },
     "level": "S5",
-    "grid": [1, 3],
-    "steps": {"max": 11, "typical": 10},
+    "grid": [
+      1,
+      3
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Grid row 1, column 3. Steps: 9 x7, 10 x7, 11 x2. Questions (abstraction): Q2 x2, Q3 x1, Q5 x1, Q6 x2, Q7 x2; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -2593,9 +4502,25 @@
         {
           "id": "g-r1c3-04",
           "text": "Joe found a flashlight in the kitchen.",
-          "scene": ["g-r1c3-p1-answer"],
-          "distractors": [["g-r1c3-p1-a"], ["g-r1c3-p1-b"], ["g-r1c3-p1-c"]],
-          "tests": ["object", "who", "place"],
+          "scene": [
+            "g-r1c3-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c3-p1-a"
+            ],
+            [
+              "g-r1c3-p1-b"
+            ],
+            [
+              "g-r1c3-p1-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "place"
+          ],
           "step": 9,
           "task": "choose"
         }
@@ -2610,9 +4535,25 @@
         {
           "id": "g-r1c3-06",
           "text": "Joe was worried, so he went over with an umbrella.",
-          "scene": ["g-r1c3-p2-answer"],
-          "distractors": [["g-r1c3-p2-a"], ["g-r1c3-p2-b"], ["g-r1c3-p2-c"]],
-          "tests": ["object", "who", "place"],
+          "scene": [
+            "g-r1c3-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c3-p2-a"
+            ],
+            [
+              "g-r1c3-p2-b"
+            ],
+            [
+              "g-r1c3-p2-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "place"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2639,18 +4580,50 @@
         {
           "id": "g-r1c3-10",
           "text": "He lit two candles, and the room got bright.",
-          "scene": ["g-r1c3-p3-answer"],
-          "distractors": [["g-r1c3-p3-a"], ["g-r1c3-p3-b"], ["g-r1c3-p3-c"]],
-          "tests": ["number", "state", "who"],
+          "scene": [
+            "g-r1c3-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c3-p3-a"
+            ],
+            [
+              "g-r1c3-p3-b"
+            ],
+            [
+              "g-r1c3-p3-c"
+            ]
+          ],
+          "tests": [
+            "number",
+            "state",
+            "who"
+          ],
           "step": 10,
           "task": "choose"
         },
         {
           "id": "g-r1c3-11",
           "text": "Carl turned on his old radio to hear the news.",
-          "scene": ["g-r1c3-p4-answer"],
-          "distractors": [["g-r1c3-p4-a"], ["g-r1c3-p4-b"], ["g-r1c3-p4-c"]],
-          "tests": ["object", "who", "action"],
+          "scene": [
+            "g-r1c3-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c3-p4-a"
+            ],
+            [
+              "g-r1c3-p4-b"
+            ],
+            [
+              "g-r1c3-p4-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "action"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2671,9 +4644,25 @@
         {
           "id": "g-r1c3-14",
           "text": "Before Joe went home, he gave Carl the flashlight.",
-          "scene": ["g-r1c3-p5-answer"],
-          "distractors": [["g-r1c3-p5-a"], ["g-r1c3-p5-b"], ["g-r1c3-p5-c"]],
-          "tests": ["role", "object", "time"],
+          "scene": [
+            "g-r1c3-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r1c3-p5-a"
+            ],
+            [
+              "g-r1c3-p5-b"
+            ],
+            [
+              "g-r1c3-p5-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "time"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -2699,7 +4688,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r1c3-04"],
+        "source": [
+          "g-r1c3-04"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -2710,7 +4701,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r1c3-03"],
+        "source": [
+          "g-r1c3-03"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -2718,22 +4711,34 @@
         "id": "g-r1c3-q9",
         "text": "Who lived with Carl?",
         "type": "word",
-        "options": ["no one", "his son", "his dog"],
+        "options": [
+          "no one",
+          "his son",
+          "his dog"
+        ],
         "answer": "no one",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r1c3-05"],
+        "source": [
+          "g-r1c3-05"
+        ],
         "hops": 1
       },
       {
         "id": "g-r1c3-q10",
         "text": "Why did Joe go over to Carl's house?",
         "type": "word",
-        "options": ["He was worried.", "Carl called him.", "He needed a match."],
+        "options": [
+          "He was worried.",
+          "Carl called him.",
+          "He needed a match."
+        ],
         "answer": "He was worried.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r1c3-06"],
+        "source": [
+          "g-r1c3-06"
+        ],
         "lure": "Carl called him.",
         "hops": 1,
         "link": true
@@ -2742,11 +4747,18 @@
         "id": "g-r1c3-q6",
         "text": "Why did Joe take an umbrella?",
         "type": "word",
-        "options": ["It was raining.", "It was sunny.", "Carl asked him to."],
+        "options": [
+          "It was raining.",
+          "It was sunny.",
+          "Carl asked him to."
+        ],
         "answer": "It was raining.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r1c3-02", "g-r1c3-06"],
+        "source": [
+          "g-r1c3-02",
+          "g-r1c3-06"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2754,11 +4766,18 @@
         "id": "g-r1c3-q11",
         "text": "Why did the lights go out?",
         "type": "word",
-        "options": ["The storm cut the power.", "Joe turned them off.", "Carl went to bed."],
+        "options": [
+          "The storm cut the power.",
+          "Joe turned them off.",
+          "Carl went to bed."
+        ],
         "answer": "The storm cut the power.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r1c3-01", "g-r1c3-03"],
+        "source": [
+          "g-r1c3-01",
+          "g-r1c3-03"
+        ],
         "hops": 2,
         "link": false
       },
@@ -2766,11 +4785,17 @@
         "id": "g-r1c3-q12",
         "text": "How did Carl feel about Joe's visit?",
         "type": "word",
-        "options": ["glad", "angry", "bored"],
+        "options": [
+          "glad",
+          "angry",
+          "bored"
+        ],
         "answer": "glad",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r1c3-16"],
+        "source": [
+          "g-r1c3-16"
+        ],
         "hops": 1,
         "link": false
       },
@@ -2781,7 +4806,12 @@
         "answer": "yes",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r1c3-06", "g-r1c3-09", "g-r1c3-10", "g-r1c3-13"],
+        "source": [
+          "g-r1c3-06",
+          "g-r1c3-09",
+          "g-r1c3-10",
+          "g-r1c3-13"
+        ],
         "hops": 3,
         "link": false
       }
@@ -2790,10 +4820,19 @@
   {
     "id": "g-r2c1",
     "title": "The wrong house",
-    "cover": { "object": "box", "tint": "#EDE1CB" },
+    "cover": {
+      "object": "box",
+      "tint": "#EDE1CB"
+    },
     "level": "S5",
-    "grid": [2, 1],
-    "steps": {"max": 11, "typical": 10},
+    "grid": [
+      2,
+      1
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Grid row 2, column 1. Steps: 9 x4, 10 x8, 11 x4. Questions (abstraction): Q1 x2, Q2 x2, Q3 x1, Q4 x1, Q6 x1, Q7 x1; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -2810,9 +4849,25 @@
         {
           "id": "g-r2c1-01",
           "text": "On Tuesday, Walt found a big box on his porch.",
-          "scene": ["g-r2c1-p1-answer"],
-          "distractors": [["g-r2c1-p1-a"], ["g-r2c1-p1-b"], ["g-r2c1-p1-c"]],
-          "tests": ["size", "place", "object"],
+          "scene": [
+            "g-r2c1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c1-p1-a"
+            ],
+            [
+              "g-r2c1-p1-b"
+            ],
+            [
+              "g-r2c1-p1-c"
+            ]
+          ],
+          "tests": [
+            "size",
+            "place",
+            "object"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -2845,9 +4900,25 @@
         {
           "id": "g-r2c1-05",
           "text": "The box was heavy, but Walt carried it over.",
-          "scene": ["g-r2c1-p2-answer"],
-          "distractors": [["g-r2c1-p2-a"], ["g-r2c1-p2-b"], ["g-r2c1-p2-c"]],
-          "tests": ["who", "size", "object"],
+          "scene": [
+            "g-r2c1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c1-p2-a"
+            ],
+            [
+              "g-r2c1-p2-b"
+            ],
+            [
+              "g-r2c1-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "size",
+            "object"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2874,9 +4945,25 @@
         {
           "id": "g-r2c1-09",
           "text": "Carl opened the box, and inside was a new lamp.",
-          "scene": ["g-r2c1-p3-answer"],
-          "distractors": [["g-r2c1-p3-a"], ["g-r2c1-p3-b"], ["g-r2c1-p3-c"]],
-          "tests": ["object", "who", "state"],
+          "scene": [
+            "g-r2c1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c1-p3-a"
+            ],
+            [
+              "g-r2c1-p3-b"
+            ],
+            [
+              "g-r2c1-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "state"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -2909,18 +4996,50 @@
         {
           "id": "g-r2c1-14",
           "text": "Carl gave Walt a piece of pie to say thanks.",
-          "scene": ["g-r2c1-p4-answer"],
-          "distractors": [["g-r2c1-p4-a"], ["g-r2c1-p4-b"], ["g-r2c1-p4-c"]],
-          "tests": ["role", "object", "action"],
+          "scene": [
+            "g-r2c1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c1-p4-a"
+            ],
+            [
+              "g-r2c1-p4-b"
+            ],
+            [
+              "g-r2c1-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "action"
+          ],
           "step": 10,
           "task": "choose"
         },
         {
           "id": "g-r2c1-15",
           "text": "Walt walked home after he ate the pie.",
-          "scene": ["g-r2c1-p5-answer"],
-          "distractors": [["g-r2c1-p5-a"], ["g-r2c1-p5-b"], ["g-r2c1-p5-c"]],
-          "tests": ["time", "who", "place"],
+          "scene": [
+            "g-r2c1-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c1-p5-a"
+            ],
+            [
+              "g-r2c1-p5-b"
+            ],
+            [
+              "g-r2c1-p5-c"
+            ]
+          ],
+          "tests": [
+            "time",
+            "who",
+            "place"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -2937,11 +5056,17 @@
         "id": "g-r2c1-q1",
         "text": "Where did Walt find the box?",
         "type": "word",
-        "options": ["on his porch", "in his kitchen", "on the street"],
+        "options": [
+          "on his porch",
+          "in his kitchen",
+          "on the street"
+        ],
         "answer": "on his porch",
         "kind": "literal",
         "level": "Q1",
-        "source": ["g-r2c1-01"],
+        "source": [
+          "g-r2c1-01"
+        ],
         "lure": "on the street",
         "hops": 1
       },
@@ -2949,11 +5074,17 @@
         "id": "g-r2c1-q2",
         "text": "What was in the box?",
         "type": "word",
-        "options": ["a new lamp", "a radio", "a pie"],
+        "options": [
+          "a new lamp",
+          "a radio",
+          "a pie"
+        ],
         "answer": "a new lamp",
         "kind": "literal",
         "level": "Q1",
-        "source": ["g-r2c1-09"],
+        "source": [
+          "g-r2c1-09"
+        ],
         "lure": "a pie",
         "hops": 1
       },
@@ -2964,7 +5095,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r2c1-04"],
+        "source": [
+          "g-r2c1-04"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -2975,7 +5108,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r2c1-03"],
+        "source": [
+          "g-r2c1-03"
+        ],
         "changed": "who",
         "hops": 1
       },
@@ -2986,7 +5121,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r2c1-10"],
+        "source": [
+          "g-r2c1-10"
+        ],
         "hops": 1
       },
       {
@@ -2996,7 +5133,10 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q4",
-        "source": ["g-r2c1-09", "g-r2c1-13"],
+        "source": [
+          "g-r2c1-09",
+          "g-r2c1-13"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3004,11 +5144,18 @@
         "id": "g-r2c1-q7",
         "text": "Why did Walt wait on the steps?",
         "type": "word",
-        "options": ["to give Carl the box", "to eat some pie", "to rest his legs"],
+        "options": [
+          "to give Carl the box",
+          "to eat some pie",
+          "to rest his legs"
+        ],
         "answer": "to give Carl the box",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r2c1-03", "g-r2c1-06"],
+        "source": [
+          "g-r2c1-03",
+          "g-r2c1-06"
+        ],
         "lure": "to eat some pie",
         "hops": 2,
         "link": false
@@ -3017,11 +5164,20 @@
         "id": "g-r2c1-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["a box at the wrong house", "a broken bike", "a day at the store"],
+        "options": [
+          "a box at the wrong house",
+          "a broken bike",
+          "a day at the store"
+        ],
         "answer": "a box at the wrong house",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r2c1-01", "g-r2c1-03", "g-r2c1-05", "g-r2c1-09"],
+        "source": [
+          "g-r2c1-01",
+          "g-r2c1-03",
+          "g-r2c1-05",
+          "g-r2c1-09"
+        ],
         "hops": 3,
         "link": false
       }
@@ -3030,10 +5186,19 @@
   {
     "id": "g-r2c2",
     "title": "Soup for Joe",
-    "cover": { "object": "soupbowl", "tint": "#EFE0D3" },
+    "cover": {
+      "object": "soupbowl",
+      "tint": "#EFE0D3"
+    },
     "level": "S5",
-    "grid": [2, 2],
-    "steps": {"max": 11, "typical": 10},
+    "grid": [
+      2,
+      2
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Grid row 2, column 2. Steps: 9 x4, 10 x8, 11 x4. Questions (abstraction): Q2 x2, Q3 x2, Q4 x1, Q5 x2, Q7 x1; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -3062,9 +5227,25 @@
         {
           "id": "g-r2c2-03",
           "text": "He lay on the couch after he called Amy.",
-          "scene": ["g-r2c2-p1-answer"],
-          "distractors": [["g-r2c2-p1-a"], ["g-r2c2-p1-b"], ["g-r2c2-p1-c"]],
-          "tests": ["time", "who", "action"],
+          "scene": [
+            "g-r2c2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c2-p1-a"
+            ],
+            [
+              "g-r2c2-p1-b"
+            ],
+            [
+              "g-r2c2-p1-c"
+            ]
+          ],
+          "tests": [
+            "time",
+            "who",
+            "action"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -3079,18 +5260,50 @@
         {
           "id": "g-r2c2-05",
           "text": "She went to the store to buy chicken and carrots.",
-          "scene": ["g-r2c2-p2-answer"],
-          "distractors": [["g-r2c2-p2-a"], ["g-r2c2-p2-b"], ["g-r2c2-p2-c"]],
-          "tests": ["who", "place", "object"],
+          "scene": [
+            "g-r2c2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c2-p2-a"
+            ],
+            [
+              "g-r2c2-p2-b"
+            ],
+            [
+              "g-r2c2-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "place",
+            "object"
+          ],
           "step": 10,
           "task": "choose"
         },
         {
           "id": "g-r2c2-06",
           "text": "She made soup in Joe's big pot after she shopped.",
-          "scene": ["g-r2c2-p3-answer"],
-          "distractors": [["g-r2c2-p3-a"], ["g-r2c2-p3-b"], ["g-r2c2-p3-c"]],
-          "tests": ["object", "who", "object"],
+          "scene": [
+            "g-r2c2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c2-p3-a"
+            ],
+            [
+              "g-r2c2-p3-b"
+            ],
+            [
+              "g-r2c2-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "object"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -3117,9 +5330,25 @@
         {
           "id": "g-r2c2-10",
           "text": "She handed Joe the bowl, and he thanked her.",
-          "scene": ["g-r2c2-p4-answer"],
-          "distractors": [["g-r2c2-p4-a"], ["g-r2c2-p4-b"], ["g-r2c2-p4-c"]],
-          "tests": ["role", "object", "action"],
+          "scene": [
+            "g-r2c2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c2-p4-a"
+            ],
+            [
+              "g-r2c2-p4-b"
+            ],
+            [
+              "g-r2c2-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "action"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -3152,9 +5381,25 @@
         {
           "id": "g-r2c2-15",
           "text": "Joe found a note from Amy on the table.",
-          "scene": ["g-r2c2-p5-answer"],
-          "distractors": [["g-r2c2-p5-a"], ["g-r2c2-p5-b"], ["g-r2c2-p5-c"]],
-          "tests": ["object", "who", "place"],
+          "scene": [
+            "g-r2c2-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c2-p5-a"
+            ],
+            [
+              "g-r2c2-p5-b"
+            ],
+            [
+              "g-r2c2-p5-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "place"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -3174,7 +5419,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r2c2-01"],
+        "source": [
+          "g-r2c2-01"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -3185,7 +5432,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r2c2-07"],
+        "source": [
+          "g-r2c2-07"
+        ],
         "changed": "number",
         "hops": 1
       },
@@ -3193,11 +5442,17 @@
         "id": "g-r2c2-q9",
         "text": "What did Amy's note tell Joe to do?",
         "type": "word",
-        "options": ["take it easy", "call her", "wash the pot"],
+        "options": [
+          "take it easy",
+          "call her",
+          "wash the pot"
+        ],
         "answer": "take it easy",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r2c2-16"],
+        "source": [
+          "g-r2c2-16"
+        ],
         "lure": "wash the pot",
         "hops": 1
       },
@@ -3205,11 +5460,17 @@
         "id": "g-r2c2-q10",
         "text": "How did the house smell?",
         "type": "word",
-        "options": ["very good", "bad", "like smoke"],
+        "options": [
+          "very good",
+          "bad",
+          "like smoke"
+        ],
         "answer": "very good",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r2c2-07"],
+        "source": [
+          "g-r2c2-07"
+        ],
         "hops": 1
       },
       {
@@ -3219,7 +5480,10 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q4",
-        "source": ["g-r2c2-13", "g-r2c2-14"],
+        "source": [
+          "g-r2c2-13",
+          "g-r2c2-14"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3227,11 +5491,17 @@
         "id": "g-r2c2-q11",
         "text": "Why did Joe eat the soup slowly?",
         "type": "word",
-        "options": ["It was hot.", "It was salty.", "He was not hungry."],
+        "options": [
+          "It was hot.",
+          "It was salty.",
+          "He was not hungry."
+        ],
         "answer": "It was hot.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r2c2-11"],
+        "source": [
+          "g-r2c2-11"
+        ],
         "lure": "It was salty.",
         "hops": 1,
         "link": true
@@ -3240,11 +5510,18 @@
         "id": "g-r2c2-q7",
         "text": "Why did Amy leave a note?",
         "type": "word",
-        "options": ["Joe was asleep.", "Joe was at the store.", "She lost her phone."],
+        "options": [
+          "Joe was asleep.",
+          "Joe was at the store.",
+          "She lost her phone."
+        ],
         "answer": "Joe was asleep.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r2c2-13", "g-r2c2-15"],
+        "source": [
+          "g-r2c2-13",
+          "g-r2c2-15"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3252,11 +5529,19 @@
         "id": "g-r2c2-q8",
         "text": "How did Amy feel about her dad?",
         "type": "word",
-        "options": ["She cared about him.", "She was angry with him.", "She was tired of him."],
+        "options": [
+          "She cared about him.",
+          "She was angry with him.",
+          "She was tired of him."
+        ],
         "answer": "She cared about him.",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r2c2-04", "g-r2c2-10", "g-r2c2-16"],
+        "source": [
+          "g-r2c2-04",
+          "g-r2c2-10",
+          "g-r2c2-16"
+        ],
         "hops": 3,
         "link": false
       }
@@ -3265,10 +5550,19 @@
   {
     "id": "g-r2c3",
     "title": "The birthday cookout",
-    "cover": { "object": "grill", "tint": "#E7DCD6" },
+    "cover": {
+      "object": "grill",
+      "tint": "#E7DCD6"
+    },
     "level": "S5",
-    "grid": [2, 3],
-    "steps": {"max": 11, "typical": 10},
+    "grid": [
+      2,
+      3
+    ],
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
     "note": "Grid row 2, column 3. Steps: 9 x4, 10 x8, 11 x4. Questions (abstraction): Q2 x2, Q3 x1, Q5 x1, Q6 x2, Q7 x2; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -3303,9 +5597,25 @@
         {
           "id": "g-r2c3-04",
           "text": "She brought a pie, and Joe put it on the table.",
-          "scene": ["g-r2c3-p1-answer"],
-          "distractors": [["g-r2c3-p1-a"], ["g-r2c3-p1-b"], ["g-r2c3-p1-c"]],
-          "tests": ["object", "who", "place"],
+          "scene": [
+            "g-r2c3-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c3-p1-a"
+            ],
+            [
+              "g-r2c3-p1-b"
+            ],
+            [
+              "g-r2c3-p1-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "place"
+          ],
           "step": 10,
           "task": "choose"
         }
@@ -3314,9 +5624,25 @@
         {
           "id": "g-r2c3-05",
           "text": "Joe cooked the burgers on the grill in the yard.",
-          "scene": ["g-r2c3-p2-answer"],
-          "distractors": [["g-r2c3-p2-a"], ["g-r2c3-p2-b"], ["g-r2c3-p2-c"]],
-          "tests": ["who", "place", "action"],
+          "scene": [
+            "g-r2c3-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c3-p2-a"
+            ],
+            [
+              "g-r2c3-p2-b"
+            ],
+            [
+              "g-r2c3-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "place",
+            "action"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -3343,9 +5669,25 @@
         {
           "id": "g-r2c3-09",
           "text": "Joe and Amy carried the table onto the porch.",
-          "scene": ["g-r2c3-p3-answer"],
-          "distractors": [["g-r2c3-p3-a"], ["g-r2c3-p3-b"], ["g-r2c3-p3-c"]],
-          "tests": ["object", "count", "place"],
+          "scene": [
+            "g-r2c3-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c3-p3-a"
+            ],
+            [
+              "g-r2c3-p3-b"
+            ],
+            [
+              "g-r2c3-p3-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "count",
+            "place"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -3364,9 +5706,25 @@
         {
           "id": "g-r2c3-12",
           "text": "Joe gave Amy a gift after they ate the pie.",
-          "scene": ["g-r2c3-p4-answer"],
-          "distractors": [["g-r2c3-p4-a"], ["g-r2c3-p4-b"], ["g-r2c3-p4-c"]],
-          "tests": ["role", "time", "object"],
+          "scene": [
+            "g-r2c3-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c3-p4-a"
+            ],
+            [
+              "g-r2c3-p4-b"
+            ],
+            [
+              "g-r2c3-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "time",
+            "object"
+          ],
           "step": 11,
           "task": "choose"
         }
@@ -3375,9 +5733,25 @@
         {
           "id": "g-r2c3-13",
           "text": "The gift was a big red umbrella.",
-          "scene": ["g-r2c3-p5-answer"],
-          "distractors": [["g-r2c3-p5-a"], ["g-r2c3-p5-b"], ["g-r2c3-p5-c"]],
-          "tests": ["colour", "who", "object"],
+          "scene": [
+            "g-r2c3-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r2c3-p5-a"
+            ],
+            [
+              "g-r2c3-p5-b"
+            ],
+            [
+              "g-r2c3-p5-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "who",
+            "object"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -3409,7 +5783,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r2c3-01"],
+        "source": [
+          "g-r2c3-01"
+        ],
         "changed": "who",
         "hops": 1
       },
@@ -3420,7 +5796,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r2c3-04"],
+        "source": [
+          "g-r2c3-04"
+        ],
         "changed": "object",
         "hops": 1
       },
@@ -3428,22 +5806,34 @@
         "id": "g-r2c3-q9",
         "text": "What time did Amy come?",
         "type": "word",
-        "options": ["at 12 o'clock", "at 9 o'clock", "at 6 o'clock"],
+        "options": [
+          "at 12 o'clock",
+          "at 9 o'clock",
+          "at 6 o'clock"
+        ],
         "answer": "at 12 o'clock",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r2c3-03"],
+        "source": [
+          "g-r2c3-03"
+        ],
         "hops": 1
       },
       {
         "id": "g-r2c3-q10",
         "text": "Why did Amy smile?",
         "type": "word",
-        "options": ["It was still raining.", "The rain had stopped.", "Joe told a joke."],
+        "options": [
+          "It was still raining.",
+          "The rain had stopped.",
+          "Joe told a joke."
+        ],
         "answer": "It was still raining.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r2c3-14"],
+        "source": [
+          "g-r2c3-14"
+        ],
         "hops": 1,
         "link": true
       },
@@ -3451,11 +5841,17 @@
         "id": "g-r2c3-q6",
         "text": "Why did Amy get the drinks from the cooler?",
         "type": "word",
-        "options": ["The cooler kept them cold.", "The cooler was on the porch.", "Joe was in the kitchen."],
+        "options": [
+          "The cooler kept them cold.",
+          "The cooler was on the porch.",
+          "Joe was in the kitchen."
+        ],
         "answer": "The cooler kept them cold.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r2c3-06"],
+        "source": [
+          "g-r2c3-06"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3466,7 +5862,9 @@
         "answer": "yes",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r2c3-10"],
+        "source": [
+          "g-r2c3-10"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3474,11 +5872,17 @@
         "id": "g-r2c3-q12",
         "text": "How did Joe feel when Amy said, \"I love it\"?",
         "type": "word",
-        "options": ["happy", "sad", "angry"],
+        "options": [
+          "happy",
+          "sad",
+          "angry"
+        ],
         "answer": "happy",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r2c3-16"],
+        "source": [
+          "g-r2c3-16"
+        ],
         "hops": 1,
         "link": false
       },
@@ -3486,11 +5890,20 @@
         "id": "g-r2c3-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["a rainy birthday cookout", "buying a new grill", "fixing the porch"],
+        "options": [
+          "a rainy birthday cookout",
+          "buying a new grill",
+          "fixing the porch"
+        ],
         "answer": "a rainy birthday cookout",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r2c3-01", "g-r2c3-05", "g-r2c3-08", "g-r2c3-12"],
+        "source": [
+          "g-r2c3-01",
+          "g-r2c3-05",
+          "g-r2c3-08",
+          "g-r2c3-12"
+        ],
         "hops": 3,
         "link": false
       }
@@ -3499,10 +5912,19 @@
   {
     "id": "g-r3c1",
     "title": "The blue fence",
-    "cover": { "object": "paintcan", "tint": "#D9E3EE" },
+    "cover": {
+      "object": "paintcan",
+      "tint": "#D9E3EE"
+    },
     "level": "S5",
-    "grid": [3, 1],
-    "steps": {"max": 13, "typical": 10},
+    "grid": [
+      3,
+      1
+    ],
+    "steps": {
+      "max": 13,
+      "typical": 10
+    },
     "note": "Grid row 3, column 1. Steps: 9 x3, 10 x6, 11 x4, 12 x2, 13 x1. Questions (abstraction): Q1 x2, Q2 x2, Q3 x1, Q4 x1, Q6 x1, Q7 x1; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -3535,9 +5957,25 @@
         {
           "id": "g-r3c1-03",
           "text": "Joe bought blue paint after Amy picked the color.",
-          "scene": ["g-r3c1-p1-answer"],
-          "distractors": [["g-r3c1-p1-a"], ["g-r3c1-p1-b"], ["g-r3c1-p1-c"]],
-          "tests": ["colour", "who", "object"],
+          "scene": [
+            "g-r3c1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c1-p1-a"
+            ],
+            [
+              "g-r3c1-p1-b"
+            ],
+            [
+              "g-r3c1-p1-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "who",
+            "object"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -3552,18 +5990,50 @@
         {
           "id": "g-r3c1-05",
           "text": "Amy was handed a paintbrush by Joe.",
-          "scene": ["g-r3c1-p2-answer"],
-          "distractors": [["g-r3c1-p2-a"], ["g-r3c1-p2-b"], ["g-r3c1-p2-c"]],
-          "tests": ["role", "object", "action"],
+          "scene": [
+            "g-r3c1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c1-p2-a"
+            ],
+            [
+              "g-r3c1-p2-b"
+            ],
+            [
+              "g-r3c1-p2-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "action"
+          ],
           "step": 12,
           "task": "choose"
         },
         {
           "id": "g-r3c1-06",
           "text": "Joe painted the top, and Amy painted the bottom.",
-          "scene": ["g-r3c1-p3-answer"],
-          "distractors": [["g-r3c1-p3-a"], ["g-r3c1-p3-b"], ["g-r3c1-p3-c"]],
-          "tests": ["who", "count", "colour"],
+          "scene": [
+            "g-r3c1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c1-p3-a"
+            ],
+            [
+              "g-r3c1-p3-b"
+            ],
+            [
+              "g-r3c1-p3-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "count",
+            "colour"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -3591,9 +6061,25 @@
           "id": "g-r3c1-10",
           "reversible": false,
           "text": "Big ham sandwiches were made by Carl.",
-          "scene": ["g-r3c1-p4-answer"],
-          "distractors": [["g-r3c1-p4-a"], ["g-r3c1-p4-b"], ["g-r3c1-p4-c"]],
-          "tests": ["who", "object", "action"],
+          "scene": [
+            "g-r3c1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c1-p4-a"
+            ],
+            [
+              "g-r3c1-p4-b"
+            ],
+            [
+              "g-r3c1-p4-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "action"
+          ],
           "step": 12,
           "task": "choose"
         },
@@ -3620,9 +6106,25 @@
         {
           "id": "g-r3c1-14",
           "text": "The fence looked great in its new blue paint.",
-          "scene": ["g-r3c1-p5-answer"],
-          "distractors": [["g-r3c1-p5-a"], ["g-r3c1-p5-b"], ["g-r3c1-p5-c"]],
-          "tests": ["colour", "state", "object"],
+          "scene": [
+            "g-r3c1-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c1-p5-a"
+            ],
+            [
+              "g-r3c1-p5-b"
+            ],
+            [
+              "g-r3c1-p5-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "state",
+            "object"
+          ],
           "step": 9,
           "task": "choose"
         },
@@ -3645,22 +6147,34 @@
         "id": "g-r3c1-q1",
         "text": "What color was the new paint?",
         "type": "word",
-        "options": ["blue", "white", "red"],
+        "options": [
+          "blue",
+          "white",
+          "red"
+        ],
         "answer": "blue",
         "kind": "literal",
         "level": "Q1",
-        "source": ["g-r3c1-14"],
+        "source": [
+          "g-r3c1-14"
+        ],
         "hops": 1
       },
       {
         "id": "g-r3c1-q2",
         "text": "When did they stop for lunch?",
         "type": "word",
-        "options": ["at noon", "at nine", "at night"],
+        "options": [
+          "at noon",
+          "at nine",
+          "at night"
+        ],
         "answer": "at noon",
         "kind": "literal",
         "level": "Q1",
-        "source": ["g-r3c1-09"],
+        "source": [
+          "g-r3c1-09"
+        ],
         "hops": 1
       },
       {
@@ -3670,7 +6184,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r3c1-06"],
+        "source": [
+          "g-r3c1-06"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -3681,7 +6197,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r3c1-08"],
+        "source": [
+          "g-r3c1-08"
+        ],
         "changed": "place",
         "hops": 1
       },
@@ -3692,7 +6210,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r3c1-06"],
+        "source": [
+          "g-r3c1-06"
+        ],
         "hops": 1
       },
       {
@@ -3702,7 +6222,10 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q4",
-        "source": ["g-r3c1-06", "g-r3c1-08"],
+        "source": [
+          "g-r3c1-06",
+          "g-r3c1-08"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3710,11 +6233,18 @@
         "id": "g-r3c1-q7",
         "text": "Why did Carl sit in the shade?",
         "type": "word",
-        "options": ["It was a hot day.", "He was painting.", "It was raining."],
+        "options": [
+          "It was a hot day.",
+          "He was painting.",
+          "It was raining."
+        ],
         "answer": "It was a hot day.",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r3c1-08", "g-r3c1-09"],
+        "source": [
+          "g-r3c1-08",
+          "g-r3c1-09"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3722,11 +6252,20 @@
         "id": "g-r3c1-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["painting a fence with help", "building a new fence", "lunch at the store"],
+        "options": [
+          "painting a fence with help",
+          "building a new fence",
+          "lunch at the store"
+        ],
         "answer": "painting a fence with help",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r3c1-01", "g-r3c1-04", "g-r3c1-06", "g-r3c1-14"],
+        "source": [
+          "g-r3c1-01",
+          "g-r3c1-04",
+          "g-r3c1-06",
+          "g-r3c1-14"
+        ],
         "hops": 3,
         "link": false
       }
@@ -3735,10 +6274,19 @@
   {
     "id": "g-r3c2",
     "title": "The old chair",
-    "cover": { "object": "hammer", "tint": "#E8DFD2" },
+    "cover": {
+      "object": "hammer",
+      "tint": "#E8DFD2"
+    },
     "level": "S5",
-    "grid": [3, 2],
-    "steps": {"max": 13, "typical": 10},
+    "grid": [
+      3,
+      2
+    ],
+    "steps": {
+      "max": 13,
+      "typical": 10
+    },
     "note": "Grid row 3, column 2. Steps: 9 x3, 10 x6, 11 x4, 12 x2, 13 x1. Questions (abstraction): Q2 x2, Q3 x2, Q4 x1, Q5 x2, Q7 x1; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -3765,9 +6313,25 @@
         {
           "id": "g-r3c2-02",
           "text": "When he sat on it, the chair shook.",
-          "scene": ["g-r3c2-p1-answer"],
-          "distractors": [["g-r3c2-p1-a"], ["g-r3c2-p1-b"], ["g-r3c2-p1-c"]],
-          "tests": ["action", "who", "object"],
+          "scene": [
+            "g-r3c2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c2-p1-a"
+            ],
+            [
+              "g-r3c2-p1-b"
+            ],
+            [
+              "g-r3c2-p1-c"
+            ]
+          ],
+          "tests": [
+            "action",
+            "who",
+            "object"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -3788,9 +6352,25 @@
         {
           "id": "g-r3c2-05",
           "text": "He went to the hardware store after he ate lunch.",
-          "scene": ["g-r3c2-p2-answer"],
-          "distractors": [["g-r3c2-p2-a"], ["g-r3c2-p2-b"], ["g-r3c2-p2-c"]],
-          "tests": ["time", "who", "place"],
+          "scene": [
+            "g-r3c2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c2-p2-a"
+            ],
+            [
+              "g-r3c2-p2-b"
+            ],
+            [
+              "g-r3c2-p2-c"
+            ]
+          ],
+          "tests": [
+            "time",
+            "who",
+            "place"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -3809,9 +6389,25 @@
         {
           "id": "g-r3c2-08",
           "text": "Walt was handed a box of nails by Pam.",
-          "scene": ["g-r3c2-p3-answer"],
-          "distractors": [["g-r3c2-p3-a"], ["g-r3c2-p3-b"], ["g-r3c2-p3-c"]],
-          "tests": ["role", "object", "size"],
+          "scene": [
+            "g-r3c2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c2-p3-a"
+            ],
+            [
+              "g-r3c2-p3-b"
+            ],
+            [
+              "g-r3c2-p3-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "size"
+          ],
           "step": 12,
           "task": "choose"
         }
@@ -3826,9 +6422,25 @@
         {
           "id": "g-r3c2-10",
           "text": "He tapped in two nails after he put on the glue.",
-          "scene": ["g-r3c2-p4-answer"],
-          "distractors": [["g-r3c2-p4-a"], ["g-r3c2-p4-b"], ["g-r3c2-p4-c"]],
-          "tests": ["object", "who", "action"],
+          "scene": [
+            "g-r3c2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c2-p4-a"
+            ],
+            [
+              "g-r3c2-p4-b"
+            ],
+            [
+              "g-r3c2-p4-c"
+            ]
+          ],
+          "tests": [
+            "object",
+            "who",
+            "action"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -3861,9 +6473,25 @@
         {
           "id": "g-r3c2-14",
           "text": "Carl sat on the chair after Walt poured the coffee.",
-          "scene": ["g-r3c2-p5-answer"],
-          "distractors": [["g-r3c2-p5-a"], ["g-r3c2-p5-b"], ["g-r3c2-p5-c"]],
-          "tests": ["who", "action", "object"],
+          "scene": [
+            "g-r3c2-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c2-p5-a"
+            ],
+            [
+              "g-r3c2-p5-b"
+            ],
+            [
+              "g-r3c2-p5-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "object"
+          ],
           "step": 11,
           "task": "choose"
         },
@@ -3889,7 +6517,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r3c2-11"],
+        "source": [
+          "g-r3c2-11"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -3900,7 +6530,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r3c2-07"],
+        "source": [
+          "g-r3c2-07"
+        ],
         "changed": "object",
         "hops": 1
       },
@@ -3908,22 +6540,34 @@
         "id": "g-r3c2-q9",
         "text": "How did Walt turn the chair?",
         "type": "word",
-        "options": ["with the legs up", "to face the wall", "on its side"],
+        "options": [
+          "with the legs up",
+          "to face the wall",
+          "on its side"
+        ],
         "answer": "with the legs up",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r3c2-09"],
+        "source": [
+          "g-r3c2-09"
+        ],
         "hops": 1
       },
       {
         "id": "g-r3c2-q10",
         "text": "When did Carl visit?",
         "type": "word",
-        "options": ["the day after", "that night", "a week later"],
+        "options": [
+          "the day after",
+          "that night",
+          "a week later"
+        ],
         "answer": "the day after",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r3c2-13"],
+        "source": [
+          "g-r3c2-13"
+        ],
         "hops": 1
       },
       {
@@ -3933,7 +6577,10 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q4",
-        "source": ["g-r3c2-14", "g-r3c2-15"],
+        "source": [
+          "g-r3c2-14",
+          "g-r3c2-15"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3941,11 +6588,17 @@
         "id": "g-r3c2-q11",
         "text": "Why did Walt wait all night?",
         "type": "word",
-        "options": ["so the glue could dry", "so Carl could come", "so the store could open"],
+        "options": [
+          "so the glue could dry",
+          "so Carl could come",
+          "so the store could open"
+        ],
         "answer": "so the glue could dry",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r3c2-11"],
+        "source": [
+          "g-r3c2-11"
+        ],
         "hops": 1,
         "link": true
       },
@@ -3953,11 +6606,18 @@
         "id": "g-r3c2-q7",
         "text": "Why did Walt want to keep the old chair?",
         "type": "word",
-        "options": ["It was his dad's chair.", "It was new.", "Carl gave it to him."],
+        "options": [
+          "It was his dad's chair.",
+          "It was new.",
+          "Carl gave it to him."
+        ],
         "answer": "It was his dad's chair.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r3c2-04", "g-r3c2-16"],
+        "source": [
+          "g-r3c2-04",
+          "g-r3c2-16"
+        ],
         "hops": 2,
         "link": false
       },
@@ -3965,11 +6625,20 @@
         "id": "g-r3c2-q8",
         "text": "What is the story mostly about?",
         "type": "word",
-        "options": ["fixing an old chair", "buying a new chair", "a trip to the bank"],
+        "options": [
+          "fixing an old chair",
+          "buying a new chair",
+          "a trip to the bank"
+        ],
         "answer": "fixing an old chair",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r3c2-01", "g-r3c2-10", "g-r3c2-12", "g-r3c2-15"],
+        "source": [
+          "g-r3c2-01",
+          "g-r3c2-10",
+          "g-r3c2-12",
+          "g-r3c2-15"
+        ],
         "lure": "buying a new chair",
         "hops": 3,
         "link": false
@@ -3979,10 +6648,19 @@
   {
     "id": "g-r3c3",
     "title": "Max gets out",
-    "cover": { "object": "gate", "tint": "#DDE8DD" },
+    "cover": {
+      "object": "gate",
+      "tint": "#DDE8DD"
+    },
     "level": "S5",
-    "grid": [3, 3],
-    "steps": {"max": 13, "typical": 10},
+    "grid": [
+      3,
+      3
+    ],
+    "steps": {
+      "max": 13,
+      "typical": 10
+    },
     "note": "Grid row 3, column 3. Steps: 7 x1, 9 x2, 10 x6, 11 x4, 12 x2, 13 x1. Questions (abstraction): Q2 x2, Q3 x1, Q5 x1, Q6 x2, Q7 x2; hops 1 x5, 2 x2, 3 x1. Pictures: 5 tasks, Open Peeps + kit.",
     "characters": [
       {
@@ -4020,9 +6698,25 @@
           "id": "g-r3c3-03",
           "reversible": false,
           "text": "On Sunday, the gate was blown open by the wind.",
-          "scene": ["g-r3c3-p1-answer"],
-          "distractors": [["g-r3c3-p1-a"], ["g-r3c3-p1-b"], ["g-r3c3-p1-c"]],
-          "tests": ["state", "who", "object"],
+          "scene": [
+            "g-r3c3-p1-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c3-p1-a"
+            ],
+            [
+              "g-r3c3-p1-b"
+            ],
+            [
+              "g-r3c3-p1-c"
+            ]
+          ],
+          "tests": [
+            "state",
+            "who",
+            "object"
+          ],
           "step": 12,
           "task": "choose"
         },
@@ -4043,9 +6737,25 @@
         {
           "id": "g-r3c3-06",
           "text": "Joe looked up and down the street, but Max was gone.",
-          "scene": ["g-r3c3-p2-answer"],
-          "distractors": [["g-r3c3-p2-a"], ["g-r3c3-p2-b"], ["g-r3c3-p2-c"]],
-          "tests": ["negation", "who", "place"],
+          "scene": [
+            "g-r3c3-p2-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c3-p2-a"
+            ],
+            [
+              "g-r3c3-p2-b"
+            ],
+            [
+              "g-r3c3-p2-c"
+            ]
+          ],
+          "tests": [
+            "negation",
+            "who",
+            "place"
+          ],
           "step": 10,
           "task": "choose"
         },
@@ -4073,9 +6783,25 @@
           "id": "g-r3c3-10",
           "reversible": false,
           "text": "Max was found by Joe near the green bench.",
-          "scene": ["g-r3c3-p3-answer"],
-          "distractors": [["g-r3c3-p3-a"], ["g-r3c3-p3-b"], ["g-r3c3-p3-c"]],
-          "tests": ["who", "colour", "place"],
+          "scene": [
+            "g-r3c3-p3-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c3-p3-a"
+            ],
+            [
+              "g-r3c3-p3-b"
+            ],
+            [
+              "g-r3c3-p3-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "colour",
+            "place"
+          ],
           "step": 12,
           "task": "choose"
         },
@@ -4088,9 +6814,25 @@
         {
           "id": "g-r3c3-12",
           "text": "Joe put the leash on Max, and they walked back.",
-          "scene": ["g-r3c3-p4-answer"],
-          "distractors": [["g-r3c3-p4-a"], ["g-r3c3-p4-b"], ["g-r3c3-p4-c"]],
-          "tests": ["who", "object", "number"],
+          "scene": [
+            "g-r3c3-p4-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c3-p4-a"
+            ],
+            [
+              "g-r3c3-p4-b"
+            ],
+            [
+              "g-r3c3-p4-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "number"
+          ],
           "step": 10,
           "task": "choose"
         }
@@ -4105,9 +6847,25 @@
         {
           "id": "g-r3c3-14",
           "text": "Then the man who brought Max home fixed the gate.",
-          "scene": ["g-r3c3-p5-answer"],
-          "distractors": [["g-r3c3-p5-a"], ["g-r3c3-p5-b"], ["g-r3c3-p5-c"]],
-          "tests": ["who", "object", "action"],
+          "scene": [
+            "g-r3c3-p5-answer"
+          ],
+          "distractors": [
+            [
+              "g-r3c3-p5-a"
+            ],
+            [
+              "g-r3c3-p5-b"
+            ],
+            [
+              "g-r3c3-p5-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "action"
+          ],
           "step": 13,
           "task": "choose"
         },
@@ -4133,7 +6891,9 @@
         "answer": "yes",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r3c3-01"],
+        "source": [
+          "g-r3c3-01"
+        ],
         "changed": "time",
         "hops": 1
       },
@@ -4144,7 +6904,9 @@
         "answer": "no",
         "kind": "literal",
         "level": "Q2",
-        "source": ["g-r3c3-02"],
+        "source": [
+          "g-r3c3-02"
+        ],
         "changed": "colour",
         "hops": 1
       },
@@ -4152,22 +6914,34 @@
         "id": "g-r3c3-q9",
         "text": "How did Max get home?",
         "type": "word",
-        "options": ["He walked with Joe.", "Carl drove him.", "He ran home alone."],
+        "options": [
+          "He walked with Joe.",
+          "Carl drove him.",
+          "He ran home alone."
+        ],
         "answer": "He walked with Joe.",
         "kind": "literal",
         "level": "Q3",
-        "source": ["g-r3c3-12"],
+        "source": [
+          "g-r3c3-12"
+        ],
         "hops": 1
       },
       {
         "id": "g-r3c3-q10",
         "text": "Why did Carl call Joe?",
         "type": "word",
-        "options": ["He walked with a cane.", "He lost his phone.", "The gate was stuck."],
+        "options": [
+          "He walked with a cane.",
+          "He lost his phone.",
+          "The gate was stuck."
+        ],
         "answer": "He walked with a cane.",
         "kind": "inference",
         "level": "Q5",
-        "source": ["g-r3c3-05"],
+        "source": [
+          "g-r3c3-05"
+        ],
         "hops": 1,
         "link": true
       },
@@ -4178,7 +6952,9 @@
         "answer": "yes",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r3c3-13"],
+        "source": [
+          "g-r3c3-13"
+        ],
         "hops": 2,
         "link": false
       },
@@ -4186,11 +6962,17 @@
         "id": "g-r3c3-q11",
         "text": "Why did Joe put the leash on Max?",
         "type": "word",
-        "options": ["so Max would not run off", "so Max could eat", "so Carl could sit down"],
+        "options": [
+          "so Max would not run off",
+          "so Max could eat",
+          "so Carl could sit down"
+        ],
         "answer": "so Max would not run off",
         "kind": "inference",
         "level": "Q6",
-        "source": ["g-r3c3-12"],
+        "source": [
+          "g-r3c3-12"
+        ],
         "hops": 2,
         "link": false
       },
@@ -4198,11 +6980,17 @@
         "id": "g-r3c3-q12",
         "text": "What did Amy want Joe to do?",
         "type": "word",
-        "options": ["look in the park", "come home", "call Carl"],
+        "options": [
+          "look in the park",
+          "come home",
+          "call Carl"
+        ],
         "answer": "look in the park",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r3c3-08"],
+        "source": [
+          "g-r3c3-08"
+        ],
         "hops": 1,
         "link": false
       },
@@ -4210,11 +6998,20 @@
         "id": "g-r3c3-q8",
         "text": "What did Carl mean by \"Max knew where to go\"?",
         "type": "word",
-        "options": ["Max went to his usual spot.", "Max ran to the store.", "Max went to Joe's house."],
+        "options": [
+          "Max went to his usual spot.",
+          "Max ran to the store.",
+          "Max went to Joe's house."
+        ],
         "answer": "Max went to his usual spot.",
         "kind": "inference",
         "level": "Q7",
-        "source": ["g-r3c3-01", "g-r3c3-09", "g-r3c3-11", "g-r3c3-16"],
+        "source": [
+          "g-r3c3-01",
+          "g-r3c3-09",
+          "g-r3c3-11",
+          "g-r3c3-16"
+        ],
         "hops": 3,
         "link": false
       }

@@ -919,3 +919,8 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 .cell-ready { color: var(--muted); font-size: .95rem; }
 .shelf-row { width: 100%; max-width: 1080px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .story-card.is-next { border-color: var(--primary); border-width: 3px; }
+
+/* Build the picture in a story (M2): the task column is narrow, so the picture sits above its rows */
+.story-build .build { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 12px; }
+.story-build .build .build-preview { order: 0; width: min(100%, 44cqh); max-width: 340px; margin: 0 auto; }
+.story-build .build-row { grid-template-columns: 6.5rem repeat(3, max(64px, min(100px, 14cqh))); }
