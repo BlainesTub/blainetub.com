@@ -9669,7 +9669,7 @@
     "matches": "Joe gives Carl the pie in the yard"
   },
   "g-r1c1b-p5-c": {
-    "label": "the young woman gives the old man with a cane the bowl of soup in the yard",
+    "label": "the young woman gives the old man with a cane the coffee pot in the yard",
     "scene": {
       "bg": "yard",
       "people": [
@@ -9677,7 +9677,7 @@
           "who": "amy",
           "pose": "reach",
           "slot": "left",
-          "holds": "soupbowl"
+          "holds": "coffeepot"
         },
         {
           "who": "carl",
@@ -9690,8 +9690,8 @@
       ]
     },
     "spec": "g-r1c1b-p5",
-    "change": "what=soupbowl",
-    "matches": "Amy gives Carl the bowl of soup in the yard"
+    "change": "what=coffeepot",
+    "matches": "Amy gives Carl the coffee pot in the yard"
   },
   "w-truck-red": {
     "label": "red truck",
@@ -9992,6 +9992,1792 @@
     "scene": {
       "object": "pot",
       "tint": "#E9E1D2"
+    }
+  },
+  "sunday-1-p1-answer": {
+    "label": "the white-haired man with a moustache walks outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "walk"
+        }
+      ]
+    },
+    "spec": "sunday-1-p1"
+  },
+  "sunday-1-p1-a": {
+    "label": "the woman with curly hair walks outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "june",
+          "pose": "walk"
+        }
+      ]
+    },
+    "spec": "sunday-1-p1",
+    "change": "who=june",
+    "matches": "June walks outside the store"
+  },
+  "sunday-1-p1-b": {
+    "label": "the white-haired man with a moustache sits outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "sunday-1-p1",
+    "change": "does=sit",
+    "matches": "Bill sits outside the store"
+  },
+  "sunday-1-p1-c": {
+    "label": "the white-haired man with a moustache walks in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "walk"
+        }
+      ]
+    },
+    "spec": "sunday-1-p1",
+    "change": "where=park",
+    "matches": "Bill walks in the park"
+  },
+  "sunday-1-p2-answer": {
+    "label": "the white-haired man with a moustache holds the yellow box in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "holds": "box",
+          "holdColour": "yellow"
+        }
+      ]
+    },
+    "spec": "sunday-1-p2"
+  },
+  "sunday-1-p2-a": {
+    "label": "the white-haired man with a moustache holds the blue box in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "holds": "box",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "sunday-1-p2",
+    "change": "colour=blue",
+    "matches": "Bill holds the blue box in the store"
+  },
+  "sunday-1-p2-b": {
+    "label": "the white-haired man with a moustache holds the yellow gas can in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "stand",
+          "holds": "gascan",
+          "holdColour": "yellow"
+        }
+      ]
+    },
+    "spec": "sunday-1-p2",
+    "change": "what=gascan",
+    "matches": "Bill holds the yellow gas can in the store"
+  },
+  "sunday-1-p2-c": {
+    "label": "a woman in grey holds the yellow box in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "stranger",
+          "pose": "reach",
+          "holds": "box",
+          "holdColour": "yellow"
+        }
+      ]
+    },
+    "spec": "sunday-1-p2",
+    "change": "who=stranger",
+    "matches": "A woman holds the yellow box in the store"
+  },
+  "sunday-1-p3-answer": {
+    "label": "the woman with curly hair gives the white-haired man with a moustache the pie in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "pie"
+        },
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p3"
+  },
+  "sunday-1-p3-a": {
+    "label": "the white-haired man with a moustache gives the woman with curly hair the pie in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "pie"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p3",
+    "change": "who=bill,to=june",
+    "matches": "Bill gives June the pie in the kitchen"
+  },
+  "sunday-1-p3-b": {
+    "label": "the woman with curly hair gives the white-haired man with a moustache the coffee pot in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "coffeepot"
+        },
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p3",
+    "change": "what=coffeepot",
+    "matches": "June gives Bill the coffee pot in the kitchen"
+  },
+  "sunday-1-p3-c": {
+    "label": "the woman with curly hair gives the white-haired man with a moustache the newspaper in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "newspaper"
+        },
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p3",
+    "change": "what=newspaper",
+    "matches": "June gives Bill the newspaper in the kitchen"
+  },
+  "sunday-1-p4-answer": {
+    "label": "the white-haired man with a moustache gives the woman with curly hair the red bowl of soup in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "soupbowl",
+          "holdColour": "red"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p4"
+  },
+  "sunday-1-p4-a": {
+    "label": "the woman with curly hair gives the white-haired man with a moustache the red bowl of soup in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "soupbowl",
+          "holdColour": "red"
+        },
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p4",
+    "change": "who=june,to=bill",
+    "matches": "June gives Bill the red bowl of soup in the kitchen"
+  },
+  "sunday-1-p4-b": {
+    "label": "the white-haired man with a moustache gives the woman with curly hair the yellow bowl of soup in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "soupbowl",
+          "holdColour": "yellow"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p4",
+    "change": "colour=yellow",
+    "matches": "Bill gives June the yellow bowl of soup in the kitchen"
+  },
+  "sunday-1-p4-c": {
+    "label": "the white-haired man with a moustache gives the woman with curly hair the red cooler in the kitchen",
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cooler",
+          "holdColour": "red"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-1-p4",
+    "change": "what=cooler",
+    "matches": "Bill gives June the red cooler in the kitchen"
+  },
+  "sunday-2-p1-answer": {
+    "label": "the teenage boy with a flat top stands on the street",
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "sunday-2-p1"
+  },
+  "sunday-2-p1-a": {
+    "label": "the woman with curly hair stands on the street",
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "june",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "sunday-2-p1",
+    "change": "who=june",
+    "matches": "June stands on the street"
+  },
+  "sunday-2-p1-b": {
+    "label": "the teenage boy with a flat top sits on the street",
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "sunday-2-p1",
+    "change": "does=sit",
+    "matches": "Sam sits on the street"
+  },
+  "sunday-2-p1-c": {
+    "label": "the teenage boy with a flat top stands in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "sunday-2-p1",
+    "change": "where=park",
+    "matches": "Sam stands in the park"
+  },
+  "sunday-2-p2-answer": {
+    "label": "the teenage boy with a flat top holds the flowers in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "reach",
+          "holds": "flowers"
+        }
+      ]
+    },
+    "spec": "sunday-2-p2"
+  },
+  "sunday-2-p2-a": {
+    "label": "the white-haired man with a moustache holds the flowers in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "holds": "flowers"
+        }
+      ]
+    },
+    "spec": "sunday-2-p2",
+    "change": "who=bill",
+    "matches": "Bill holds the flowers in the store"
+  },
+  "sunday-2-p2-b": {
+    "label": "the teenage boy with a flat top holds the watering can in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "stand",
+          "holds": "wateringcan"
+        }
+      ]
+    },
+    "spec": "sunday-2-p2",
+    "change": "what=wateringcan",
+    "matches": "Sam holds the watering can in the store"
+  },
+  "sunday-2-p2-c": {
+    "label": "the teenage boy with a flat top holds the flowers on the street",
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "reach",
+          "holds": "flowers"
+        }
+      ]
+    },
+    "spec": "sunday-2-p2",
+    "change": "where=street",
+    "matches": "Sam holds the flowers on the street"
+  },
+  "sunday-2-p3-answer": {
+    "label": "the teenage boy with a flat top gives the woman with curly hair the flowers in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "flowers"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p3"
+  },
+  "sunday-2-p3-a": {
+    "label": "the woman with curly hair gives the teenage boy with a flat top the flowers in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "flowers"
+        },
+        {
+          "who": "sam",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p3",
+    "change": "who=june,to=sam",
+    "matches": "June gives Sam the flowers in the living room"
+  },
+  "sunday-2-p3-b": {
+    "label": "a woman in grey gives the woman with curly hair the flowers in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "stranger",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "flowers"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p3",
+    "change": "who=stranger",
+    "matches": "A woman gives June the flowers in the living room"
+  },
+  "sunday-2-p3-c": {
+    "label": "the teenage boy with a flat top gives the woman with curly hair the box in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "box"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p3",
+    "change": "what=box",
+    "matches": "Sam gives June the box in the living room"
+  },
+  "sunday-2-p4-answer": {
+    "label": "the white-haired man with a moustache gives the woman with curly hair the cookies in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cookies"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p4"
+  },
+  "sunday-2-p4-a": {
+    "label": "the woman with curly hair gives the white-haired man with a moustache the cookies in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cookies"
+        },
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p4",
+    "change": "who=june,to=bill",
+    "matches": "June gives Bill the cookies in the living room"
+  },
+  "sunday-2-p4-b": {
+    "label": "the teenage boy with a flat top gives the woman with curly hair the cookies in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "sam",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cookies"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p4",
+    "change": "who=sam",
+    "matches": "Sam gives June the cookies in the living room"
+  },
+  "sunday-2-p4-c": {
+    "label": "the white-haired man with a moustache gives the woman with curly hair the sandwich in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "sandwich"
+        },
+        {
+          "who": "june",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "sunday-2-p4",
+    "change": "what=sandwich",
+    "matches": "Bill gives June the sandwich in the living room"
+  },
+  "garden-1-p1-answer": {
+    "label": "the older woman with glasses carries the shovel in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "shovel"
+        }
+      ]
+    },
+    "spec": "garden-1-p1"
+  },
+  "garden-1-p1-a": {
+    "label": "the man with a dark beard carries the shovel in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "walk",
+          "holds": "shovel"
+        }
+      ]
+    },
+    "spec": "garden-1-p1",
+    "change": "who=hector",
+    "matches": "Hector carries the shovel in the park"
+  },
+  "garden-1-p1-b": {
+    "label": "the older woman with glasses carries the watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "wateringcan"
+        }
+      ]
+    },
+    "spec": "garden-1-p1",
+    "change": "what=wateringcan",
+    "matches": "Gloria carries the watering can in the park"
+  },
+  "garden-1-p1-c": {
+    "label": "the older woman with glasses carries the shovel in the yard",
+    "scene": {
+      "bg": "yard",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "shovel"
+        }
+      ]
+    },
+    "spec": "garden-1-p1",
+    "change": "where=yard",
+    "matches": "Gloria carries the shovel in the yard"
+  },
+  "garden-1-p2-answer": {
+    "label": "the man with a dark beard gives the older woman with glasses the rake in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "rake"
+        },
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-1-p2"
+  },
+  "garden-1-p2-a": {
+    "label": "the older woman with glasses gives the man with a dark beard the rake in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "rake"
+        },
+        {
+          "who": "hector",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-1-p2",
+    "change": "who=gloria,to=hector",
+    "matches": "Gloria gives Hector the rake in the park"
+  },
+  "garden-1-p2-b": {
+    "label": "the man with a dark beard gives the older woman with glasses the bucket in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "bucket"
+        },
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-1-p2",
+    "change": "what=bucket",
+    "matches": "Hector gives Gloria the bucket in the park"
+  },
+  "garden-1-p2-c": {
+    "label": "a woman in grey gives the older woman with glasses the rake in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "stranger",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "rake"
+        },
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-1-p2",
+    "change": "who=stranger",
+    "matches": "A woman gives Gloria the rake in the park"
+  },
+  "garden-1-p3-answer": {
+    "label": "the older woman with glasses holds the blue watering can in the hardware store",
+    "scene": {
+      "bg": "hardware",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "stand",
+          "holds": "wateringcan",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-1-p3"
+  },
+  "garden-1-p4-answer": {
+    "label": "the man with a dark beard holds the blue watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "stand",
+          "holds": "wateringcan",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-1-p4"
+  },
+  "garden-1-p4-a": {
+    "label": "the man with a dark beard holds the red watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "stand",
+          "holds": "wateringcan",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "garden-1-p4",
+    "change": "colour=red",
+    "matches": "Hector holds the red watering can in the park"
+  },
+  "garden-1-p4-b": {
+    "label": "the man with a dark beard holds the blue box in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "reach",
+          "holds": "box",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-1-p4",
+    "change": "what=box",
+    "matches": "Hector holds the blue box in the park"
+  },
+  "garden-1-p4-c": {
+    "label": "the older woman with glasses holds the blue watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "stand",
+          "holds": "wateringcan",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-1-p4",
+    "change": "who=gloria",
+    "matches": "Gloria holds the blue watering can in the park"
+  },
+  "garden-1-p5-answer": {
+    "label": "the older woman with glasses sits in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "garden-1-p5"
+  },
+  "garden-1-p5-a": {
+    "label": "the man with a dark beard sits in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "garden-1-p5",
+    "change": "who=hector",
+    "matches": "Hector sits in the park"
+  },
+  "garden-1-p5-b": {
+    "label": "the older woman with glasses stands in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "garden-1-p5",
+    "change": "does=stand",
+    "matches": "Gloria stands in the park"
+  },
+  "garden-1-p5-c": {
+    "label": "the older woman with glasses sits in the yard",
+    "scene": {
+      "bg": "yard",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "garden-1-p5",
+    "change": "where=yard",
+    "matches": "Gloria sits in the yard"
+  },
+  "garden-2-p1-answer": {
+    "label": "the older woman with glasses carries the red watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "wateringcan",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "garden-2-p1"
+  },
+  "garden-2-p1-a": {
+    "label": "the older woman with glasses carries the blue watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "wateringcan",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-2-p1",
+    "change": "colour=blue",
+    "matches": "Gloria carries the blue watering can in the park"
+  },
+  "garden-2-p1-b": {
+    "label": "the young woman with bangs carries the red watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "kim",
+          "pose": "walk",
+          "holds": "wateringcan",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "garden-2-p1",
+    "change": "who=kim",
+    "matches": "Kim carries the red watering can in the park"
+  },
+  "garden-2-p1-c": {
+    "label": "the older woman with glasses carries the red watering can on the street",
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "wateringcan",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "garden-2-p1",
+    "change": "where=street",
+    "matches": "Gloria carries the red watering can on the street"
+  },
+  "garden-2-p2-answer": {
+    "label": "the older woman with glasses carries the bucket in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "bucket"
+        }
+      ]
+    },
+    "spec": "garden-2-p2"
+  },
+  "garden-2-p2-a": {
+    "label": "a woman in grey carries the bucket in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "stranger",
+          "pose": "walk",
+          "holds": "bucket"
+        }
+      ]
+    },
+    "spec": "garden-2-p2",
+    "change": "who=stranger",
+    "matches": "A woman carries the bucket in the park"
+  },
+  "garden-2-p2-b": {
+    "label": "the older woman with glasses carries the watering can in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "wateringcan"
+        }
+      ]
+    },
+    "spec": "garden-2-p2",
+    "change": "what=wateringcan",
+    "matches": "Gloria carries the watering can in the park"
+  },
+  "garden-2-p2-c": {
+    "label": "the older woman with glasses carries the bucket outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "walk",
+          "holds": "bucket"
+        }
+      ]
+    },
+    "spec": "garden-2-p2",
+    "change": "where=storefront",
+    "matches": "Gloria carries the bucket outside the store"
+  },
+  "garden-2-p3-answer": {
+    "label": "the young woman with bangs gives the older woman with glasses the cookies in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "kim",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cookies"
+        },
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-2-p3"
+  },
+  "garden-2-p3-a": {
+    "label": "the older woman with glasses gives the young woman with bangs the cookies in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cookies"
+        },
+        {
+          "who": "kim",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-2-p3",
+    "change": "who=gloria,to=kim",
+    "matches": "Gloria gives Kim the cookies in the park"
+  },
+  "garden-2-p3-b": {
+    "label": "the young woman with bangs gives the older woman with glasses the sandwich in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "kim",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "sandwich"
+        },
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-2-p3",
+    "change": "what=sandwich",
+    "matches": "Kim gives Gloria the sandwich in the park"
+  },
+  "garden-2-p3-c": {
+    "label": "the man with a dark beard gives the older woman with glasses the cookies in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "cookies"
+        },
+        {
+          "who": "gloria",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "garden-2-p3",
+    "change": "who=hector",
+    "matches": "Hector gives Gloria the cookies in the park"
+  },
+  "garden-2-p4-answer": {
+    "label": "the man with a dark beard carries the blue cooler in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "walk",
+          "holds": "cooler",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-2-p4"
+  },
+  "garden-2-p4-a": {
+    "label": "the man with a dark beard carries the red cooler in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "walk",
+          "holds": "cooler",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "garden-2-p4",
+    "change": "colour=red",
+    "matches": "Hector carries the red cooler in the park"
+  },
+  "garden-2-p4-b": {
+    "label": "the young woman with bangs carries the blue cooler in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "kim",
+          "pose": "walk",
+          "holds": "cooler",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-2-p4",
+    "change": "who=kim",
+    "matches": "Kim carries the blue cooler in the park"
+  },
+  "garden-2-p4-c": {
+    "label": "the man with a dark beard carries the blue bowl of soup in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "walk",
+          "holds": "soupbowl",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "garden-2-p4",
+    "change": "what=soupbowl",
+    "matches": "Hector carries the blue bowl of soup in the park"
+  },
+  "corner-1-p1-answer": {
+    "label": "the old man with a flat cap and a white goatee stands outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "corner-1-p1"
+  },
+  "corner-1-p1-a": {
+    "label": "the young man with a short beard stands outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "corner-1-p1",
+    "change": "who=tony",
+    "matches": "Tony stands outside the store"
+  },
+  "corner-1-p1-b": {
+    "label": "the old man with a flat cap and a white goatee sits outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "corner-1-p1",
+    "change": "does=sit",
+    "matches": "Leon sits outside the store"
+  },
+  "corner-1-p1-c": {
+    "label": "the old man with a flat cap and a white goatee stands in the park",
+    "scene": {
+      "bg": "park",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "corner-1-p1",
+    "change": "where=park",
+    "matches": "Leon stands in the park"
+  },
+  "corner-1-p2-answer": {
+    "label": "the woman with an afro holds the coffee pot in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "holds": "coffeepot"
+        }
+      ]
+    },
+    "spec": "corner-1-p2"
+  },
+  "corner-1-p2-a": {
+    "label": "a woman in grey holds the coffee pot in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "stranger",
+          "pose": "reach",
+          "holds": "coffeepot"
+        }
+      ]
+    },
+    "spec": "corner-1-p2",
+    "change": "who=stranger",
+    "matches": "A woman holds the coffee pot in the store"
+  },
+  "corner-1-p2-b": {
+    "label": "the woman with an afro holds the sandwich in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "holds": "sandwich"
+        }
+      ]
+    },
+    "spec": "corner-1-p2",
+    "change": "what=sandwich",
+    "matches": "Ruth holds the sandwich in the store"
+  },
+  "corner-1-p2-c": {
+    "label": "the woman with an afro holds the coffee pot on the street",
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "holds": "coffeepot"
+        }
+      ]
+    },
+    "spec": "corner-1-p2",
+    "change": "where=street",
+    "matches": "Ruth holds the coffee pot on the street"
+  },
+  "corner-1-p3-answer": {
+    "label": "the young man with a short beard carries the box in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "walk",
+          "holds": "box"
+        }
+      ]
+    },
+    "spec": "corner-1-p3"
+  },
+  "corner-1-p3-a": {
+    "label": "the woman with an afro carries the box in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "walk",
+          "holds": "box"
+        }
+      ]
+    },
+    "spec": "corner-1-p3",
+    "change": "who=ruth",
+    "matches": "Ruth carries the box in the store"
+  },
+  "corner-1-p3-b": {
+    "label": "the young man with a short beard carries the broom in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "walk",
+          "holds": "broom"
+        }
+      ]
+    },
+    "spec": "corner-1-p3",
+    "change": "what=broom",
+    "matches": "Tony carries the broom in the store"
+  },
+  "corner-1-p3-c": {
+    "label": "the young man with a short beard carries the box in the living room",
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "walk",
+          "holds": "box"
+        }
+      ]
+    },
+    "spec": "corner-1-p3",
+    "change": "where=livingroom",
+    "matches": "Tony carries the box in the living room"
+  },
+  "corner-1-p4-answer": {
+    "label": "the woman with an afro gives the old man with a flat cap and a white goatee the newspaper in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "newspaper"
+        },
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-1-p4"
+  },
+  "corner-1-p4-a": {
+    "label": "the old man with a flat cap and a white goatee gives the woman with an afro the newspaper in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "newspaper"
+        },
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-1-p4",
+    "change": "who=leon,to=ruth",
+    "matches": "Leon gives Ruth the newspaper in the store"
+  },
+  "corner-1-p4-b": {
+    "label": "the young man with a short beard gives the old man with a flat cap and a white goatee the newspaper in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "newspaper"
+        },
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-1-p4",
+    "change": "who=tony",
+    "matches": "Tony gives Leon the newspaper in the store"
+  },
+  "corner-1-p4-c": {
+    "label": "the woman with an afro gives the old man with a flat cap and a white goatee the box in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "box"
+        },
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-1-p4",
+    "change": "what=box",
+    "matches": "Ruth gives Leon the box in the store"
+  },
+  "corner-2-p1-answer": {
+    "label": "the woman with an afro stands outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "corner-2-p1"
+  },
+  "corner-2-p1-a": {
+    "label": "a woman in grey stands outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "stranger",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "corner-2-p1",
+    "change": "who=stranger",
+    "matches": "A woman stands outside the store"
+  },
+  "corner-2-p1-b": {
+    "label": "the woman with an afro sits outside the store",
+    "scene": {
+      "bg": "storefront",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "sit"
+        }
+      ]
+    },
+    "spec": "corner-2-p1",
+    "change": "does=sit",
+    "matches": "Ruth sits outside the store"
+  },
+  "corner-2-p1-c": {
+    "label": "the woman with an afro stands in the yard",
+    "scene": {
+      "bg": "yard",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "stand"
+        }
+      ]
+    },
+    "spec": "corner-2-p1",
+    "change": "where=yard",
+    "matches": "Ruth stands in the yard"
+  },
+  "corner-2-p2-answer": {
+    "label": "the young man with a short beard carries the red cooler in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "walk",
+          "holds": "cooler",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "corner-2-p2"
+  },
+  "corner-2-p2-a": {
+    "label": "the young man with a short beard carries the blue cooler in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "walk",
+          "holds": "cooler",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "corner-2-p2",
+    "change": "colour=blue",
+    "matches": "Tony carries the blue cooler in the store"
+  },
+  "corner-2-p2-b": {
+    "label": "the old man with a flat cap and a white goatee carries the red cooler in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "walk",
+          "holds": "cooler",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "corner-2-p2",
+    "change": "who=leon",
+    "matches": "Leon carries the red cooler in the store"
+  },
+  "corner-2-p2-c": {
+    "label": "the young man with a short beard carries the red bowl of soup in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "walk",
+          "holds": "soupbowl",
+          "holdColour": "red"
+        }
+      ]
+    },
+    "spec": "corner-2-p2",
+    "change": "what=soupbowl",
+    "matches": "Tony carries the red bowl of soup in the store"
+  },
+  "corner-2-p3-answer": {
+    "label": "the old man with a flat cap and a white goatee holds the blue toolbox in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "stand",
+          "holds": "toolbox",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "corner-2-p3"
+  },
+  "corner-2-p3-a": {
+    "label": "the old man with a flat cap and a white goatee holds the yellow toolbox in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "stand",
+          "holds": "toolbox",
+          "holdColour": "yellow"
+        }
+      ]
+    },
+    "spec": "corner-2-p3",
+    "change": "colour=yellow",
+    "matches": "Leon holds the yellow toolbox in the store"
+  },
+  "corner-2-p3-b": {
+    "label": "the woman with an afro holds the blue toolbox in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "stand",
+          "holds": "toolbox",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "corner-2-p3",
+    "change": "who=ruth",
+    "matches": "Ruth holds the blue toolbox in the store"
+  },
+  "corner-2-p3-c": {
+    "label": "the old man with a flat cap and a white goatee holds the blue can of paint in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "stand",
+          "holds": "paintcan",
+          "holdColour": "blue"
+        }
+      ]
+    },
+    "spec": "corner-2-p3",
+    "change": "what=paintcan",
+    "matches": "Leon holds the blue can of paint in the store"
+  },
+  "corner-2-p4-answer": {
+    "label": "the woman with an afro gives the old man with a flat cap and a white goatee the sandwich in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "sandwich"
+        },
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-2-p4"
+  },
+  "corner-2-p4-a": {
+    "label": "the old man with a flat cap and a white goatee gives the woman with an afro the sandwich in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "sandwich"
+        },
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-2-p4",
+    "change": "who=leon,to=ruth",
+    "matches": "Leon gives Ruth the sandwich in the store"
+  },
+  "corner-2-p4-b": {
+    "label": "the young man with a short beard gives the old man with a flat cap and a white goatee the sandwich in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "sandwich"
+        },
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-2-p4",
+    "change": "who=tony",
+    "matches": "Tony gives Leon the sandwich in the store"
+  },
+  "corner-2-p4-c": {
+    "label": "the woman with an afro gives the old man with a flat cap and a white goatee the coffee pot in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "reach",
+          "slot": "left",
+          "holds": "coffeepot"
+        },
+        {
+          "who": "leon",
+          "pose": "reach",
+          "slot": "opposite",
+          "facing": "left",
+          "holds": null
+        }
+      ]
+    },
+    "spec": "corner-2-p4",
+    "change": "what=coffeepot",
+    "matches": "Ruth gives Leon the coffee pot in the store"
+  },
+  "corner-2-cover": {
+    "label": "the woman with an afro stands by a fridge in the store",
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "pose": "stand",
+          "x": 60
+        }
+      ],
+      "props": [
+        {
+          "kind": "fridge",
+          "x": 480
+        }
+      ]
     }
   }
 }

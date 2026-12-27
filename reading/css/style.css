@@ -374,6 +374,10 @@ h1 { font-size: 2.25rem; margin: 16px 0 0; font-weight: 700; }
 }
 .option-group { display: flex; gap: 12px; flex: none; }
 .btn.option { min-width: 120px; min-height: 64px; }
+/* Five choices (text size) don't fit beside the title: they go under it, in one row (owner: "overspill", D-306) */
+.toggle-row:has(.option-group > :nth-child(5)) { flex-wrap: wrap; }
+.toggle-row:has(.option-group > :nth-child(5)) .option-group { width: 100%; flex-wrap: nowrap; }
+.toggle-row:has(.option-group > :nth-child(5)) .btn.option { flex: 1; min-width: 0; padding-inline: 8px; }
 .btn.option[aria-pressed="true"] { background: var(--primary); color: var(--primary-text); }
 .btn.option[aria-pressed="true"]::before { content: '✓ '; }
 .toggle-control { display: flex; align-items: center; gap: 16px; font-weight: 700; flex: none; }
@@ -863,6 +867,9 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
   border-radius: 14px; padding: 14px 16px; width: 100%; max-width: 1080px; }
 .level-mix .mix-legend { margin-top: 0; }
 .season-head { margin: 8px 0 -6px; font-size: 1.3rem; }
+.bonus-head { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-weight: 600; }   /* the bonus story (D-304) */
+.bonus-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 1rem; font-weight: 700; color: #6E5016; background: #F6E7C4; border-radius: 999px; padding: 4px 12px; }
+.bonus-tag .icon { width: 18px; height: 18px; }
 .sub-title { text-align: left; margin: 8px 0 0; font-size: 1.3rem; width: 100%; max-width: 1080px; }
 @media (max-width: 1000px) {
   .level-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1000,3 +1007,19 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 .word-pic .picture { width: 96px; height: 96px; display: block; }
 .word-pic .picture svg { width: 100%; height: 100%; display: block; }
 .word-row { width: 100%; max-width: 1080px; }
+
+/* Story scores (D-289, D-300): % and one dot per question; open dots are "not yet", never red */
+.score-pct { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.q-dots { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.q-dots > span { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--primary); }
+.q-dots > span.ok { background: var(--primary); }
+.card-score { display: flex; flex-direction: column; gap: 4px; }
+.redo-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; background: #F3EBDD; border-radius: 999px; padding: 3px 10px; }
+.redo-chip .icon { width: 16px; height: 16px; }
+.end-score { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.end-score .score-pct { font-size: 2.6rem; }
+.level-score { color: var(--primary); }
+/* People covers (D-311) */
+.story-card .cover.cover-people { width: 132px; padding: 6px; }
+.story-card .cover.cover-people > * { width: 120px; height: auto; }
+.story-card .cover.cover-people svg { width: 100%; height: auto; }

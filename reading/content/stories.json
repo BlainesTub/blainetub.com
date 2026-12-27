@@ -151,7 +151,8 @@
     "title": "Next door",
     "cover": {
       "object": "cookies",
-      "tint": "#EADFD0"
+      "tint": "#EADFD0",
+      "scene": "s4-1-p1-answer"
     },
     "level": "S4",
     "steps": {
@@ -890,7 +891,8 @@
     "title": "The yard sale",
     "cover": {
       "object": "books",
-      "tint": "#E8E0CC"
+      "tint": "#E8E0CC",
+      "scene": "s45-1-p1-answer"
     },
     "level": "S4",
     "steps": {
@@ -1345,7 +1347,8 @@
     "title": "The storm",
     "cover": {
       "object": "umbrella",
-      "tint": "#DDE3EC"
+      "tint": "#DDE3EC",
+      "scene": "s5-1-p2-answer"
     },
     "level": "S5",
     "steps": {
@@ -2205,7 +2208,8 @@
     "title": "The boiler",
     "cover": {
       "object": "wirebrush",
-      "tint": "#E6DED6"
+      "tint": "#E6DED6",
+      "scene": "s5-3-p2-answer"
     },
     "level": "S5",
     "group": "longer",
@@ -2551,7 +2555,8 @@
     "title": "Gym day",
     "cover": {
       "object": "kettlebell",
-      "tint": "#E0E6DE"
+      "tint": "#E0E6DE",
+      "scene": "s5-4-p2-answer"
     },
     "level": "S5",
     "group": "legacy",
@@ -2908,7 +2913,8 @@
     "title": "Back at the gym",
     "cover": {
       "object": "waterbottle",
-      "tint": "#DCE7E6"
+      "tint": "#DCE7E6",
+      "scene": "s5-5-p1-answer"
     },
     "level": "S5",
     "group": "legacy",
@@ -4457,7 +4463,8 @@
     "title": "Lights out",
     "cover": {
       "object": "flashlight",
-      "tint": "#DCDFEA"
+      "tint": "#DCDFEA",
+      "scene": "g-r1c3-p3-answer"
     },
     "level": "S5",
     "grid": [
@@ -4822,7 +4829,8 @@
     "title": "The wrong house",
     "cover": {
       "object": "box",
-      "tint": "#EDE1CB"
+      "tint": "#EDE1CB",
+      "scene": "g-r2c1-p1-answer"
     },
     "level": "S5",
     "grid": [
@@ -5552,7 +5560,8 @@
     "title": "The birthday cookout",
     "cover": {
       "object": "grill",
-      "tint": "#E7DCD6"
+      "tint": "#E7DCD6",
+      "scene": "g-r2c3-p2-answer"
     },
     "level": "S5",
     "grid": [
@@ -6650,7 +6659,8 @@
     "title": "Max gets out",
     "cover": {
       "object": "gate",
-      "tint": "#DDE8DD"
+      "tint": "#DDE8DD",
+      "scene": "g-r3c3-p3-answer"
     },
     "level": "S5",
     "grid": [
@@ -7011,6 +7021,2247 @@
           "g-r3c3-09",
           "g-r3c3-11",
           "g-r3c3-16"
+        ],
+        "hops": 3,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "sunday-1",
+    "title": "Sunday soup",
+    "cover": {
+      "object": "soupbowl",
+      "tint": "#F1DEDA"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      1
+    ],
+    "season": "sunday",
+    "seasonTitle": "Sunday dinner",
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Season sunday, story 1 (level 1, grid row 1, column 1). Steps: 9 x6, 10 x7, 11 x2. Questions: Q1 x3, Q2 x2, Q3 x1, Q4 x1, Q6 x1, Q7 x1; hops 1 x6, 2 x2, 3 x1. Nothing asks who the people are (D-281). Pictures: 4 choose (sunday-1-p1..p4 in specs.json).",
+    "characters": [
+      {
+        "name": "Bill",
+        "note": "Man, about 70. White hair and a white moustache. Always a dusty rose shirt and dark pants, and a name card 'Bill'. Shown on the left of shared scenes."
+      },
+      {
+        "name": "June",
+        "note": "Woman, about 40, Bill's daughter. Long curly dark hair. Always a cream sweater and a name card 'June'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "sunday-1-01",
+          "text": "On Sunday, Bill made a big pot of soup.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-02",
+          "text": "His family was coming for dinner at six o'clock.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-03",
+          "text": "He tasted the soup, but it needed more salt.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-04",
+          "text": "Bill had no salt left, so he walked to the store.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "sunday-1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-1-p1-a"
+            ],
+            [
+              "sunday-1-p1-b"
+            ],
+            [
+              "sunday-1-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "place"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "sunday-1-05",
+          "text": "The store was busy, and the line was long.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-06",
+          "text": "Bill also picked up a yellow box of crackers.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "sunday-1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-1-p2-a"
+            ],
+            [
+              "sunday-1-p2-b"
+            ],
+            [
+              "sunday-1-p2-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "object",
+            "who"
+          ]
+        },
+        {
+          "id": "sunday-1-07",
+          "text": "He hurried home after he paid for the salt.",
+          "step": 11,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "sunday-1-08",
+          "text": "At six, his daughter June came to the door.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-09",
+          "text": "June gave Bill an apple pie for dessert.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "sunday-1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-1-p3-a"
+            ],
+            [
+              "sunday-1-p3-b"
+            ],
+            [
+              "sunday-1-p3-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "object"
+          ]
+        },
+        {
+          "id": "sunday-1-10",
+          "text": "Bill put the pie away, and they sat down to eat.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "sunday-1-11",
+          "text": "June liked the soup, so she asked for more.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-12",
+          "text": "They talked for a long time about the week.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-13",
+          "text": "Bill gave June a red bowl of soup to take home.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "sunday-1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-1-p4-a"
+            ],
+            [
+              "sunday-1-p4-b"
+            ],
+            [
+              "sunday-1-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "colour",
+            "object"
+          ]
+        },
+        {
+          "id": "sunday-1-14",
+          "text": "Before June went home, she gave Bill a hug.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "sunday-1-15",
+          "text": "Bill was tired, but it was a good Sunday.",
+          "step": 10,
+          "task": "none"
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "sunday-1-q1",
+        "text": "What did Bill make on Sunday?",
+        "type": "word",
+        "options": [
+          "a pot of soup",
+          "an apple pie",
+          "a box of crackers"
+        ],
+        "answer": "a pot of soup",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "sunday-1-01"
+        ],
+        "lure": "an apple pie",
+        "hops": 1
+      },
+      {
+        "id": "sunday-1-q2",
+        "text": "What colour was the box of crackers?",
+        "type": "word",
+        "options": [
+          "yellow",
+          "red",
+          "blue"
+        ],
+        "answer": "yellow",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "sunday-1-06"
+        ],
+        "lure": "red",
+        "hops": 1
+      },
+      {
+        "id": "sunday-1-q3",
+        "text": "What did June give Bill?",
+        "type": "word",
+        "options": [
+          "an apple pie",
+          "a box of crackers",
+          "a bowl of soup"
+        ],
+        "answer": "an apple pie",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "sunday-1-09"
+        ],
+        "lure": "a bowl of soup",
+        "hops": 1
+      },
+      {
+        "id": "sunday-1-q4",
+        "text": "Was the line at the store long?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "sunday-1-05"
+        ],
+        "changed": "size",
+        "hops": 1
+      },
+      {
+        "id": "sunday-1-q5",
+        "text": "Was the family coming at seven o'clock?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "sunday-1-02"
+        ],
+        "changed": "time",
+        "hops": 1
+      },
+      {
+        "id": "sunday-1-q6",
+        "text": "Did the soup taste just right at first?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "sunday-1-03"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "sunday-1-q7",
+        "text": "Did Bill go to the store because the soup needed salt?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q4",
+        "source": [
+          "sunday-1-03",
+          "sunday-1-04"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "sunday-1-q8",
+        "text": "Why did Bill buy crackers?",
+        "type": "word",
+        "options": [
+          "to eat with the soup",
+          "to make a pie",
+          "to take to work"
+        ],
+        "answer": "to eat with the soup",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "sunday-1-01",
+          "sunday-1-06"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "sunday-1-q9",
+        "text": "What is the story mostly about?",
+        "type": "word",
+        "options": [
+          "a Sunday dinner",
+          "a busy day at work",
+          "baking a pie"
+        ],
+        "answer": "a Sunday dinner",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "sunday-1-01",
+          "sunday-1-08",
+          "sunday-1-11",
+          "sunday-1-15"
+        ],
+        "lure": "baking a pie",
+        "hops": 3,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "sunday-2",
+    "title": "June's birthday",
+    "cover": {
+      "object": "flowers",
+      "tint": "#F3E2DC",
+      "scene": "sunday-2-p3-answer"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      1
+    ],
+    "season": "sunday",
+    "seasonTitle": "Sunday dinner",
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Season sunday, story 2 (level 1, grid row 1, column 1). Steps: 9 x6, 10 x7, 11 x2. Questions: Q1 x2, Q2 x3, Q3 x1, Q4 x1, Q6 x1, Q7 x1; hops 1 x6, 2 x2, 3 x1. Nothing asks who the people are (D-281). Pictures: 4 choose (sunday-2-p1..p4 in specs.json).",
+    "characters": [
+      {
+        "name": "Sam",
+        "note": "Boy, 16, June's son. Flat-top haircut. Always a rust T-shirt, jeans, and a name card 'Sam'."
+      },
+      {
+        "name": "Bill",
+        "note": "Man, about 70, Sam's grandpa. White hair and a white moustache. Always a dusty rose shirt and dark pants, and a name card 'Bill'."
+      },
+      {
+        "name": "June",
+        "note": "Woman, about 40, Sam's mom. Long curly dark hair. Always a cream sweater and a name card 'June'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "sunday-2-01",
+          "text": "Monday was June's birthday, and Sam had a plan.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-02",
+          "text": "He was sixteen, and he was learning to drive.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-03",
+          "text": "On Saturday, Sam stood on the street by Bill's house.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "sunday-2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-2-p1-a"
+            ],
+            [
+              "sunday-2-p1-b"
+            ],
+            [
+              "sunday-2-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "place"
+          ]
+        },
+        {
+          "id": "sunday-2-04",
+          "text": "Bill came out, and they drove to the store.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "sunday-2-05",
+          "text": "Sam drove slowly, but he did very well.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-06",
+          "text": "In the store, Sam picked out flowers for his mom.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "sunday-2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-2-p2-a"
+            ],
+            [
+              "sunday-2-p2-b"
+            ],
+            [
+              "sunday-2-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ]
+        },
+        {
+          "id": "sunday-2-07",
+          "text": "Sam paid for the cookies after Bill picked them out.",
+          "step": 11,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "sunday-2-08",
+          "text": "They drove to June's house on Monday night.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-09",
+          "text": "In the living room, Sam gave June the flowers.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "sunday-2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-2-p3-a"
+            ],
+            [
+              "sunday-2-p3-b"
+            ],
+            [
+              "sunday-2-p3-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "sunday-2-10",
+          "text": "June smiled, because the flowers were her favorite.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "sunday-2-11",
+          "text": "Bill gave June some cookies, and she laughed.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "sunday-2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "sunday-2-p4-a"
+            ],
+            [
+              "sunday-2-p4-b"
+            ],
+            [
+              "sunday-2-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "sunday-2-12",
+          "text": "\"Who drove you here?\" June asked.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-13",
+          "text": "Bill said, \"Sam did, and he drove very well.\"",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-14",
+          "text": "June hugged Sam after she heard the news.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "sunday-2-15",
+          "text": "It was a happy birthday for the whole family.",
+          "step": 9,
+          "task": "none"
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "sunday-2-q1",
+        "text": "What did Sam pick out in the store?",
+        "type": "word",
+        "options": [
+          "flowers",
+          "cookies",
+          "a cake"
+        ],
+        "answer": "flowers",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "sunday-2-06"
+        ],
+        "lure": "cookies",
+        "hops": 1
+      },
+      {
+        "id": "sunday-2-q2",
+        "text": "Where did Sam give June the flowers?",
+        "type": "word",
+        "options": [
+          "in the living room",
+          "in the store",
+          "on the street"
+        ],
+        "answer": "in the living room",
+        "kind": "literal",
+        "level": "Q1",
+        "source": [
+          "sunday-2-09"
+        ],
+        "lure": "in the store",
+        "hops": 1
+      },
+      {
+        "id": "sunday-2-q3",
+        "text": "Did Bill give June cookies?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "sunday-2-11"
+        ],
+        "changed": "object",
+        "hops": 1
+      },
+      {
+        "id": "sunday-2-q4",
+        "text": "Was June's birthday on Friday?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "sunday-2-01"
+        ],
+        "changed": "time",
+        "hops": 1
+      },
+      {
+        "id": "sunday-2-q5",
+        "text": "Did Sam give June cookies?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "sunday-2-09"
+        ],
+        "changed": "object",
+        "hops": 1
+      },
+      {
+        "id": "sunday-2-q6",
+        "text": "Was Sam a careful driver?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "sunday-2-05"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "sunday-2-q7",
+        "text": "Did June get two gifts?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q4",
+        "source": [
+          "sunday-2-09",
+          "sunday-2-11"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "sunday-2-q8",
+        "text": "Why did Sam drive slowly?",
+        "type": "word",
+        "options": [
+          "He was still learning.",
+          "The car was broken.",
+          "June asked him to."
+        ],
+        "answer": "He was still learning.",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "sunday-2-02",
+          "sunday-2-05"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "sunday-2-q9",
+        "text": "What is the story mostly about?",
+        "type": "word",
+        "options": [
+          "a birthday visit",
+          "a driving test",
+          "a day at the park"
+        ],
+        "answer": "a birthday visit",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "sunday-2-01",
+          "sunday-2-06",
+          "sunday-2-09",
+          "sunday-2-15"
+        ],
+        "hops": 3,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "garden-1",
+    "title": "The garden plot",
+    "cover": {
+      "object": "shovel",
+      "tint": "#D7E7E4"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      2
+    ],
+    "season": "garden",
+    "seasonTitle": "The town garden",
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Season garden, story 1 (level 2, grid row 1, column 2). Steps: 9 x6, 10 x8, 11 x2. Questions: Q2 x3, Q3 x2, Q4 x1, Q5 x2, Q7 x1; hops 1 x7, 2 x1, 3 x1. Nothing asks who the people are (D-281). Pictures: 4 choose + 1 build (garden-1-p1..p5 in specs.json; p3 is the build).",
+    "characters": [
+      {
+        "name": "Gloria",
+        "note": "Woman, about 65. Grey hair in a bun, glasses. Always a teal shirt, dark pants, and a name card 'Gloria'. Shown on the left of shared scenes."
+      },
+      {
+        "name": "Hector",
+        "note": "Man, about 45, has the next garden plot. Short dark hair and a dark beard. Always an oatmeal work shirt, jeans, and a name card 'Hector'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "garden-1-01",
+          "text": "In April, Gloria rented a small plot in the town garden.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-02",
+          "text": "The garden was in the park, and it had twenty plots.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-03",
+          "text": "Gloria walked into the park with a shovel.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "garden-1-p1-a"
+            ],
+            [
+              "garden-1-p1-b"
+            ],
+            [
+              "garden-1-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ]
+        },
+        {
+          "id": "garden-1-04",
+          "text": "Her plot was full of weeds, and the dirt was hard.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "garden-1-05",
+          "text": "She dug for an hour, but she was not done yet.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-06",
+          "text": "A man from the next plot came over to help.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-07",
+          "text": "His name was Hector, and he grew corn there.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-08",
+          "text": "Hector gave Gloria his rake for the weeds.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "garden-1-p2-a"
+            ],
+            [
+              "garden-1-p2-b"
+            ],
+            [
+              "garden-1-p2-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "who"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "garden-1-09",
+          "text": "They pulled weeds until the plot was clean.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-10",
+          "text": "Then they went to the hardware store for seeds.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-11",
+          "text": "In the hardware store, Gloria held a blue watering can.",
+          "step": 9,
+          "task": "build",
+          "scene": {
+            "bg": "@where",
+            "people": [
+              "@what"
+            ]
+          },
+          "slots": [
+            {
+              "key": "what",
+              "label": "What",
+              "icon": "plus",
+              "options": [
+                {
+                  "id": "wateringcan",
+                  "value": {
+                    "who": "gloria",
+                    "pose": "stand",
+                    "holds": "wateringcan",
+                    "holdColour": "@colour"
+                  },
+                  "label": "watering can",
+                  "tile": {
+                    "object": "wateringcan",
+                    "colour": true,
+                    "opts": {
+                      "colour": "@colour"
+                    }
+                  }
+                },
+                {
+                  "id": "box",
+                  "value": {
+                    "who": "gloria",
+                    "pose": "reach",
+                    "holds": "box",
+                    "holdColour": "@colour"
+                  },
+                  "label": "box",
+                  "tile": {
+                    "object": "box",
+                    "colour": true,
+                    "opts": {
+                      "colour": "@colour"
+                    }
+                  }
+                },
+                {
+                  "id": "soupbowl",
+                  "value": {
+                    "who": "gloria",
+                    "pose": "reach",
+                    "holds": "soupbowl",
+                    "holdColour": "@colour"
+                  },
+                  "label": "bowl of soup",
+                  "tile": {
+                    "object": "soupbowl",
+                    "colour": true,
+                    "opts": {
+                      "colour": "@colour"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "colour",
+              "label": "Colour",
+              "icon": "plus",
+              "options": [
+                {
+                  "id": "blue",
+                  "value": "blue",
+                  "label": "blue",
+                  "tile": {
+                    "swatch": "blue"
+                  }
+                },
+                {
+                  "id": "red",
+                  "value": "red",
+                  "label": "red",
+                  "tile": {
+                    "swatch": "red"
+                  }
+                },
+                {
+                  "id": "yellow",
+                  "value": "yellow",
+                  "label": "yellow",
+                  "tile": {
+                    "swatch": "yellow"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "where",
+              "label": "Where",
+              "icon": "home",
+              "options": [
+                {
+                  "id": "hardware",
+                  "value": "hardware",
+                  "label": "hardware"
+                },
+                {
+                  "id": "kitchen",
+                  "value": "kitchen",
+                  "label": "kitchen"
+                },
+                {
+                  "id": "livingroom",
+                  "value": "livingroom",
+                  "label": "livingroom"
+                }
+              ]
+            }
+          ],
+          "answer": {
+            "colour": "blue",
+            "what": "wateringcan",
+            "where": "hardware"
+          }
+        },
+        {
+          "id": "garden-1-12",
+          "text": "Hector paid for the seeds, so Gloria bought lunch.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "garden-1-13",
+          "text": "Gloria planted the seeds after they ate lunch.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-14",
+          "text": "Hector held the blue watering can over the seeds.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "garden-1-p4-a"
+            ],
+            [
+              "garden-1-p4-b"
+            ],
+            [
+              "garden-1-p4-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "object",
+            "who"
+          ]
+        },
+        {
+          "id": "garden-1-15",
+          "text": "Before Hector went home, he gave her some corn.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "garden-1-16",
+          "text": "Gloria sat in the park, and she smiled at her plot.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "garden-1-p5-answer"
+          ],
+          "distractors": [
+            [
+              "garden-1-p5-a"
+            ],
+            [
+              "garden-1-p5-b"
+            ],
+            [
+              "garden-1-p5-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "place"
+          ]
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "garden-1-q1",
+        "text": "Did Gloria rent a plot in April?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "garden-1-01"
+        ],
+        "changed": "time",
+        "hops": 1
+      },
+      {
+        "id": "garden-1-q2",
+        "text": "Did Hector grow beans there?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "garden-1-07"
+        ],
+        "changed": "object",
+        "hops": 1
+      },
+      {
+        "id": "garden-1-q3",
+        "text": "Was the watering can in the hardware store red?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "garden-1-11"
+        ],
+        "changed": "colour",
+        "hops": 1
+      },
+      {
+        "id": "garden-1-q4",
+        "text": "Was the plot in bad shape at first?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "garden-1-04"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "garden-1-q5",
+        "text": "What did Hector lend Gloria?",
+        "type": "word",
+        "options": [
+          "his rake",
+          "his shovel",
+          "his watering can"
+        ],
+        "answer": "his rake",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "garden-1-08"
+        ],
+        "lure": "his shovel",
+        "hops": 1
+      },
+      {
+        "id": "garden-1-q6",
+        "text": "Did Gloria get help on her first day?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q4",
+        "source": [
+          "garden-1-03",
+          "garden-1-06"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "garden-1-q7",
+        "text": "Why did Hector come over?",
+        "type": "word",
+        "options": [
+          "to help Gloria",
+          "to buy seeds",
+          "to water his corn"
+        ],
+        "answer": "to help Gloria",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "garden-1-06"
+        ],
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "garden-1-q8",
+        "text": "Why did Gloria buy lunch?",
+        "type": "word",
+        "options": [
+          "Hector paid for the seeds.",
+          "She was very hungry.",
+          "Hector asked her to."
+        ],
+        "answer": "Hector paid for the seeds.",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "garden-1-12"
+        ],
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "garden-1-q9",
+        "text": "What is the story mostly about?",
+        "type": "word",
+        "options": [
+          "a first day in a new garden",
+          "a trip to the hardware store",
+          "growing corn"
+        ],
+        "answer": "a first day in a new garden",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "garden-1-01",
+          "garden-1-05",
+          "garden-1-09",
+          "garden-1-13"
+        ],
+        "lure": "a trip to the hardware store",
+        "hops": 3,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "garden-2",
+    "title": "A dry week",
+    "cover": {
+      "object": "wateringcan",
+      "tint": "#D3E6E8",
+      "scene": "garden-2-p1-answer"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      2
+    ],
+    "season": "garden",
+    "seasonTitle": "The town garden",
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Season garden, story 2 (level 2, grid row 1, column 2). Steps: 9 x7, 10 x7, 11 x2. Questions: Q2 x2, Q3 x2, Q4 x1, Q5 x3, Q7 x1; hops 1 x5, 2 x3, 3 x1. Nothing asks who the people are (D-281). Pictures: 4 choose (garden-2-p1..p4 in specs.json).",
+    "characters": [
+      {
+        "name": "Gloria",
+        "note": "Woman, about 65. Grey hair in a bun, glasses. Always a teal shirt, dark pants, and a name card 'Gloria'. Shown on the left of shared scenes."
+      },
+      {
+        "name": "Kim",
+        "note": "Woman, about 30, has the plot next to Gloria's. Long dark hair with bangs. Always an aqua T-shirt and a name card 'Kim'."
+      },
+      {
+        "name": "Hector",
+        "note": "Man, about 45, another gardener. Short dark hair and a dark beard. Always an oatmeal work shirt, jeans, and a name card 'Hector'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "garden-2-01",
+          "text": "In July, it did not rain for a whole week.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-02",
+          "text": "The plants were dry, and the leaves were brown.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-03",
+          "text": "Gloria carried a red watering can into the park.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "garden-2-p1-a"
+            ],
+            [
+              "garden-2-p1-b"
+            ],
+            [
+              "garden-2-p1-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "who",
+            "place"
+          ]
+        },
+        {
+          "id": "garden-2-04",
+          "text": "She looked next door after she watered her plot.",
+          "step": 11,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "garden-2-05",
+          "text": "Kim's plot was next to hers, and it was very dry.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-06",
+          "text": "Kim worked long days at a bakery, so she had no time.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-07",
+          "text": "Gloria carried a bucket through the park to Kim's plot.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "garden-2-p2-a"
+            ],
+            [
+              "garden-2-p2-b"
+            ],
+            [
+              "garden-2-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ]
+        },
+        {
+          "id": "garden-2-08",
+          "text": "She watered Kim's plants, too, to keep them alive.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "garden-2-09",
+          "text": "She did this every morning for five days.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-10",
+          "text": "On Saturday, Kim came, and her plants were green.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-11",
+          "text": "Hector said, \"Gloria watered them for you.\"",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-12",
+          "text": "Kim walked over and gave Gloria some cookies.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "garden-2-p3-a"
+            ],
+            [
+              "garden-2-p3-b"
+            ],
+            [
+              "garden-2-p3-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "object",
+            "who"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "garden-2-13",
+          "text": "Kim said, \"I made them, because you helped me.\"",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-14",
+          "text": "Hector brought a blue cooler with cold drinks.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "garden-2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "garden-2-p4-a"
+            ],
+            [
+              "garden-2-p4-b"
+            ],
+            [
+              "garden-2-p4-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "garden-2-15",
+          "text": "They sat in the shade, because the sun was hot.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "garden-2-16",
+          "text": "Gloria went home after the sun went down.",
+          "step": 11,
+          "task": "none"
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "garden-2-q1",
+        "text": "Did it rain for a whole week?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "garden-2-01"
+        ],
+        "changed": "negation",
+        "hops": 1
+      },
+      {
+        "id": "garden-2-q2",
+        "text": "Was Gloria's watering can red?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "garden-2-03"
+        ],
+        "changed": "colour",
+        "hops": 1
+      },
+      {
+        "id": "garden-2-q3",
+        "text": "Was Kim busy that week?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "garden-2-06"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "garden-2-q4",
+        "text": "How often did Gloria water Kim's plants?",
+        "type": "word",
+        "options": [
+          "each day",
+          "only once",
+          "on Saturday"
+        ],
+        "answer": "each day",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "garden-2-09"
+        ],
+        "lure": "on Saturday",
+        "hops": 1
+      },
+      {
+        "id": "garden-2-q5",
+        "text": "Did Kim see her plants before Saturday?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q4",
+        "source": [
+          "garden-2-06",
+          "garden-2-10"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "garden-2-q6",
+        "text": "Why did Gloria water Kim's plants?",
+        "type": "word",
+        "options": [
+          "to keep them alive",
+          "Kim asked her to",
+          "to grow corn"
+        ],
+        "answer": "to keep them alive",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "garden-2-08"
+        ],
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "garden-2-q7",
+        "text": "Why did Kim give Gloria cookies?",
+        "type": "word",
+        "options": [
+          "Gloria helped her.",
+          "It was her birthday.",
+          "Hector asked her to."
+        ],
+        "answer": "Gloria helped her.",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "garden-2-12",
+          "garden-2-13"
+        ],
+        "hops": 2,
+        "link": true
+      },
+      {
+        "id": "garden-2-q8",
+        "text": "Why were Kim's plants green on Saturday?",
+        "type": "word",
+        "options": [
+          "Gloria watered them.",
+          "It rained.",
+          "Kim came early."
+        ],
+        "answer": "Gloria watered them.",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "garden-2-09",
+          "garden-2-10",
+          "garden-2-11"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "garden-2-q9",
+        "text": "What is the story mostly about?",
+        "type": "word",
+        "options": [
+          "helping a busy neighbor",
+          "a hot day at the bakery",
+          "buying a watering can"
+        ],
+        "answer": "helping a busy neighbor",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "garden-2-05",
+          "garden-2-08",
+          "garden-2-12",
+          "garden-2-13"
+        ],
+        "hops": 3,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "corner-1",
+    "title": "The late papers",
+    "cover": {
+      "object": "newspaper",
+      "tint": "#E6DFEE"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      3
+    ],
+    "season": "corner",
+    "seasonTitle": "The corner store",
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Season corner, story 1 (level 3, grid row 1, column 3). Steps: 9 x6, 10 x7, 11 x2. Questions: Q2 x2, Q3 x1, Q5 x1, Q6 x2, Q7 x2; hops 1 x4, 2 x3, 3 x1. Hard questions are asked during the story (D-305). Nothing asks who the people are (D-281). Pictures: 4 choose (corner-1-p1..p4 in specs.json).",
+    "characters": [
+      {
+        "name": "Ruth",
+        "note": "Woman, about 40, runs the corner store. Afro. Always a lilac shirt and a name card 'Ruth'. Shown on the left of shared scenes."
+      },
+      {
+        "name": "Leon",
+        "note": "Man, about 75, comes in every morning. Bald under a flat cap. Always a charcoal jacket and a name card 'Leon'."
+      },
+      {
+        "name": "Tony",
+        "note": "Man, about 30, the new delivery driver. Close-cropped hair and a short beard. Always a violet work shirt and a name card 'Tony'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "corner-1-01",
+          "text": "Ruth ran a small store on the corner of Oak Street.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-02",
+          "text": "Leon came in every morning, and he bought the paper.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-03",
+          "text": "On Tuesday, Leon stood outside the store at seven.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "corner-1-p1-answer"
+          ],
+          "distractors": [
+            [
+              "corner-1-p1-a"
+            ],
+            [
+              "corner-1-p1-b"
+            ],
+            [
+              "corner-1-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "place"
+          ]
+        },
+        {
+          "id": "corner-1-04",
+          "text": "He went in, but the papers were not there.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "corner-1-05",
+          "text": "The paper truck was late, so Leon had to wait.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-06",
+          "text": "In the store, Ruth held the coffee pot and filled his cup.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "corner-1-p2-answer"
+          ],
+          "distractors": [
+            [
+              "corner-1-p2-a"
+            ],
+            [
+              "corner-1-p2-b"
+            ],
+            [
+              "corner-1-p2-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ]
+        },
+        {
+          "id": "corner-1-07",
+          "text": "Leon reached for his money, but Ruth said no.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "corner-1-08",
+          "text": "At eight, Tony drove up in a small white truck.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-09",
+          "text": "Tony was new, and he did not know the street yet.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-10",
+          "text": "He carried a big box of papers into the store.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "corner-1-p3-answer"
+          ],
+          "distractors": [
+            [
+              "corner-1-p3-a"
+            ],
+            [
+              "corner-1-p3-b"
+            ],
+            [
+              "corner-1-p3-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "object",
+            "place"
+          ]
+        },
+        {
+          "id": "corner-1-11",
+          "text": "Leon helped him, and they stacked the papers by the door.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "corner-1-12",
+          "text": "Ruth gave Leon the first newspaper of the day.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "corner-1-p4-answer"
+          ],
+          "distractors": [
+            [
+              "corner-1-p4-a"
+            ],
+            [
+              "corner-1-p4-b"
+            ],
+            [
+              "corner-1-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "corner-1-13",
+          "text": "Leon read the paper after he drank his coffee.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-14",
+          "text": "Before Leon left, he drew Tony a map of the streets.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "corner-1-15",
+          "text": "Leon smiled, and he said, \"See you tomorrow!\"",
+          "step": 10,
+          "task": "none"
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "corner-1-q1",
+        "text": "Did Leon stand outside the store at seven?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "corner-1-03"
+        ],
+        "changed": "time",
+        "hops": 1
+      },
+      {
+        "id": "corner-1-q2",
+        "text": "Did Tony drive up in a big truck?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "corner-1-08"
+        ],
+        "changed": "size",
+        "hops": 1
+      },
+      {
+        "id": "corner-1-q3",
+        "text": "Was Tony new at his job?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "corner-1-09"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "corner-1-q4",
+        "text": "Why did Leon have to wait?",
+        "type": "word",
+        "options": [
+          "The paper truck was late.",
+          "The store was closed.",
+          "Ruth was busy."
+        ],
+        "answer": "The paper truck was late.",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "corner-1-05"
+        ],
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "corner-1-q5",
+        "text": "Did Leon pay for his coffee that day?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "corner-1-06",
+          "corner-1-07"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "corner-1-q6",
+        "text": "Why was the truck late, most likely?",
+        "type": "word",
+        "options": [
+          "Tony did not know the street.",
+          "Leon came too early.",
+          "Ruth called the truck."
+        ],
+        "answer": "Tony did not know the street.",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "corner-1-05",
+          "corner-1-08",
+          "corner-1-09"
+        ],
+        "hops": 3,
+        "link": false
+      },
+      {
+        "id": "corner-1-q7",
+        "text": "How did Leon feel at the end?",
+        "type": "word",
+        "options": [
+          "happy",
+          "angry",
+          "bored"
+        ],
+        "answer": "happy",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "corner-1-13",
+          "corner-1-15"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "corner-1-q8",
+        "text": "Was Leon kind to Tony?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "corner-1-11",
+          "corner-1-14"
+        ],
+        "hops": 2,
+        "link": false
+      }
+    ]
+  },
+  {
+    "id": "corner-2",
+    "title": "The broken fridge",
+    "cover": {
+      "object": "cooler",
+      "tint": "#E2DBEC",
+      "scene": "corner-2-cover"
+    },
+    "level": "S5",
+    "grid": [
+      1,
+      3
+    ],
+    "season": "corner",
+    "seasonTitle": "The corner store",
+    "steps": {
+      "max": 11,
+      "typical": 10
+    },
+    "note": "Season corner, story 2 (level 3, grid row 1, column 3). Steps: 9 x6, 10 x8, 11 x2. Questions: Q2 x2, Q3 x1, Q5 x1, Q6 x2, Q7 x2; hops 1 x4, 2 x1, 3 x3. Hard questions are asked during the story (D-305). Nothing asks who the people are (D-281). Pictures: 4 choose (corner-2-p1..p4 in specs.json).",
+    "characters": [
+      {
+        "name": "Ruth",
+        "note": "Woman, about 40, runs the corner store. Afro. Always a lilac shirt and a name card 'Ruth'. Shown on the left of shared scenes."
+      },
+      {
+        "name": "Tony",
+        "note": "Man, about 30, the delivery driver. Close-cropped hair and a short beard. Always a violet work shirt and a name card 'Tony'."
+      },
+      {
+        "name": "Leon",
+        "note": "Man, about 75, comes in every morning. Bald under a flat cap. Always a charcoal jacket and a name card 'Leon'."
+      }
+    ],
+    "paragraphs": [
+      [
+        {
+          "id": "corner-2-01",
+          "text": "On a hot Monday, the big fridge in Ruth's store stopped.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-02",
+          "text": "The milk inside it was getting warm.",
+          "step": 9,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-03",
+          "text": "Ruth called the repair shop, but it was closed until noon.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-04",
+          "text": "Ruth waited outside the store, and she looked worried.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "corner-2-p1-answer"
+          ],
+          "distractors": [
+            [
+              "corner-2-p1-a"
+            ],
+            [
+              "corner-2-p1-b"
+            ],
+            [
+              "corner-2-p1-c"
+            ]
+          ],
+          "tests": [
+            "who",
+            "action",
+            "place"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "corner-2-05",
+          "text": "Tony drove by in his truck, and he saw her.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-06",
+          "text": "Ruth asked if he had a cooler in his truck.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-07",
+          "text": "Tony carried a red cooler into the store.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "corner-2-p2-answer"
+          ],
+          "distractors": [
+            [
+              "corner-2-p2-a"
+            ],
+            [
+              "corner-2-p2-b"
+            ],
+            [
+              "corner-2-p2-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "corner-2-08",
+          "text": "Then he drove to the gas station for ice.",
+          "step": 9,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "corner-2-09",
+          "text": "Ruth put the milk in the cooler after Tony came back.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-10",
+          "text": "They worked fast, because the store was hot.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-11",
+          "text": "Leon came in for his paper, and he saw the fridge.",
+          "step": 10,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-12",
+          "text": "He went home and came back with a blue toolbox.",
+          "step": 9,
+          "task": "choose",
+          "scene": [
+            "corner-2-p3-answer"
+          ],
+          "distractors": [
+            [
+              "corner-2-p3-a"
+            ],
+            [
+              "corner-2-p3-b"
+            ],
+            [
+              "corner-2-p3-c"
+            ]
+          ],
+          "tests": [
+            "colour",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "corner-2-13",
+          "text": "Leon used to fix fridges, so he knew what to do.",
+          "step": 10,
+          "task": "none"
+        }
+      ],
+      [
+        {
+          "id": "corner-2-14",
+          "text": "Before the repair shop opened, the fridge was cold again.",
+          "step": 11,
+          "task": "none"
+        },
+        {
+          "id": "corner-2-15",
+          "text": "Ruth gave Leon a sandwich to thank him.",
+          "step": 10,
+          "task": "choose",
+          "scene": [
+            "corner-2-p4-answer"
+          ],
+          "distractors": [
+            [
+              "corner-2-p4-a"
+            ],
+            [
+              "corner-2-p4-b"
+            ],
+            [
+              "corner-2-p4-c"
+            ]
+          ],
+          "tests": [
+            "role",
+            "who",
+            "object"
+          ]
+        },
+        {
+          "id": "corner-2-16",
+          "text": "Tony got free coffee for a week.",
+          "step": 9,
+          "task": "none"
+        }
+      ]
+    ],
+    "questions": [
+      {
+        "id": "corner-2-q1",
+        "text": "Was the cooler red?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "corner-2-07"
+        ],
+        "changed": "colour",
+        "hops": 1
+      },
+      {
+        "id": "corner-2-q2",
+        "text": "Did the fridge stop on Friday?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q2",
+        "source": [
+          "corner-2-01"
+        ],
+        "changed": "time",
+        "hops": 1
+      },
+      {
+        "id": "corner-2-q3",
+        "text": "Was the repair shop open in the morning?",
+        "type": "yesno",
+        "answer": "no",
+        "kind": "literal",
+        "level": "Q3",
+        "source": [
+          "corner-2-03"
+        ],
+        "hops": 1
+      },
+      {
+        "id": "corner-2-q4",
+        "text": "Why did Leon know what to do?",
+        "type": "word",
+        "options": [
+          "He used to fix fridges.",
+          "Ruth told him.",
+          "He read it in the paper."
+        ],
+        "answer": "He used to fix fridges.",
+        "kind": "inference",
+        "level": "Q5",
+        "source": [
+          "corner-2-13"
+        ],
+        "hops": 1,
+        "link": true
+      },
+      {
+        "id": "corner-2-q5",
+        "text": "Why did Tony get ice?",
+        "type": "word",
+        "options": [
+          "to keep the milk cold",
+          "to make cold drinks",
+          "to fix the fridge"
+        ],
+        "answer": "to keep the milk cold",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "corner-2-08",
+          "corner-2-09"
+        ],
+        "hops": 2,
+        "link": false
+      },
+      {
+        "id": "corner-2-q6",
+        "text": "Why did Ruth look worried?",
+        "type": "word",
+        "options": [
+          "The milk could go bad.",
+          "Tony was late.",
+          "Leon did not come in."
+        ],
+        "answer": "The milk could go bad.",
+        "kind": "inference",
+        "level": "Q6",
+        "source": [
+          "corner-2-01",
+          "corner-2-02",
+          "corner-2-04"
+        ],
+        "hops": 3,
+        "link": false
+      },
+      {
+        "id": "corner-2-q7",
+        "text": "What is the story mostly about?",
+        "type": "word",
+        "options": [
+          "saving the milk when the fridge broke",
+          "a trip to the gas station",
+          "a new repair shop"
+        ],
+        "answer": "saving the milk when the fridge broke",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "corner-2-01",
+          "corner-2-07",
+          "corner-2-09",
+          "corner-2-14"
+        ],
+        "lure": "a trip to the gas station",
+        "hops": 3,
+        "link": false
+      },
+      {
+        "id": "corner-2-q8",
+        "text": "Was it a good day for Ruth in the end?",
+        "type": "yesno",
+        "answer": "yes",
+        "kind": "inference",
+        "level": "Q7",
+        "source": [
+          "corner-2-14",
+          "corner-2-15",
+          "corner-2-16"
         ],
         "hops": 3,
         "link": false

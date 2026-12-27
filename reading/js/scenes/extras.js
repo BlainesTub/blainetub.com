@@ -310,6 +310,19 @@ function cookies() {          // a box (front + top face) with the lid open, big
   return s;
 }
 
+function fridge() {           // plain two-door upright fridge, freezer on top; about person height, drawn at scene scale
+  const W = 84, H = 330, split = -240;
+  const body = [[-W, -H], [W, -H], [W, 0], [-W, 0]];
+  const body_c = S.colour ? '#D3E2EA' : '#fff', door_c = S.colour ? '#BFD3DE' : '#fff';
+  let s = shapeLine(body, body_c, 5, 1);
+  s += shapeLine([[-W + 10, -H + 10], [W - 10, -H + 10], [W - 10, split - 5], [-W + 10, split - 5]], door_c, 3.6, 2);
+  s += shapeLine([[-W + 10, split + 5], [W - 10, split + 5], [W - 10, -12], [-W + 10, -12]], door_c, 3.6, 3);
+  s += ln([[-W, split], [W, split]], 5, { seed: 4 });
+  s += `<path d="M${W - 24},-300 L${W - 24},-262" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M${W - 24},-300 L${W - 24},-262" stroke="${S.colour ? '#B8BCC2' : '#fff'}" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<path d="M${W - 24},-222 L${W - 24},-120" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M${W - 24},-222 L${W - 24},-120" stroke="${S.colour ? '#B8BCC2' : '#fff'}" stroke-width="4" stroke-linecap="round"/>`;
+  s += rawRect(-W + 8, -12, 22, 12, COCOA) + rawRect(W - 30, -12, 22, 12, COCOA);
+  return s;
+}
 function pie() {
   const dish = [[-52, -18], [52, -18], [44, 0], [-44, 0]];
   const top = [[-50, -18], [-30, -34], [0, -40], [30, -34], [50, -18], [0, -12]];
@@ -445,7 +458,7 @@ function pan() {              // frying pan with two fried eggs
   return s;
 }
 function mugs3() { return [-64, 0, 64].map(x => `<g transform="translate(${x} 0)">${mug()}</g>`).join(''); }
-export const OBJECTS = { wrench, hammer, saw, tape, cookies, pie, plant, mug, plate, lamp, part, flashlight, umbrella, candle, match, pot, pan, mugs3, clock, radio, books, cane, bag };
+export const OBJECTS = { fridge, wrench, hammer, saw, tape, cookies, pie, plant, mug, plate, lamp, part, flashlight, umbrella, candle, match, pot, pan, mugs3, clock, radio, books, cane, bag };
 // where an object sits in a hand (palm at 0,0): translate + rotate
 export const HELD = {         // held out to someone: the object reaches well forward from the hand
   wrench: 'translate(-12 -2) rotate(-6) scale(1.45)', hammer: 'translate(-12 0) rotate(-6) scale(1.35)',

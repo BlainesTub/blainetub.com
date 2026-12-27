@@ -16,19 +16,23 @@ const shade = n => (n <= 8 ? 8 : Math.min(n, 12));
 const band = l => ({ Q1: 1, Q2: 1, Q3: 2, Q4: 2, Q5: 3, Q6: 3, Q7: 4 })[l] || 1;
 const LEVEL_NAME = { Q1: 'find it', Q2: 'check it', Q3: 'new words', Q4: 'connect', Q5: 'why (story)', Q6: 'why (knowledge)', Q7: 'big picture' };
 
-const order = [...STORIES.filter(s => s.grid).sort((a, b) => a.grid[0] * 10 + a.grid[1] - b.grid[0] * 10 - b.grid[1]),
+// Levels as in the app (along a row, then down); in each level the season first, the bonus story after (D-304).
+const levelN = s => (s.grid[0] - 1) * 3 + s.grid[1];
+const seasonal = s => STORIES.some(o => o.season && o.grid && s.grid && o.grid.join() === s.grid.join());
+const isBonus = s => s.grid && !s.season && seasonal(s);
+const order = [...STORIES.filter(s => s.grid).sort((a, b) => (levelN(a) - levelN(b)) || (isBonus(a) - isBonus(b))),
   ...STORIES.filter(s => !s.grid)];
 
 root.append(h('h1', null, 'Story review sheet'),
   h('p', 'muted', 'Every story as written: the number beside a sentence is its step (teal, darker = harder). Questions sit where the app asks them, with their level (amber, darker = more abstract), hops (facts to link) and answer (bold). Pictures: the outlined one is the answer.'));
 
+// Jump list: one line per level (owner: "a quick way to skim the stories"), then the other stories.
 const nav = h('nav', 'toc');
-for (const st of order) {
-  const a = h('a', null, st.grid ? `${st.grid[0]}·${st.grid[1]} ${st.title}` : st.title);
-  a.href = `#${st.id}`;
-  nav.append(a);
-}
-root.append(nav);
+const link = st => { const a = h('a', null, `${isBonus(st) ? '★ ' : ''}${st.title}`); a.href = `#${st.id}`; return a; };
+const groups = new Map();
+for (const st of order) { const k = st.grid ? `Level ${levelN(st)}` : 'Other stories'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(st); }
+for (const [k, list] of groups) nav.append(h('div', 'toc-row', h('b', null, k), ...list.map(link)));
+root.append(nav, h('p', 'muted', '★ = the level\'s bonus story. Back to the app: ', Object.assign(h('a', null, 'Home'), { href: './' })));
 
 function questionCard(q, story) {
   const idx = id => story.sentences.findIndex(s => s.id === id) + 1;
@@ -47,7 +51,7 @@ for (const st of order) {
   sec.id = st.id;
   const qs = st.questions || [];
   const at = q => (q.level === 'Q7' || !q.source?.length ? -1 : Math.max(...q.source.map(id => st.sentences.findIndex(s => s.id === id))));
-  sec.append(h('h2', null, st.title, h('span', 'sub', `${st.id}${st.grid ? ` · grid row ${st.grid[0]}, column ${st.grid[1]}` : ''}${st.group ? ` · ${st.group}` : ''} · steps up to ${st.steps?.max}`)));
+  sec.append(h('h2', null, st.title, h('span', 'sub', `${st.id}${st.grid ? ` · Level ${levelN(st)}${st.seasonTitle ? ` · ${st.seasonTitle}` : isBonus(st) ? ' · bonus' : ''}` : ''}${st.group ? ` · ${st.group}` : ''} · steps up to ${st.steps?.max}`)));
   if (st.note) sec.append(h('p', 'note', st.note));
   if (st.characters) sec.append(h('p', 'cast', st.characters.map(c => c.name).join(', ')));
   let n = 0;

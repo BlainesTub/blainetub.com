@@ -97,7 +97,12 @@ function questionScreen(doc, qi) {
       recordResult({ story: doc.id, everyday: true, question: true, qtype: q.type, level: q.level, itemId: q.id,
         ...r, listened, ...(practice ? { practice: true } : {}) });
       setStoryIndex(doc.id, qi + 2);
-      ctx.showNextLater(actions, qi + 1 < n ? 'Next' : 'Finish', next);
+      // A rating after each question, as in stories (owner, D-293: to gauge each question type); none when read before.
+      if (practice) return ctx.showNextLater(actions, qi + 1 < n ? 'Next' : 'Finish', next);
+      ctx.showRatingLater(actions, rating => {
+        recordEvent({ event: 'rating', story: doc.id, everyday: true, itemId: q.id, level: q.level, rating });
+        next();
+      });
     },
   });
   const spoken = q.type === 'word' ? `${q.text} ${q.options.slice(0, -1).join(', ')}, or ${q.options.at(-1)}?` : q.text;
@@ -119,7 +124,7 @@ function finish(doc) {
   doneScreen(doc);
 }
 
-// The end: one rating for the whole text (fewer taps than one per question), then Home or the next text.
+// The end: Home or the next text (the ratings came after each question).
 function doneScreen(doc) {
   const nextDoc = nextDocument(doc);
   const actions = el('div', { class: 'action-slot' });
@@ -133,10 +138,7 @@ function doneScreen(doc) {
     el('div', { class: 'action-bar' },
       el('div', { class: 'action-slot' }, button('home', 'Home', () => { setStoryIndex(doc.id, 0); ctx.home(); })), actions),
   ], { mode: 'story-mode doc-mode' });
-  ctx.showRatingLater(actions, rating => {
-    recordEvent({ event: 'rating', story: doc.id, everyday: true, rating });
-    actions.replaceChildren(guardedButton('next', nextDoc ? 'Next text' : 'Home', go, 'btn-primary'));
-  });
+  actions.append(guardedButton('next', nextDoc ? 'Next text' : 'Home', go, 'btn-primary'));
 }
 
 export function nextDocument(after = null) {

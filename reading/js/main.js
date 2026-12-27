@@ -175,8 +175,13 @@ function storyState(story) {
 const isLonger = s => s.group === 'longer';
 const isLegacy = s => s.group === 'legacy';      // kept for reference (owner: gym stories), listed last
 const gridOrder = s => (s.grid ? s.grid[0] * 100 + s.grid[1] : 0);
+// A level's older story (no season) is its bonus story once the level has a season (owner, D-304): it stays in the
+// level, after the season's stories.
+const sameCell = (a, b) => a.grid && b.grid && a.grid[0] === b.grid[0] && a.grid[1] === b.grid[1];
+const isBonus = s => !!s.grid && !s.season && STORIES.some(o => o.season && sameCell(o, s));
+const byLevel = (a, b) => (gridOrder(a) - gridOrder(b)) || (isBonus(a) - isBonus(b));
 const ORDERED = () => [...STORIES.filter(s => !isLonger(s) && !isLegacy(s) && !s.grid),
-  ...STORIES.filter(s => s.grid).sort((a, b) => gridOrder(a) - gridOrder(b)), ...STORIES.filter(isLonger), ...STORIES.filter(isLegacy)];
+  ...STORIES.filter(s => s.grid).sort(byLevel), ...STORIES.filter(isLonger), ...STORIES.filter(isLegacy)];
 
 function nextStory(after = null) {
   const all = ORDERED();
@@ -258,8 +263,25 @@ function storyMix(story) {
 
 // Cover "spine" on each card (owner 2026-12-24): one object from our own picture library on a
 // soft tint, from the story's "cover": { object, tint } in stories.json.
+// People covers (owner, D-311): the cover is a picture of the story's people that matches its title: "cover": { "scene" }
+// when set by hand (or a cover-only scene such as corner-2-cover), else the picture task sharing most words with the title.
+const PEOPLE_COVERS = new URLSearchParams(location.search).get('covers') !== 'objects';
+function coverScene(story) {
+  if (story.cover?.scene && ITEMS[story.cover.scene]) return story.cover.scene;
+  const words = t => new Set(t.toLowerCase().match(/[a-z']{3,}/g) || []);
+  const title = words(story.title.replace(/^the /i, ''));
+  const tasks = story.sentences.filter(x => x.task === 'choose' && x.scene?.length === 1 && ITEMS[x.scene[0]]?.scene?.people?.length);
+  let best = null, bestN = -1;
+  for (const x of tasks) { const n = [...words(x.text)].filter(w => title.has(w) || title.has(w.replace(/s$/, ''))).length; if (n > bestN) { best = x; bestN = n; } }
+  return best?.scene[0] || null;
+}
 function coverSpine(story) {
   const { object: kind, tint } = story.cover || {};
+  if (PEOPLE_COVERS && coverScene(story)) {
+    const spine = el('span', { class: 'cover cover-people', style: `background:${tint || '#EEE'}`, 'aria-hidden': 'true' });
+    spine.append(picture([coverScene(story)]));
+    return spine;
+  }
   if (!kind) return '';
   const spine = el('span', { class: 'cover', style: `background:${tint}`, 'aria-hidden': 'true' });
   try { spine.innerHTML = objectSVG(kind, {}, { colour: true }); } catch { return ''; }
@@ -274,6 +296,15 @@ function coverSpine(story) {
   return spine;
 }
 
+// A read story's card: his % and one dot per question (filled = right first try), and how many are left to try again.
+function cardScore(story) {
+  const sc = storyScore(story);
+  if (!sc) return [];
+  return [el('span', { class: 'card-score', 'aria-label': `${sc.pct}% right first try` },
+      el('span', { class: 'score-pct' }, `${sc.pct}%`), scoreDots(sc.dots)),
+    sc.wrong.length ? el('span', { class: 'redo-chip' }, icon('again'), `${sc.wrong.length} to try again`) : ''];
+}
+
 function storyCard(story, cls = '') {
   const st = storyState(story);
   const cover = coverSpine(story);
@@ -283,6 +314,7 @@ function storyCard(story, cls = '') {
     el('span', { class: 'story-card-body' },
       el('span', { class: 'story-card-title' }, story.title, st.done ? icon('check') : ''),
       st.label ? el('span', { class: 'story-card-sub' }, st.label) : '',
+      ...cardScore(story),
       storyMix(story)));
   return b;
 }
@@ -315,7 +347,7 @@ function gridLevels() {
   const rows = Math.max(0, ...cells.map(s => s.grid[0])), cols = Math.max(0, ...cells.map(s => s.grid[1]));
   const out = [];
   for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) {
-    const stories = cells.filter(s => s.grid[0] === r && s.grid[1] === c);
+    const stories = cells.filter(s => s.grid[0] === r && s.grid[1] === c).sort(byLevel);
     if (stories.length) out.push({ n: (r - 1) * cols + c, r, c, stories });
   }
   const levelPictures = pickLevelPictures(out);
@@ -324,16 +356,19 @@ function gridLevels() {
 }
 const levelOf = story => story?.grid && gridLevels().find(L => L.stories.includes(story));
 
-// D-279: the place (background) and the main person must differ from the tile to the left and the one above;
-// a candidate is any one-scene picture task of the level's stories. Lowest clash wins, first in story order on ties.
+// D-279, D-296: the place (background), main person and pose differ from every tile picked so far (all 9, not only
+// the neighbours; the tiles left and above count double). A candidate is any one-scene picture task of the level's
+// season stories (the bonus story's people never stand for a level, D-304). Lowest clash wins, story order on ties.
 function pickLevelPictures(levels) {
   const picked = new Map(), at = new Map();
-  const key = id => { const sc = ITEMS[id].scene; return { bg: sc.bg, who: sc.people?.[0]?.who || null }; };
+  const key = id => { const sc = ITEMS[id].scene, p = sc.people?.[0] || {}; return { bg: sc.bg, who: p.who || null, pose: p.pose || p.does || null }; };
   for (const L of levels) {
-    const cands = L.stories.flatMap(s => s.sentences.filter(x => x.task === 'choose' && x.scene?.length === 1
+    const own = L.stories.filter(s => !isBonus(s));
+    const cands = own.flatMap(s => s.sentences.filter(x => x.task === 'choose' && x.scene?.length === 1
       && ITEMS[x.scene[0]]?.scene?.people?.length).map(x => x.scene[0]));
-    const near = [at.get(`${L.r},${L.c - 1}`), at.get(`${L.r - 1},${L.c}`)].filter(Boolean).map(key);
-    const clash = id => { const k = key(id); return near.reduce((n, o) => n + (o.bg === k.bg ? 2 : 0) + (o.who === k.who ? 1 : 0), 0); };
+    const nb = new Set([`${L.r},${L.c - 1}`, `${L.r - 1},${L.c}`]);
+    const near = [...at].map(([pos, id]) => ({ w: nb.has(pos) ? 2 : 1, ...key(id) }));
+    const clash = id => { const k = key(id); return near.reduce((n, o) => n + o.w * ((o.bg === k.bg ? 2 : 0) + (o.who === k.who ? 2 : 0) + (o.pose && o.pose === k.pose ? 1 : 0)), 0); };
     let best = null;
     for (const id of cands) if (best === null || clash(id) < clash(best)) best = id;
     picked.set(L, best); if (best) at.set(`${L.r},${L.c}`, best);
@@ -385,16 +420,24 @@ function levelsSection() {
 function levelScreen(L) {
   const top = topOf(L.stories);
   const read = L.stories.filter(s => getStoryDone(s.id)).length;
-  const seasons = [...new Set(L.stories.map(s => s.season || ''))];
+  const seasons = [...new Set(L.stories.filter(s => !isBonus(s)).map(s => s.season || ''))];
+  const bonus = L.stories.filter(isBonus);
+  const cards = list => el('div', { class: 'shelf-row' }, ...list.map(s => storyCard(s, s === top && !getStoryDone(s.id) ? 'is-next' : '')));
+  const seasonName = s => s.seasonTitle || s.season.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
   const group = name => {
-    const list = L.stories.filter(s => (s.season || '') === name);
-    return [name ? el('h3', { class: 'season-head' }, name) : '',
-      el('div', { class: 'shelf-row' }, ...list.map(s => storyCard(s, s === top && !getStoryDone(s.id) ? 'is-next' : '')))];
+    const list = L.stories.filter(s => !isBonus(s) && (s.season || '') === name);
+    return [name ? el('h3', { class: 'season-head' }, seasonName(list[0])) : '', cards(list)];
   };
+  // The bonus story (D-304): set apart below the season, with the people he knows.
+  const who = [...new Set(bonus.flatMap(s => (s.characters || []).map(c => c.name)).filter(n => n !== 'Max'))].slice(0, 2);
+  const bonusPart = bonus.length ? [el('h3', { class: 'season-head bonus-head' },
+    el('span', { class: 'bonus-tag' }, icon('star'), 'Bonus'), who.length ? `with ${who.join(' and ')}` : ''), cards(bonus)] : [];
   pageScreen(`Level ${L.n}`, button('home', 'Home', homeScreen, 'btn-small'), [
-    el('p', { class: 'muted level-sub' }, [LEVEL_ROWS[L.r - 1]?.[0], LEVEL_COLS[L.c - 1]?.[0], `${read} of ${L.stories.length} read`].filter(Boolean).join('  ·  ')),
+    el('p', { class: 'muted level-sub' }, [LEVEL_ROWS[L.r - 1]?.[0], LEVEL_COLS[L.c - 1]?.[0], `${read} of ${L.stories.length} read`].filter(Boolean).join('  ·  '),
+      levelScore(L.stories) !== null ? el('strong', { class: 'level-score' }, `  ·  ${levelScore(L.stories)}% right`) : ''),
     el('div', { class: 'level-mix' }, storyMix(L.stories[0]), mixLegend()),
     ...seasons.flatMap(group),
+    ...bonusPart,
   ]);
 }
 
@@ -790,6 +833,10 @@ function settingsScreen({ back = null } = {}) {
       optionRow('Text size', 'The − and + buttons beside Settings change it too.',
         'textSize', [[0.85, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Larger'], [1.5, 'Largest']]),
       startFreshRow(),
+      // Quick skim of every story, its pictures and questions, without playing them (owner, D-312)
+      el('div', { class: 'toggle-row' },
+        el('span', {}, 'Review all stories', el('span', { class: 'toggle-hint' }, 'Every story on one page: sentences, picture choices and questions, with the answers marked. For checking, not for reading practice.')),
+        el('a', { class: 'btn', href: 'story-review.html', target: '_blank', rel: 'noopener' }, icon('book'), el('span', { class: 'btn-label' }, 'Open'))),
   ]);
 }
 
@@ -1130,11 +1177,37 @@ function storyScreen(story, startIndex) {
 }
 
 // ---------- comprehension questions ----------
-// Two sets (aphasia expert): the normal set, then an opt-in harder set offered on
-// the end screen: "why" questions (Q5, Q6) and anything linking 3+ facts.
-const isHarder = q => q.level === 'Q5' || q.level === 'Q6' || (q.hops || 1) >= 3;
+// One set: hard questions ("why", Q5 / Q6, and 3+ facts) are asked with the story like the rest,
+// no longer an opt-in set at the end (owner, D-305: "he is going up through his skill level anyways").
+// The harder-set code below stays dormant (never offered while isHarder is false).
+const isHarder = () => false;
 const normalQuestions = story => (story.questions || []).filter(q => !isHarder(q));
 const harderQuestions = story => (story.questions || []).filter(isHarder);
+
+// Story scores (owner idea D-289, sketch D-300): his first try at each question of his first reading. A question he
+// got wrong stays "to try again" until a redo gets it right first try. Redo answers are practice: never scored.
+function storyScore(story) {
+  const qs = story.questions || [];
+  if (!qs.length) return null;
+  const recs = loadStats().filter(r => r.story === story.id && r.question && !r.event);
+  const first = new Map(), fixed = new Set();
+  for (const r of recs) {
+    if (r.redo) { if (r.firstTry) fixed.add(r.itemId); continue; }
+    if (!r.practice && !first.has(r.itemId)) first.set(r.itemId, !!r.firstTry);
+  }
+  const done = qs.filter(q => first.has(q.id));
+  if (!done.length) return null;
+  const right = done.filter(q => first.get(q.id)).length;
+  return { pct: Math.round(100 * right / done.length), right, n: done.length,
+    dots: qs.filter(q => first.has(q.id)).map(q => first.get(q.id)),
+    wrong: done.filter(q => !first.get(q.id) && !fixed.has(q.id)).map(q => q.id) };
+}
+const scoreDots = dots => el('span', { class: 'q-dots', 'aria-hidden': 'true' }, ...dots.map(ok => el('span', { class: ok ? 'ok' : '' })));
+function levelScore(stories) {
+  const all = stories.map(storyScore).filter(Boolean);
+  const n = all.reduce((t, x) => t + x.n, 0);
+  return n ? Math.round(100 * all.reduce((t, x) => t + x.right, 0) / n) : null;
+}
 
 // Questions with each sentence (owner + aphasia expert, 2026-12-23): a normal question
 // is asked right after the last sentence it is about; big-picture questions (Q7) and
@@ -1173,9 +1246,12 @@ const tallyFor = (story, { reset = false } = {}) => {
 // After the last sentence. The whole story stays visible on the left (aphasia
 // expert: answering is about understanding, not memory). Answers are chosen:
 // 3 words, Yes / No, or 3 pictures. Progress index = total + question number.
-function questionScreen(story, qi, { harder = false, inlineAfter = null } = {}) {
+function questionScreen(story, qi, { harder = false, inlineAfter = null, redo = null } = {}) {
   const total = story.sentences.length;
-  const list = harder ? harderQuestions(story) : normalQuestions(story);
+  // Redo (D-300): only the questions given, like the old harder set: skippable, practice, then the end screen.
+  if (redo) harder = true;
+  const list = redo ? redo.map(id => story.questions.find(q => q.id === id)).filter(Boolean)
+    : harder ? harderQuestions(story) : normalQuestions(story);
   const q = list[qi];
   const nq = list.length;
   const inline = inlineAfter !== null;
@@ -1184,11 +1260,11 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null } = {}) 
   if (!harder && !inline) setStoryIndex(story.id, total + qi);
   const settings = getSettings();
   const next = harder
-    ? () => (qi + 1 < nq ? questionScreen(story, qi + 1, { harder }) : storyEndScreen(story, { afterHarder: true }))
+    ? () => (qi + 1 < nq ? questionScreen(story, qi + 1, { harder, redo }) : storyEndScreen(story, { afterHarder: true, afterRedo: !!redo }))
     : inline ? () => askInline(story, inlineAfter)
     : () => storyScreen(story, total + qi + 1);
   // A story read before: answers are practice (only the first reading counts), no rating.
-  const practice = tallyFor(story, { reset: !harder && askedSet(story).size === 0 }).readBefore > 0;
+  const practice = !!redo || tallyFor(story, { reset: !harder && askedSet(story).size === 0 }).readBefore > 0;
 
   // Inline: the story up to here, with the sentences the question is about highlighted.
   // (storyText highlights index `current`: inlineAfter + 0.5 greys the story so far and highlights none.)
@@ -1235,7 +1311,7 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null } = {}) 
     rightText: 'That is right.',
     onFinish: r => {
       recordResult({ story: story.id, question: true, qtype: q.type, kind: q.kind, level: q.level, hops: q.hops,
-        harder, inline, itemId: q.id, ...r, listened, ...(practice ? { practice: true } : {}) });
+        harder, inline, itemId: q.id, ...r, listened, ...(practice ? { practice: true } : {}), ...(redo ? { redo: true } : {}) });
       tallyFor(story)[harder ? 'harder' : 'normal'].push(r.firstTry);
       if (!harder) markAsked(story, q.id);
       if (!harder && !inline) setStoryIndex(story.id, total + qi + 1);
@@ -1258,7 +1334,7 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null } = {}) 
       button('pause', 'Pause', homeScreen, 'btn-small'),
       el('h1', { class: 'story-title' }, story.title),
       el('div', { class: 'story-meta' }, el('span', {}, inline || (!harder && settings.questions === 'inline') ? 'Question'
-        : `${harder ? 'Harder question' : 'Question'} ${qi + 1} / ${nq}`), textSizeControl())),
+        : `${redo ? 'Try again' : harder ? 'Harder question' : 'Question'} ${qi + 1} / ${nq}`), textSizeControl())),
     textPanel,
     el('div', { class: 'task-panel' },
       el('div', { class: 'read-row question-card arrive' }, speaker,
@@ -1273,7 +1349,7 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null } = {}) 
   ensureVisible(textPanel, textPanel.querySelector('.source') || textPanel.querySelector('.story-s.earlier:last-of-type'));
 }
 
-function storyEndScreen(story, { afterHarder = false } = {}) {
+function storyEndScreen(story, { afterHarder = false, afterRedo = false } = {}) {
   setStoryIndex(story.id, 0);
   clearAsked(story);
   if (!afterHarder) markStoryDone(story.id);
@@ -1309,13 +1385,22 @@ function storyEndScreen(story, { afterHarder = false } = {}) {
   const nq = normalQuestions(story).length;
   const t = tallyFor(story);
   const firstTry = list => list.filter(Boolean).length;
-  // Summary: what he did, plainly (he sees his results; Listen is never counted).
-  const summary = nq && t.normal.length === nq
-    ? `${firstTry(t.normal)} of ${nq} questions right first try` : nq ? `${nq} questions done` : '';
+  // Summary: his score (D-300): the % of his first tries, one dot per question (Listen is never counted).
+  const sc = storyScore(story);
+  const summary = sc ? el('span', { class: 'end-score' }, el('span', { class: 'score-pct' }, `${sc.pct}%`),
+    el('span', {}, `${sc.right} of ${sc.n} questions right first try`), scoreDots(sc.dots))
+    : nq && t.normal.length === nq ? `${firstTry(t.normal)} of ${nq} questions right first try` : nq ? `${nq} questions done` : '';
   // The harder questions: an extra he can choose. Not taking them is simply finishing.
   const hq = harderQuestions(story);
   let offer = '';
-  if (hq.length && afterHarder) {
+  if (sc?.wrong.length) {          // redo only the wrong ones (D-289); skipping it is simply finishing
+    const k = sc.wrong.length;
+    offer = el('div', { class: 'offer-card' }, icon('again'),
+      el('span', { class: 'offer-text' }, `${k} question${k > 1 ? 's' : ''} to try again`),
+      guardedButton('again', 'Redo them', () => questionScreen(story, 0, { redo: sc.wrong })));
+  } else if (afterRedo) {
+    offer = el('div', { class: 'offer-card done' }, icon('check'), el('span', {}, 'All questions answered right'));
+  } else if (hq.length && afterHarder) {
     offer = el('div', { class: 'offer-card done' }, icon('hard'),
       el('span', {}, t.harder.length
         ? `Harder questions: ${firstTry(t.harder)} of ${t.harder.length} right first try`

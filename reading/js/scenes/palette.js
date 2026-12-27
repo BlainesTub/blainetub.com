@@ -87,6 +87,27 @@ export const CHARACTERS = {
            colours: { skin: SKIN.s3, hair: HAIR.darkBrown, top: '#4F78A8', dark: SCENE.charcoal } },
   frank: { head: 'Short-2', face: 'Smiling', poses: { ...POSES, walk: 'standing/walking-2' },
            colours: { skin: SKIN.s2, hair: HAIR.grey, top: '#4F8A55', dark: SCENE.brownPants } },
+  // M3b seasons (docs/seasons.md). Level 1 "Sunday dinner": rose / rust family
+  bill:  { head: 'Gray-Short', face: 'Smiling', facialHair: 'Moustache-8', poses: POSES,
+           colours: { skin: SKIN.s2, hair: HAIR.white, top: '#B9606B', dark: SCENE.charcoal } },
+  june:  { head: 'Long-Curly', face: 'Smiling', poses: POSES,
+           colours: { skin: SKIN.s4, hair: HAIR.darkBrown, top: '#EFE3CF', dark: SCENE.denim } },
+  sam:   { head: 'Flat-Top', face: 'Smiling', poses: POSES, scale: 1.04,
+           colours: { skin: SKIN.s4, hair: HAIR.black, top: '#B5562E', dark: SCENE.denim } },
+  // Level 2 "The town garden": teal / aqua family
+  gloria: { head: 'Gray-Bun', face: 'Smiling', accessory: 'Glasses-2', poses: POSES,
+           colours: { skin: SKIN.s3, hair: HAIR.grey, top: '#2E7F7A', dark: SCENE.brownPants } },
+  hector: { head: 'Short-3', face: 'Smiling', facialHair: 'Full-2', poses: POSES,   // walking-2 swaps shirt and trouser colours
+           colours: { skin: SKIN.s4, hair: HAIR.black, top: SCENE.oatmeal, dark: SCENE.cocoa } },
+  kim:   { head: 'Medium-Bangs', face: 'Smiling', poses: POSES,
+           colours: { skin: SKIN.s2, hair: HAIR.black, top: '#6EC1C0', dark: SCENE.charcoal } },
+  // Level 3 "The corner store": lilac / violet family
+  ruth:  { head: 'Afro', face: 'Smiling', poses: POSES,
+           colours: { skin: SKIN.s6, hair: HAIR.black, top: '#B7A2D6', dark: SCENE.charcoal } },
+  leon:  { head: 'Gray-Short', face: 'Old', facialHair: 'Goatee-2', poses: POSES, wear: { cap: 'charcoal' },   // white hair under the cap + white goatee: reads as old (reviewer)
+           colours: { skin: SKIN.s3, hair: HAIR.white, top: SCENE.charcoal, dark: SCENE.brownPants } },
+  tony:  { head: 'Shaved-2', face: 'Smiling', facialHair: 'Full-3', poses: POSES,   // was cornrows: read as a woman (owner); walking-2 swapped his shirt and trouser colours
+           colours: { skin: SKIN.s5, hair: HAIR.black, top: '#6A4C9C', dark: SCENE.denim } },
   // an unnamed passer-by (neutral grey top), for "someone else" foils
   stranger: { head: 'Long', face: 'Smiling', poses: POSES,
            colours: { skin: SKIN.s3, hair: HAIR.darkBrown, top: SCENE.grey, dark: SCENE.charcoal } },

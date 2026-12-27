@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Story Review Sheet</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { font-size: 1rem; }
+    .review { max-width: 1100px; margin: 0 auto; padding: 1.5rem; display: block; }
+    .review h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+    .toc { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: 1rem 0 1.5rem; position: sticky; top: 0;
+      background: var(--paper); padding: .6rem 0; border-bottom: 1px solid var(--divider); z-index: 2; }
+    .toc a { color: var(--primary); font-weight: 600; text-decoration: none; font-size: .95rem; }
+    .toc { flex-direction: column; gap: .25rem; position: static; } .toc-row { display: flex; flex-wrap: wrap; gap: .3rem .9rem; align-items: baseline; } .toc-row b { min-width: 7.5rem; }
+    .story { background: var(--card); border: 2px solid var(--divider); border-radius: 18px; padding: 1rem 1.4rem 1.4rem; margin: 0 0 1.5rem; scroll-margin-top: 9rem; }
+    .story h2 { margin: 0; font-size: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+    .story h2 .sub, .note, .cast { color: var(--muted); font-size: .9rem; font-weight: 400; }
+    .note { margin: .3rem 0 0; } .cast { margin: .2rem 0 .6rem; }
+    .para { border-top: 1px solid var(--divider); padding: .5rem 0; }
+    .sent { display: grid; grid-template-columns: 2rem 1.6rem 1fr; gap: .5rem; align-items: baseline; padding: .15rem 0; font-size: 1.15rem; }
+    .step { display: inline-grid; place-items: center; width: 1.7rem; height: 1.4rem; border-radius: 5px; font-size: .8rem; font-weight: 700; color: #fff; }
+    .step.sq-8, .step.sq-9 { color: var(--ink); }
+    .num { color: var(--muted); font-size: .8rem; text-align: right; }
+    .pics { display: grid; grid-template-columns: repeat(4, minmax(0, 120px)); gap: .5rem; margin: .3rem 0 .6rem 4.1rem; }
+    .pics figure { margin: 0; border: 2px solid var(--divider); border-radius: 10px; padding: 4px; background: #fff; }
+    .pics figure.right, .q-pics .right { border: 3px solid var(--primary); }
+    .pics figcaption { font-size: .75rem; color: var(--muted); text-align: center; }
+    .pics .picture, .q-pics .picture { display: block; width: 100%; }
+    .pics svg, .q-pics svg { width: 100%; height: auto; display: block; }
+    .q { margin: .35rem 0 .7rem 4.1rem; padding: .55rem .8rem; border-radius: 10px; background: #FBF6EC; border-left: 6px solid #EBCB85; }
+    .q.band2 { border-left-color: #D9A441; } .q.band3 { border-left-color: #A86F1F; } .q.band4 { border-left-color: #6B4410; }
+    .q-head { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .85rem; color: var(--muted); }
+    .q-level { font-weight: 700; color: var(--ink); }
+    .q-text { font-size: 1.1rem; font-weight: 600; margin: .15rem 0 .3rem; }
+    .q-opts { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: 1rem; color: var(--muted); }
+    .q-opts .right { color: var(--ink); font-weight: 700; text-decoration: underline 2px var(--primary); text-underline-offset: 4px; }
+    .q-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 120px)); gap: .5rem; }
+    .q-pics > * { border: 2px solid var(--divider); border-radius: 10px; padding: 4px; background: #fff; }
+    .story h3 { margin: .8rem 0 .2rem; font-size: 1rem; color: var(--muted); }
+    .story > .q { margin-left: 0; }
+    @media (max-width: 700px) { .pics, .q { margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <main class="review" id="review"></main>
+  <script type="module" src="js/story-review.js"></script>
+</body>
+</html>
