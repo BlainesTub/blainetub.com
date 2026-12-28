@@ -32,11 +32,11 @@ export const SCENE = {
 };
 
 export const BG = {
-  sky: '#F2ECE1', dots: '#E4D9C8', ink: '#7A6E62',
-  tree: '#C1C9AB', treeDark: '#A9B394', trunk: '#ADA08F', grass: '#D3D7BF', path: '#E6DAC6', pathEdge: '#CDBFA8',
-  houseA: '#E6DACA', houseB: '#DDD0CC', houseC: '#DAD5C3', roof: '#BBAEA3', window: '#F1ECE3', door: '#BCA998',
-  walk: '#E0D7CA', curb: '#BEB3A6', road: '#ACA69E',
-  wall: '#EFE6D7', tile: '#E3D8C6', counter: '#CDBFAA', cabinet: '#DCCFBC', floor: '#D7C8B2', shelf: '#C8B8A3',
+  sky: '#CFE4EF', dots: '#BFD8E6', ink: '#5F564D',
+  tree: '#8DB67A', treeDark: '#76A263', trunk: '#9A7B5E', grass: '#B5D197', path: '#E3D2B0', pathEdge: '#C4AB86',
+  houseA: '#E6C48F', houseB: '#D9A595', houseC: '#A9C2C4', roof: '#94705F', window: '#EAF4F8', door: '#8E6349',
+  walk: '#D3D2D0', curb: '#A9A7A5', road: '#85868C',
+  wall: '#F3E2B8', tile: '#E8D3A2', counter: '#B98F66', cabinet: '#D3AC7C', floor: '#C9A67E', shelf: '#A98260',
 };
 // Bold versions of BG, for a place shown on its own as an answer tile (see sceneSVG).
 const BOLD = {

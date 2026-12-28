@@ -12,6 +12,7 @@ import { startSync, cloudStatus, saveNow, markCleared, markRestored, shouldAskPi
 import { el, button, guardedButton, shuffle, choiceGroup, speakerButton, ensureVisible, placeSpeaker } from './ui.js';
 import { setCheckContext, initCheck, checkHome, checkResults, checkSummary, checkStory } from './assessment.js';
 import { buildTask } from './build.js';
+import { lockPage } from './touch.js';
 import { setEverydayContext, everydaySection, openEveryday } from './everyday.js';
 import { setSmalltalkContext, smalltalkSection, aboutMeRow, smalltalkSummary, openTalk } from './smalltalk.js';
 
@@ -53,11 +54,13 @@ function show(nodes, { mode = '' } = {}) {
   if (panel) carried = { story: panel.dataset.story, top: panel.scrollTop };
   reanchor = null;
   app.className = mode ? `app ${mode}` : 'app';
+  lockPage(/story-mode|frame-mode/.test(mode));   // only the text scrolls, never the window (D-346)
   delete app.dataset.screen;
   app.replaceChildren(...nodes);
   // Tester mode: a tag on every screen, so tests are never mistaken for his attempts.
   document.body.classList.toggle('tester-mode', isTester());
   window.scrollTo(0, 0);
+  app.scrollTop = 0;
   // Put keyboard / screen-reader focus on the main text of the new screen.
   const focusTarget = app.querySelector('[data-focus]');
   if (focusTarget) focusTarget.focus({ preventScroll: true });
@@ -815,7 +818,7 @@ function progressScreen({ details = false } = {}) {
               : button('chart', 'More details', () => progressScreen({ details: true }), 'btn-small'),
       save),
   ]);
-  if (details) app.querySelector('.page-scroll').scrollTop = app.querySelector('.page-scroll').scrollHeight;
+  if (details) app.scrollTop = app.scrollHeight;
 }
 
 // ---------- how it works ----------

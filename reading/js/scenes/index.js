@@ -6,6 +6,7 @@
 // {
 //   "bg":   "park" | "street" | "kitchen" | "store" | "hardware" | "storefront" | "yard" (house front with porch + steps, walkway, lawn, picket fence, tree)
 //           | "church" (outside: steeple, arched window, double doors, steps) | "hall" (church hall: tall windows, long table, urn),
+//   "front": "garage" | "porch" (people on it)   only with bg "yard": use it when the sentence says so
 //   "view": "normal" (default) | "wide" | "close"   wide = zoomed out (bicycles); close = waist-up
 //                                             (people behind a counter). Same view for every option of a task
 //   "people": [{

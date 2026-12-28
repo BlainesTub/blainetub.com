@@ -1327,10 +1327,9 @@
      },
      {
       "who": "joe",
-      "pose": "reach",
+      "pose": "stand",
       "slot": "opposite",
-      "facing": "left",
-      "holds": null
+      "facing": "left"
      }
     ]
    },
@@ -1348,10 +1347,9 @@
        },
        {
         "who": "amy",
-        "pose": "reach",
+        "pose": "stand",
         "slot": "opposite",
-        "facing": "left",
-        "holds": null
+        "facing": "left"
        }
       ]
      }
@@ -1369,10 +1367,9 @@
        },
        {
         "who": "joe",
-        "pose": "reach",
+        "pose": "stand",
         "slot": "opposite",
-        "facing": "left",
-        "holds": null
+        "facing": "left"
        }
       ]
      }
@@ -1390,10 +1387,9 @@
        },
        {
         "who": "carl",
-        "pose": "reach",
+        "pose": "stand",
         "slot": "opposite",
-        "facing": "left",
-        "holds": null
+        "facing": "left"
        }
       ]
      }
@@ -1416,10 +1412,9 @@
      },
      {
       "who": "@getter",
-      "pose": "reach",
+      "pose": "stand",
       "slot": "opposite",
-      "facing": "left",
-      "holds": null
+      "facing": "left"
      }
     ]
    },
@@ -2820,10 +2815,9 @@
      },
      {
       "who": "@getter",
-      "pose": "reach",
+      "pose": "stand",
       "slot": "opposite",
-      "facing": "left",
-      "holds": null
+      "facing": "left"
      }
     ]
    },
@@ -3308,10 +3302,9 @@
      },
      {
       "who": "@getter",
-      "pose": "reach",
+      "pose": "stand",
       "slot": "opposite",
-      "facing": "left",
-      "holds": null
+      "facing": "left"
      }
     ]
    },

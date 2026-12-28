@@ -42,14 +42,15 @@ function tree(cx, cy, r, seed = 1) {
 }
 
 export function park([x0, y0, x1, y1]) {
+  // no buildings at all: big trees, a pond, a winding path
   const w = x1 - x0;
-  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true }) + halftone(x0, y0, w, 260);
-  s += tree(110, -360, 86, 1) + tree(352, -392, 100, 4) + tree(580, -340, 78, 7);
-  s += rect(x0, -240, w, y1 + 240, BG.grass, { flat: true }) + line([[x0, -238], [200, -244], [420, -236], [x1, -242]], 2);
-  s += rect(x0, -64, w, y1 + 64, BG.path, { flat: true });
-  s += line([[x0, -64], [300, -60], [x1, -66]], 3) + line([[x0, y1 - 4], [x1, y1 - 6]], 5);
-  for (const [x, y] of [[60, -150], [250, -120], [470, -170], [590, -110], [150, -200]])
-    s += line([[x, y], [x - 4, y - 14]], x, 2.4) + line([[x + 7, y], [x + 8, y - 16]], x + 1, 2.4);
+  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true });
+  s += blob([[x0, -290], [x0 + 120, -345], [x0 + 300, -300], [x0 + 470, -350], [x1, -300], [x1, -230], [x0, -230]], BG.treeDark, { flat: true });
+  s += rect(x0, -270, w, y1 + 270, BG.grass, { flat: true }) + line([[x0, -268], [200, -274], [420, -266], [x1, -272]], 2);
+  s += tree(80, -430, 112, 1) + tree(566, -440, 118, 7);
+  s += `<ellipse cx="330" cy="-196" rx="150" ry="42" fill="#8FBFD6" stroke="${BG.ink}" stroke-width="${W}"/>` + line([[250, -200], [300, -200]], 3, 2.4) + line([[360, -184], [420, -184]], 4, 2.4);
+  s += blob([[x0, -96], [180, -110], [400, -84], [x1, -104], [x1, y1], [x0, y1]], BG.path, { flat: true }) + line([[x0, -96], [180, -110], [400, -84], [x1, -104]], 5);
+  for (const [x, y] of [[60, -180], [530, -170], [590, -130], [120, -140]]) s += line([[x, y], [x - 4, y - 14]], x, 2.4) + line([[x + 7, y], [x + 8, y - 16]], x + 1, 2.4);
   return s;
 }
 
@@ -72,14 +73,21 @@ function house(x, w, top, roof, fill, seed) {
   return s;
 }
 
-export function street([x0, y0, x1, y1]) {
+export function street([x0, y0, x1, y1], desc = {}) {
+  // a road with a yellow dashed line runs across, houses side by side behind it, a street lamp.
+  // With a car in the scene the road is in front, so the car stands on it, not on the sidewalk.
   const w = x1 - x0;
-  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true }) + halftone(x0, y0, w, 240);
-  s += house(x0 - 10, 220, -400, 90, BG.houseA, 1) + house(x0 + 222, 200, -430, 0, BG.houseB, 11) + house(x0 + 434, 210, -390, 80, BG.houseC, 21);
-  s += rect(x0, -92, w, 100, BG.walk, { flat: true }) + line([[x0, -92], [x1, -92]], 4);
-  for (let x = x0 + 70; x < x1; x += 150) s += line([[x, -90], [x - 16, 6]], x, 2.4);
-  s += rect(x0, 6, w, 8, BG.curb, { flat: true }) + rect(x0, 14, w, y1 - 14, BG.road, { flat: true }) +
-    line([[x0, 6], [x1, 6]], 6) + line([[x0, 14], [x1, 14]], 7, 2.6);
+  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true });
+  s += `<g transform="translate(0 -128)">` + house(x0 - 10, 220, -400, 80, BG.houseA, 1) + house(x0 + 214, 206, -430, 0, BG.houseB, 11) + house(x0 + 424, 220, -390, 70, BG.houseC, 21) + (w > 700 ? house(x0 + 650, 236, -420, 0, BG.houseA, 31) : '') + '</g>';
+  s += rect(x0, -220, w, 34, BG.walk, { flat: true }) + line([[x0, -220], [x1, -220]], 4) + line([[x0, -186], [x1, -186]], 5);
+  const onRoad = (desc.props || []).some(p => p.kind === 'car');
+  s += rect(x0, -186, w, onRoad ? y1 + 186 : 130, onRoad ? '#B4B5BA' : BG.road, { flat: true });
+  for (let x = x0 + 14; x < x1; x += 110) s += rect(x, onRoad ? 14 : -127, 66, 11, '#F0D37A', { flat: true });
+  if (!onRoad) s += rect(x0, -56, w, y1 + 56, BG.walk, { flat: true }) + line([[x0, -56], [x1, -56]], 6) + rect(x0, -56, w, 9, BG.curb, { flat: true });
+  if (!onRoad) for (let x = x0 + 70; x < x1; x += 150) s += line([[x, -46], [x - 16, y1]], x, 2.4);
+  const lx = x0 + 330;
+  s += rect(lx - 5, -540, 10, 334, '#5E6468', { flat: true }) + rect(lx - 5, -546, 70, 9, '#5E6468', { flat: true }) + blob([[lx + 40, -537], [lx + 84, -537], [lx + 74, -512], [lx + 50, -512]], '#F6E7B0', { flat: true }) +
+    line([[lx + 40, -537], [lx + 84, -537], [lx + 74, -512], [lx + 50, -512], [lx + 40, -537]], 9);
   return s;
 }
 
@@ -96,7 +104,7 @@ export function kitchen([x0, y0, x1, y1], desc = {}) {
   for (let x = x0; x < x1; x += 40) s += line([[x, -330], [x, -236]], x, 1.8);
   s += line([[x0, -284], [x1, -284]], 8, 1.8);
   // counter
-  s += rect(x0, -236, w, 16, BG.counter, { flat: true }) + rect(x0, -220, w, 150, BG.cabinet, { dx: 0, dy: -8 }) +
+  s += rect(x0, -236, w, 16, BG.counter, { flat: true }) + rect(x0, -220, w, 150, '#EADBC0', { dx: 0, dy: -8 }) +
     line([[x0, -236], [x1, -236]], 9) + line([[x0, -220], [x1, -220]], 10);
   for (let x = x0 + 100; x < x1; x += 150) s += line([[x, -220], [x, -72]], x) + line([[x - 18, -190], [x - 18, -170]], x + 1, 4);
   s += rect(x0, -70, w, y1 + 70, BG.floor, { flat: true }) + line([[x0, -70], [x1, -70]], 11);
@@ -104,20 +112,23 @@ export function kitchen([x0, y0, x1, y1], desc = {}) {
 }
 
 export function store([x0, y0, x1, y1]) {
+  // a shop inside: cool pale walls, a checkered floor, two full shelves of colourful goods with price tags, a checkout with a register
   const w = x1 - x0;
-  let s = rect(x0, y0, w, y1 - y0, BG.wall, { flat: true }) + halftone(x0, y0, w, 180, BG.tile);
-  const goods = [BG.houseA, BG.houseB, BG.shelf, BG.houseC, BG.door];
-  for (const [k, y] of [[0, -470], [1, -360]]) {
-    s += rect(x0, y, w, 12, BG.shelf, { flat: true }) + line([[x0, y], [x1, y]], k + 1);
-    for (let x = x0 + 20, i = k; x < x1 - 40; x += 62, i++) {
-      const h = 50 + (i * 17) % 30, bw = 40;
-      s += rect(x, y - h, bw, h, goods[i % goods.length], { flat: true }) + box(x, y - h, bw, h, i);
+  let s = rect(x0, y0, w, y1 - y0, '#E3EDEC', { flat: true });
+  for (const lx of [x0 + 110, x0 + 400]) s += rect(lx, y0 + 26, 130, 16, '#FFFFFF', { flat: true }) + box(lx, y0 + 26, 130, 16, lx);
+  const goods = ['#DDB091', '#A9C29B', '#B3AFCF', '#E3CD94', '#9FBFC4', '#D6A9B3'];   // soft: the thing he holds must stand out
+  for (const [k, y] of [[0, -440], [1, -300], [2, -160]]) {
+    for (let x = x0 + 14, i = k * 2; x < x1 - 30; x += 50, i++) {
+      const h = 62 + (i * 19) % 28, c = goods[(i * 5 + k) % 6];
+      s += i % 3 === 1 ? `<rect x="${x}" y="${y - h + 10}" width="38" height="${h - 10}" rx="9" fill="${c}" stroke="${BG.ink}" stroke-width="3"/><rect x="${x + 9}" y="${y - h - 2}" width="20" height="13" fill="${c}" stroke="${BG.ink}" stroke-width="3"/>`
+        : rect(x, y - h, 40, h, c, { flat: true }) + box(x, y - h, 40, h, i) + rect(x + 7, y - h + 16, 26, 18, '#FBF8F2', { flat: true });
     }
+    s += rect(x0, y, w, 20, '#7C8A90', { flat: true }) + line([[x0, y], [x1, y]], k + 1);
+    for (let x = x0 + 30; x < x1; x += 100) s += rect(x, y + 3, 34, 14, '#FFFFFF', { flat: true });
   }
-  // counter on the left with a till
-  s += rect(x0, -250, 300, 180, BG.counter, { dx: 0, dy: -8 }) + box(x0, -250, 300, 180, 3) +
-    rect(x0 + 40, -312, 90, 62, BG.shelf, { flat: true }) + box(x0 + 40, -312, 90, 62, 5);
-  s += rect(x0, -70, w, y1 + 70, BG.floor, { flat: true }) + line([[x0, -70], [x1, -70]], 11);
+  s += rect(x0, -84, w, y1 + 84, '#EDEBE4', { flat: true });
+  for (let r = 0; r < 3; r++) for (let x = x0 + (r % 2 ? 0 : 62); x < x1; x += 124) s += rect(x, -84 + r * 42, 62, 42, '#B9C6C6', { flat: true });
+  s += line([[x0, -84], [x1, -84]], 11);
   return s;
 }
 
@@ -193,46 +204,72 @@ export function storefront([x0, y0, x1, y1], desc = {}) {
 
 // Front yard: the front of a house with a porch on the left (siding, door, windows, deck, steps, railing),
 // a walkway across the lawn, a low white picket fence at the back right, a tree. People stand on the lawn (y 0).
-export function yard([x0, y0, x1, y1]) {
-  const w = x1 - x0;
-  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true }) + halftone(x0, y0, w, 240);
-  s += tree(x1 - 100, -420, 90, 3);
-  // lawn first, the house stands on it
-  s += rect(x0, -250, w, y1 + 250, BG.grass, { flat: true }) + line([[x0, -250], [x1, -252]], 4);
-  // fence (back right)
-  const hx = x0 + 290;
-  s += rect(hx, -312, x1 - hx, 12, '#FBF8F2', { flat: true }) + rect(hx, -276, x1 - hx, 12, '#FBF8F2', { flat: true });
-  for (let x = hx + 16; x < x1; x += 34) {
-    s += `<path d="M${x},-252 v-86 l10,-14 l10,14 v86z" fill="#FBF8F2"/>`;
-    s += line([[x, -252], [x, -338], [x + 10, -352], [x + 20, -338], [x + 20, -252]], x, 2.6);
-  }
-  s += line([[hx, -312], [x1, -312]], 5, 2.4) + line([[hx, -264], [x1, -264]], 6, 2.4);
-  // house front: siding, roof, windows, door
-  const hw = x0 + 270;
-  s += rect(x0 - 10, -600, hw - x0 + 10, 350, BG.houseA, { dx: 0, dy: -10 }) + line([[hw, -600], [hw, -252]], 1);
-  for (let y = -580; y < -260; y += 34) s += line([[x0, y], [hw, y]], y, 1.8);
-  s += blob([[x0 - 14, -596], [hw + 26, -596], [hw + 4, -640], [x0 - 14, -640]], BG.roof, { flat: true }) + line([[x0 - 14, -596], [hw + 26, -596]], 2);
-  const win = wx => rect(wx, -520, 62, 80, BG.window, { flat: true }) + box(wx, -520, 62, 80, 3) + line([[wx + 31, -518], [wx + 31, -440]], 4, 2.4);
-  s += win(x0 + 28) + win(hw - 92);
-  const dx = x0 + 104;
-  s += rect(dx, -392, 62, 142, BG.door, { flat: true }) + box(dx, -392, 62, 142, 7) + `<circle cx="${dx + 50}" cy="-320" r="4" fill="${BG.ink}"/>` +
-    rect(dx + 12, -376, 38, 40, BG.window, { flat: true }) + box(dx + 12, -376, 38, 40, 9);
-  // porch: deck, roof, posts, railing, steps
-  s += rect(x0 - 10, -250, hw - x0 + 24, 52, BG.pathEdge, { flat: true }) + line([[x0 - 10, -198], [hw + 14, -198]], 5) +
-    rect(x0 - 10, -250, hw - x0 + 24, 6, BG.path, { flat: true });
-  s += rect(x0 - 14, -452, hw - x0 + 34, 20, BG.roof, { flat: true }) + line([[x0 - 14, -432], [hw + 20, -432]], 6) + line([[x0 - 14, -452], [hw + 20, -452]], 8);
-  for (const px of [x0 + 10, hw - 6]) s += rect(px - 8, -432, 16, 234, BG.houseC, { flat: true }) + line([[px - 8, -432], [px - 8, -200]], px, 2.6) + line([[px + 8, -432], [px + 8, -200]], px + 1, 2.6);
-  for (const [a, b] of [[x0 + 18, dx - 14], [dx + 78, hw - 14]]) {
-    s += line([[a, -300], [b, -300]], a, 4) + line([[a, -222], [b, -222]], a + 2, 4);
-    for (let x = a + 8; x < b; x += 16) s += line([[x, -300], [x, -222]], x, 2.4);
-  }
-  s += rect(dx - 6, -198, 74, 20, BG.path, { flat: true }) + box(dx - 6, -198, 74, 20, 11) +
-    rect(dx - 18, -178, 98, 20, BG.path, { flat: true }) + box(dx - 18, -178, 98, 20, 12);
-  // walkway across the lawn
-  s += blob([[dx - 18, -158], [dx + 80, -158], [dx + 150, y1], [dx - 100, y1]], BG.path, { flat: true }) +
-    line([[dx - 18, -158], [dx - 100, y1]], 13, 2.4) + line([[dx + 80, -158], [dx + 150, y1]], 14, 2.4);
-  for (const [x, y] of [[420, -150], [520, -110], [620, -170], [380, -60], [40, -100]])
-    s += line([[x, y], [x - 4, y - 14]], x, 2.4) + line([[x + 7, y], [x + 8, y - 16]], x + 1, 2.4);
+// desc.front: "garage" = the house's open garage and driveway on the left ("pushed the mower out of the garage");
+//   "porch" = people are ON the porch (boards, posts, roof edge).
+export function yard([x0, y0, x1, y1], desc = {}) {
+  if (desc.front === 'garage') return yardGarage([x0, y0, x1, y1]);
+  if (desc.front === 'porch') return yardPorch([x0, y0, x1, y1]);
+  // the front of ONE house fills the picture: roof, siding, two windows, a front door with steps; only a strip of lawn
+  const w = x1 - x0, L = x0 + 34, R = x1 - 34, base = -120, cx = (x0 + x1) / 2;
+  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true });
+  s += rect(x0, base - 20, w, y1 - base + 20, BG.grass, { flat: true }) + line([[x0, base - 20], [x1, base - 20]], 4);
+  s += rect(L, -470, R - L, 470 + base, '#EFD9A7', { flat: true });
+  for (let y = -440; y < base; y += 32) s += line([[L, y], [R, y]], y, 1.6);
+  s += line([[L, -470], [L, base]], 1) + line([[R, -470], [R, base]], 2);
+  s += blob([[x0 + 4, -466], [x0 + 90, -610], [x1 - 90, -610], [x1 - 4, -466]], '#A4574A', { flat: true }) + line([[x0 + 4, -466], [x0 + 90, -610], [x1 - 90, -610], [x1 - 4, -466], [x0 + 4, -466]], 3, 4);
+  s += rect(x1 - 200, -636, 44, 60, '#B87A68', { flat: true }) + box(x1 - 200, -636, 44, 60, 5);
+  for (const wx of [L + 34, R - 144]) s += rect(wx - 16, -412, 142, 126, '#6E8F8A', { flat: true }) + rect(wx, -412, 110, 126, BG.window, { flat: true }) + box(wx, -412, 110, 126, 6) + line([[wx + 55, -412], [wx + 55, -286]], 7, 2.6) + line([[wx, -349], [wx + 110, -349]], 8, 2.6);
+  s += rect(cx - 62, -396, 124, 14, '#FBF8F2', { flat: true }) + rect(cx - 56, -386, 112, 266, '#FBF8F2', { flat: true }) + box(cx - 56, -386, 112, 266, 9) +
+    rect(cx - 42, -372, 84, 252, '#2F6B6B', { flat: true }) + box(cx - 42, -372, 84, 252, 10) + `<circle cx="${cx + 28}" cy="-240" r="6" fill="#F0D37A" stroke="${BG.ink}" stroke-width="2.4"/>`;
+  s += rect(cx - 74, -122, 148, 22, BG.walk, { flat: true }) + box(cx - 74, -122, 148, 22, 11) + rect(cx - 90, -100, 180, 22, BG.walk, { flat: true }) + box(cx - 90, -100, 180, 22, 12);
+  s += blob([[cx - 80, -78], [cx + 80, -78], [cx + 130, y1], [cx - 130, y1]], BG.path, { flat: true }) + line([[cx - 80, -78], [cx - 130, y1]], 13, 2.4) + line([[cx + 80, -78], [cx + 130, y1]], 14, 2.4);
+  return s;
+}
+
+const SIDING = '#EFD9A7', TRIM = '#FBF8F2', ROOFRED = '#A4574A';
+function siding(x0, x1, top, base) {
+  let s = rect(x0, top, x1 - x0, base - top, SIDING, { flat: true });
+  for (let y = top + 30; y < base; y += 32) s += line([[x0, y], [x1, y]], y, 1.6);
+  return s;
+}
+function houseWindow(x, y, w, h) {
+  return rect(x - 16, y, w + 32, h, '#6E8F8A', { flat: true }) + rect(x, y, w, h, BG.window, { flat: true }) + box(x, y, w, h, 6) +
+    line([[x + w / 2, y], [x + w / 2, y + h]], 7, 2.6) + line([[x, y + h / 2], [x + w, y + h / 2]], 8, 2.6);
+}
+function houseDoor(cx, base, k = 1) {
+  const s = rect(cx - 56, base - 266, 112, 266, TRIM, { flat: true }) + box(cx - 56, base - 266, 112, 266, 9) +
+    rect(cx - 42, base - 252, 84, 252, '#2F6B6B', { flat: true }) + box(cx - 42, base - 252, 84, 252, 10) +
+    `<circle cx="${cx + 28}" cy="${base - 120}" r="6" fill="#F0D37A" stroke="${BG.ink}" stroke-width="2.4"/>`;
+  return k === 1 ? s : `<g transform="translate(${cx} ${base}) scale(${k}) translate(${-cx} ${-base})">${s}</g>`;
+}
+
+// The same house from the side with the garage: the big door is rolled up, tools on the dark back wall, a driveway.
+function yardGarage([x0, y0, x1, y1]) {
+  const w = x1 - x0, base = -120, gx = x0 + 34, gw = 350, gt = -430;
+  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true });
+  s += rect(x0, base, w, y1 - base, BG.grass, { flat: true }) + line([[x0, base], [x1, base]], 4);
+  s += siding(x0 + 8, x1 - 24, -490, base) + line([[x1 - 24, -490], [x1 - 24, base]], 2);
+  const roof = [[x0 - 20, -486], [x0 + 60, -616], [x1 - 80, -616], [x1 - 2, -486]];
+  s += blob(roof, ROOFRED, { flat: true }) + line([...roof, roof[0]], 3, 4);
+  s += rect(gx - 14, gt - 14, gw + 28, base - gt + 14, TRIM, { flat: true }) + box(gx - 14, gt - 14, gw + 28, base - gt + 14, 5);
+  s += rect(gx, gt, gw, base - gt, '#6B655E', { flat: true }) + box(gx, gt, gw, base - gt, 6);
+  s += rect(gx, gt, gw, 44, '#E9E6DF', { flat: true }) + line([[gx, gt + 22], [gx + gw, gt + 22]], 7, 2.4) + line([[gx, gt + 44], [gx + gw, gt + 44]], 8);   // the rolled-up door
+  s += rect(gx + 200, -300, 130, 10, '#A08A74', { flat: true });                                    // a shelf with cans and a box
+  s += rect(gx + 212, -334, 26, 34, '#93A5A3', { flat: true }) + rect(gx + 244, -334, 26, 34, '#A99C8B', { flat: true }) + rect(gx + 278, -340, 44, 40, '#B9A07E', { flat: true });
+  s += houseWindow(x1 - 168, -400, 100, 120);
+  s += blob([[gx - 6, base], [gx + gw + 6, base], [gx + gw + 80, y1], [x0, y1], [x0, base]], BG.walk, { flat: true }) + line([[gx + gw + 6, base], [gx + gw + 80, y1]], 9, 2.6);
+  return s;
+}
+
+// On the porch: grey-painted boards underfoot, the front door and a window close behind, white posts and the roof edge, lawn past the rail.
+function yardPorch([x0, y0, x1, y1]) {
+  const w = x1 - x0, base = -90, cx = x1 - 160;
+  let s = siding(x0, x1, y0 + 60, base);
+  s += houseWindow(x0 + 120, -470, 140, 180) + houseDoor(cx, base, 1.55);
+  s += rect(x0, base, w, y1 - base, '#A7B0B3', { flat: true }) + line([[x0, base], [x1, base]], 4);
+  for (let x = x0 - 60, i = 0; x < x1 + 120; x += 62, i++) s += line([[x, base], [x + (x - (x0 + x1) / 2) * 0.22, y1]], i, 2.2);
+  s += rect(x0, y0, w, 62, ROOFRED, { flat: true }) + rect(x0, y0 + 62, w, 26, TRIM, { flat: true }) + line([[x0, y0 + 62], [x1, y0 + 62]], 5) + line([[x0, y0 + 88], [x1, y0 + 88]], 6);
+  for (const px of [x0 + 22, x1 - 48]) s += rect(px, y0 + 88, 26, base - y0 - 70, TRIM, { flat: true }) + box(px, y0 + 88, 26, base - y0 - 70, px);
   return s;
 }
 

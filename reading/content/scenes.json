@@ -791,12 +791,12 @@
       "props": [
         {
           "kind": "table",
-          "x0": 240,
-          "x1": 490
+          "x0": 330,
+          "x1": 580
         },
         {
           "kind": "lamp",
-          "x": 365,
+          "x": 500,
           "under": "table"
         }
       ]
@@ -2913,8 +2913,8 @@
       "people": [
         {
           "who": "joe",
-          "pose": "reach",
-          "x": 60
+          "pose": "stand",
+          "x": 0
         },
         {
           "who": "carl",
@@ -2942,8 +2942,8 @@
       "people": [
         {
           "who": "amy",
-          "pose": "reach",
-          "x": 60
+          "pose": "stand",
+          "x": 0
         },
         {
           "who": "carl",
@@ -2971,8 +2971,8 @@
       "people": [
         {
           "who": "joe",
-          "pose": "reach",
-          "x": 60
+          "pose": "stand",
+          "x": 0
         },
         {
           "who": "carl",
@@ -3000,8 +3000,8 @@
       "people": [
         {
           "who": "joe",
-          "pose": "reach",
-          "x": 60
+          "pose": "stand",
+          "x": 0
         },
         {
           "who": "carl",
@@ -4300,6 +4300,7 @@
     "label": "the man pushing a lawn mower across the yard",
     "scene": {
       "bg": "yard",
+      "front": "garage",
       "people": [
         {
           "who": "joe",
@@ -4314,6 +4315,7 @@
     "label": "the woman pushing a lawn mower across the yard",
     "scene": {
       "bg": "yard",
+      "front": "garage",
       "people": [
         {
           "who": "woman",
@@ -4328,6 +4330,7 @@
     "label": "the man pushing a bicycle across the yard",
     "scene": {
       "bg": "yard",
+      "front": "garage",
       "people": [
         {
           "who": "joe",
@@ -4608,6 +4611,7 @@
     "label": "the old man and the man sit side by side on a bench",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "carl",
@@ -4634,6 +4638,7 @@
     "label": "only the old man sits on the bench",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "carl",
@@ -4655,6 +4660,7 @@
     "label": "the old man and the man stand beside the bench",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "carl",
@@ -4867,6 +4873,7 @@
     "label": "the woman crouches by the bench, holding up keys",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "amy",
@@ -4889,6 +4896,7 @@
     "label": "the man crouches by the bench, holding up keys",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "joe",
@@ -4911,6 +4919,7 @@
     "label": "the woman crouches by the bench, holding up a phone",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "amy",
@@ -4954,6 +4963,7 @@
     "label": "the woman, smiling, hands the man the keys",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "amy",
@@ -4974,6 +4984,7 @@
     "label": "the man hands the woman the keys",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "joe",
@@ -4994,6 +5005,7 @@
     "label": "the woman hands the man a newspaper",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "amy",
@@ -5014,6 +5026,7 @@
     "label": "the woman and the man shake hands",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "amy",
@@ -5139,7 +5152,8 @@
           "beam": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p1-a": {
@@ -5155,7 +5169,8 @@
           "holds": "candle"
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p1-b": {
@@ -5172,7 +5187,8 @@
           "beam": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p1-c": {
@@ -5286,7 +5302,8 @@
           "lit": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p3-a": {
@@ -5316,7 +5333,8 @@
           "lit": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p3-b": {
@@ -5352,7 +5370,8 @@
           "lit": false
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p3-c": {
@@ -5389,7 +5408,8 @@
           "lit": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p4-answer": {
@@ -5426,7 +5446,8 @@
           "light": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p4-a": {
@@ -5462,7 +5483,8 @@
           "light": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p4-b": {
@@ -5498,7 +5520,8 @@
           "light": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p4-c": {
@@ -5538,7 +5561,8 @@
           "layer": "top"
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p5-answer": {
@@ -5567,7 +5591,8 @@
           "light": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p5-a": {
@@ -5597,7 +5622,8 @@
           "light": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p5-b": {
@@ -5626,7 +5652,8 @@
           "light": true
         }
       ],
-      "dimBehind": true
+      "dimBehind": true,
+      "time": "night"
     }
   },
   "g-r1c3-p5-c": {
@@ -5649,6 +5676,7 @@
     "label": "the man looks down at a big box by the door",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "walt",
@@ -5669,6 +5697,7 @@
     "label": "the man looks down at a small box by the door",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "walt",
@@ -5709,6 +5738,7 @@
     "label": "the man looks down at a big plant by the door",
     "scene": {
       "bg": "yard",
+      "front": "porch",
       "people": [
         {
           "who": "walt",
@@ -6632,10 +6662,10 @@
     }
   },
   "g-r2c3-p3-answer": {
-    "label": "in the rain the man and the woman carry a table",
+    "label": "on the porch the man and the woman carry a table",
     "scene": {
       "bg": "yard",
-      "rain": true,
+      "front": "porch",
       "people": [
         {
           "who": "joe",
@@ -6661,10 +6691,10 @@
     }
   },
   "g-r2c3-p3-a": {
-    "label": "in the rain the man and the woman carry a ladder",
+    "label": "on the porch the man and the woman carry a ladder",
     "scene": {
       "bg": "yard",
-      "rain": true,
+      "front": "porch",
       "people": [
         {
           "who": "joe",
@@ -6690,10 +6720,10 @@
     }
   },
   "g-r2c3-p3-b": {
-    "label": "in the rain the man carries the table alone",
+    "label": "on the porch the man carries the table alone",
     "scene": {
       "bg": "yard",
-      "rain": true,
+      "front": "porch",
       "people": [
         {
           "who": "joe",
@@ -6714,10 +6744,9 @@
     }
   },
   "g-r2c3-p3-c": {
-    "label": "on the street in the rain the man and the woman carry a table",
+    "label": "on the street the man and the woman carry a table",
     "scene": {
       "bg": "street",
-      "rain": true,
       "people": [
         {
           "who": "joe",
@@ -8144,7 +8173,7 @@
         {
           "who": "joe",
           "pose": "stand",
-          "x": 170
+          "x": 0
         }
       ],
       "animals": [
@@ -8160,7 +8189,7 @@
           "kind": "bench",
           "x0": 330,
           "x1": 630,
-          "colour": "#4E8A52",
+          "colour": "#2F6B3C",
           "back": true
         }
       ]
@@ -8174,7 +8203,7 @@
         {
           "who": "carl",
           "pose": "stand",
-          "x": 170
+          "x": 0
         }
       ],
       "animals": [
@@ -8190,7 +8219,7 @@
           "kind": "bench",
           "x0": 330,
           "x1": 630,
-          "colour": "#4E8A52",
+          "colour": "#2F6B3C",
           "back": true
         }
       ]
@@ -8204,7 +8233,7 @@
         {
           "who": "joe",
           "pose": "stand",
-          "x": 170
+          "x": 0
         }
       ],
       "animals": [
@@ -8234,7 +8263,7 @@
         {
           "who": "joe",
           "pose": "stand",
-          "x": 170
+          "x": 0
         }
       ],
       "animals": [
@@ -8344,10 +8373,9 @@
       "people": [
         {
           "who": "joe",
-          "pose": "reach",
-          "x": -100,
-          "holds": "hammer",
-          "use": "Gate"
+          "pose": "crouch",
+          "x": -22,
+          "holds": "hammer"
         },
         {
           "who": "carl",
@@ -8383,11 +8411,9 @@
       "people": [
         {
           "who": "carl",
-          "pose": "reach",
-          "x": -100,
-          "holds": "hammer",
-          "holds2": "cane",
-          "use": "Gate"
+          "pose": "crouch",
+          "x": -22,
+          "holds": "hammer"
         },
         {
           "who": "joe",
@@ -8412,6 +8438,11 @@
         {
           "kind": "gate",
           "x": 190
+        },
+        {
+          "kind": "caneLean",
+          "x": 80,
+          "lean": -4
         }
       ]
     }
@@ -8423,10 +8454,9 @@
       "people": [
         {
           "who": "joe",
-          "pose": "reach",
-          "x": -100,
-          "holds": "saw",
-          "use": "Gate"
+          "pose": "crouch",
+          "x": -22,
+          "holds": "saw"
         },
         {
           "who": "carl",
@@ -8462,8 +8492,8 @@
       "people": [
         {
           "who": "joe",
-          "pose": "reach",
-          "x": -100,
+          "pose": "crouch",
+          "x": -22,
           "holds": "brush",
           "holdOpts": {
             "lay": true
@@ -9151,15 +9181,13 @@
       "people": [
         {
           "who": "rosa",
-          "pose": "reach",
-          "x": 0,
-          "y": 26,
-          "holds": null
+          "pose": "stand",
+          "x": -20
         },
         {
           "who": "frank",
           "pose": "reach",
-          "x": 245,
+          "x": 300,
           "facing": "left",
           "holds": "keys",
           "holdScale": 1.25
@@ -9181,11 +9209,9 @@
         },
         {
           "who": "frank",
-          "pose": "reach",
-          "x": 245,
-          "y": 26,
-          "facing": "left",
-          "holds": null
+          "pose": "stand",
+          "x": 330,
+          "facing": "left"
         }
       ]
     }
@@ -9197,15 +9223,13 @@
       "people": [
         {
           "who": "rosa",
-          "pose": "reach",
-          "x": 0,
-          "y": 26,
-          "holds": null
+          "pose": "stand",
+          "x": -20
         },
         {
           "who": "frank",
           "pose": "reach",
-          "x": 245,
+          "x": 300,
           "facing": "left",
           "holds": "letter",
           "holdScale": 1.25
@@ -9250,15 +9274,13 @@
       "people": [
         {
           "who": "rosa",
-          "pose": "reach",
-          "x": 0,
-          "y": 26,
-          "holds": null
+          "pose": "stand",
+          "x": -20
         },
         {
           "who": "frank",
           "pose": "reach",
-          "x": 270,
+          "x": 300,
           "facing": "left",
           "holds": "teacup",
           "holdScale": 1.0
@@ -9280,11 +9302,9 @@
         },
         {
           "who": "frank",
-          "pose": "reach",
+          "pose": "stand",
           "x": 330,
-          "y": 26,
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     }
@@ -9296,15 +9316,13 @@
       "people": [
         {
           "who": "rosa",
-          "pose": "reach",
-          "x": 0,
-          "y": 26,
-          "holds": null
+          "pose": "stand",
+          "x": -20
         },
         {
           "who": "frank",
           "pose": "reach",
-          "x": 270,
+          "x": 300,
           "facing": "left",
           "holds": "cookies",
           "holdScale": 0.85
@@ -9319,15 +9337,13 @@
       "people": [
         {
           "who": "rosa",
-          "pose": "reach",
-          "x": 0,
-          "y": 26,
-          "holds": null
+          "pose": "stand",
+          "x": -20
         },
         {
           "who": "frank",
           "pose": "reach",
-          "x": 270,
+          "x": 300,
           "facing": "left",
           "holds": "soupbowl",
           "holdScale": 1.2
@@ -9423,10 +9439,9 @@
         },
         {
           "who": "joe",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -9446,11 +9461,9 @@
         },
         {
           "who": "carl",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null,
-          "holds2": "cane"
+          "facing": "left"
         }
       ]
     },
@@ -9473,10 +9486,9 @@
         },
         {
           "who": "joe",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -9498,10 +9510,9 @@
         },
         {
           "who": "joe",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -9608,11 +9619,9 @@
         },
         {
           "who": "carl",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null,
-          "holds2": "cane"
+          "facing": "left"
         }
       ]
     },
@@ -9632,10 +9641,9 @@
         },
         {
           "who": "amy",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -9656,11 +9664,9 @@
         },
         {
           "who": "carl",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null,
-          "holds2": "cane"
+          "facing": "left"
         }
       ]
     },
@@ -9681,11 +9687,9 @@
         },
         {
           "who": "carl",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null,
-          "holds2": "cane"
+          "facing": "left"
         }
       ]
     },
@@ -10131,10 +10135,9 @@
         },
         {
           "who": "bill",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10153,10 +10156,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10177,10 +10179,9 @@
         },
         {
           "who": "bill",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10201,10 +10202,9 @@
         },
         {
           "who": "bill",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10226,10 +10226,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10249,10 +10248,9 @@
         },
         {
           "who": "bill",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10274,10 +10272,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10299,10 +10296,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10443,10 +10439,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10465,10 +10460,9 @@
         },
         {
           "who": "sam",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10489,10 +10483,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10513,10 +10506,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10537,10 +10529,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10559,10 +10550,9 @@
         },
         {
           "who": "bill",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10583,10 +10573,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10607,10 +10596,9 @@
         },
         {
           "who": "june",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10693,10 +10681,9 @@
         },
         {
           "who": "gloria",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10715,10 +10702,9 @@
         },
         {
           "who": "hector",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10739,10 +10725,9 @@
         },
         {
           "who": "gloria",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -10763,10 +10748,9 @@
         },
         {
           "who": "gloria",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11054,10 +11038,9 @@
         },
         {
           "who": "gloria",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11076,10 +11059,9 @@
         },
         {
           "who": "kim",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11100,10 +11082,9 @@
         },
         {
           "who": "gloria",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11124,10 +11105,9 @@
         },
         {
           "who": "gloria",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11396,10 +11376,9 @@
         },
         {
           "who": "leon",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11418,10 +11397,9 @@
         },
         {
           "who": "ruth",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11442,10 +11420,9 @@
         },
         {
           "who": "leon",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11466,10 +11443,9 @@
         },
         {
           "who": "leon",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11680,10 +11656,9 @@
         },
         {
           "who": "leon",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11702,10 +11677,9 @@
         },
         {
           "who": "ruth",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11726,10 +11700,9 @@
         },
         {
           "who": "leon",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },
@@ -11750,10 +11723,9 @@
         },
         {
           "who": "leon",
-          "pose": "reach",
+          "pose": "stand",
           "slot": "opposite",
-          "facing": "left",
-          "holds": null
+          "facing": "left"
         }
       ]
     },

@@ -540,6 +540,9 @@ export function carried(item, a, b) {
     s += facet([[0, -90], [L, -90], [L, 70], [0, 70]], KRAFT, 4.8) +
       facet([[0, -90], [30, -118], [L + 30, -118], [L, -90]], '#C4A57B', 4.4) + facet([[L, -90], [L + 30, -118], [L + 30, 42], [L, 70]], '#B8996F', 4.4) +
       ln([[L / 2 - 40, -90], [L / 2 - 40, 70]], 3) + ln([[L / 2 + 40, -90], [L / 2 + 40, 70]], 3);
+  } else if (item === 'ladder') {   // lying on its side: two rails and rungs
+    for (let x = 22; x < L; x += 52) s += rectLine(x, -34, 12, 88, S.colour ? '#CBB08A' : '#fff', 3.6);
+    for (const y of [-44, 46]) s += rectLine(-44, y, L + 88, 16, S.colour ? '#B08A5E' : '#fff', 4.4);
   } else {                        // table carried the right way up: top surface seen from above, four legs
     const T = S.colour ? '#B99572' : '#fff', Ld = S.colour ? '#8F6E50' : '#fff';
     for (const x of [34, L - 30]) s += rectLine(x, -2, 16, 120, Ld, 3.6);                // back legs

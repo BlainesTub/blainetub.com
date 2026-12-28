@@ -156,7 +156,8 @@ export function scriptScreen(sc, at = scriptState(sc).at, mode = 'read', shown =
   } else {
     task = [el('div', { class: 'placeholder' }, icon('chat'),
       el('span', { tabindex: '-1', 'data-focus': '' }, at + 1 < n ? 'Read it. Then press Next.' : 'The last line. Press Finish.'))];
-    if (at === 0) task.push(el('div', { class: 'talk-start' }, button('edit', 'My lines', () => linesScreen(sc, () => scriptScreen(sc, 0, mode)), 'btn-small')));
+    // On the left, where Back comes later: under the text it lay over Next on a small iPad (owner, D-346)
+    if (at === 0) left.append(button('edit', 'My lines', () => linesScreen(sc, () => scriptScreen(sc, 0, mode)), 'btn-small'));
     actions.append(guardedButton('next', at + 1 < n ? 'Next' : 'Finish', go, 'btn-primary'));
   }
   ctx.show([

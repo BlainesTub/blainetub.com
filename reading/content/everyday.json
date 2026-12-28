@@ -1,5 +1,5 @@
 {
-  "note": "Everyday reading (M3a, D-275): E1 signs and labels, E2 short lists. Each document: id, title, place (signs and labels: where it hangs, shown above it; never gives an answer away), band (E1|E2), kind (sign|label|list|card), look { plate, ink } (optional colours, ink on plate >= 7:1; chip = the colour of its chip on Home, white text on it), category (an id from categories: the tile on Home it sits in; the order of the documents here is the order inside a category), lines [{ text, right?, head?, size? (xl|lg), say? }], questions (same shape as story questions; source = line indexes from 0; num: true when the answer needs a number, a time or a price; lure = the wrong option that also appears in the text). Levels: Q1 find (copied answer), Q2 check (yes/no, one word swapped; tagged changed), Q3 reworded or decide (You have $5...). Invented names, places and prices; no medicine, no brands. Written by the aphasia expert (M3a T6, 2026-12-27); e1-closed and e2-lunch were the lead dev's samples, kept and revised.",
+  "note": "Everyday reading (M3a, D-275): E1 signs and labels, E2 short lists. Each document: id, title, place (signs and labels: where it hangs, shown above it; never gives an answer away), spot (the drawing of that place behind it, js/spots.js), band (E1|E2), kind (sign|label|list|card), look { plate, ink } (optional colours, ink on plate >= 7:1; chip = the colour of its chip on Home, white text on it), category (an id from categories: the tile on Home it sits in; the order of the documents here is the order inside a category), lines [{ text, right?, head?, size? (xl|lg), say? }], questions (same shape as story questions; source = line indexes from 0; num: true when the answer needs a number, a time or a price; lure = the wrong option that also appears in the text). Levels: Q1 find (copied answer), Q2 check (yes/no, one word swapped; tagged changed), Q3 reworded or decide (You have $5...). Invented names, places and prices; no medicine, no brands. Written by the aphasia expert (M3a T6, 2026-12-27); e1-closed and e2-lunch were the lead dev's samples, kept and revised.",
   "categories": [
     { "id": "doors", "name": "Signs on doors", "unit": "sign" },
     { "id": "outside", "name": "Signs outside", "unit": "sign" },
@@ -9,7 +9,7 @@
   ],
   "documents": [
     {
-      "id": "e1-closed", "title": "The shop door", "place": "On the door of a shop", "category": "doors", "band": "E1", "kind": "sign",
+      "id": "e1-closed", "title": "The shop door", "place": "On the door of a shop", "spot": "shop-door", "category": "doors", "band": "E1", "kind": "sign",
       "look": { "plate": "#1F4E79", "ink": "#FFFFFF" },
       "lines": [ { "text": "CLOSED", "size": "xl" }, { "text": "Back at 2:00", "say": "Back at two o'clock" } ],
       "questions": [
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "id": "e1-wet-paint", "title": "The new bench", "place": "On a new bench", "category": "outside", "band": "E1", "kind": "sign",
+      "id": "e1-wet-paint", "title": "The new bench", "place": "On a new bench", "spot": "bench", "category": "outside", "band": "E1", "kind": "sign",
       "look": { "plate": "#F2C94C", "ink": "#1A1A1A" },
       "lines": [ { "text": "WET PAINT", "size": "xl" }, { "text": "Do not touch" } ],
       "questions": [
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "id": "e1-push", "title": "The library door", "place": "On the library door", "category": "doors", "band": "E1", "kind": "sign",
+      "id": "e1-push", "title": "The library door", "place": "On the library door", "spot": "library-door", "category": "doors", "band": "E1", "kind": "sign",
       "look": { "plate": "#2F5D62", "ink": "#FFFFFF" },
       "lines": [ { "text": "PUSH", "size": "xl" }, { "text": "to open" } ],
       "questions": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "id": "e1-out-of-order", "title": "The elevator", "place": "On the elevator", "category": "doors", "band": "E1", "kind": "sign",
+      "id": "e1-out-of-order", "title": "The elevator", "place": "On the elevator", "spot": "elevator", "category": "doors", "band": "E1", "kind": "sign",
       "look": { "plate": "#8B2E2E", "ink": "#FFFFFF" },
       "lines": [ { "text": "OUT OF ORDER", "size": "xl" }, { "text": "Please use the stairs" } ],
       "questions": [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "id": "e1-hours", "title": "The hardware store", "place": "On the door of the hardware store", "category": "doors", "band": "E1", "kind": "sign",
+      "id": "e1-hours", "title": "The hardware store", "place": "On the door of the hardware store", "spot": "hardware-door", "category": "doors", "band": "E1", "kind": "sign",
       "look": { "plate": "#1E5631", "ink": "#FFFFFF" },
       "lines": [
         { "text": "OPEN", "size": "xl" },
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "id": "e1-no-parking", "title": "On Elm Street", "place": "On a post by the street", "category": "outside", "band": "E1", "kind": "sign",
+      "id": "e1-no-parking", "title": "On Elm Street", "place": "On a post by the street", "spot": "post", "category": "outside", "band": "E1", "kind": "sign",
       "look": { "plate": "#8B2E2E", "ink": "#FFFFFF" },
       "lines": [ { "text": "NO PARKING", "size": "xl" }, { "text": "8 AM to 6 PM", "say": "eight A M to six P M" } ],
       "questions": [
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "id": "e1-yard-sale", "title": "A sign on a pole", "place": "On a pole by the road", "category": "outside", "band": "E1", "kind": "sign",
+      "id": "e1-yard-sale", "title": "A sign on a pole", "place": "On a pole by the road", "spot": "pole", "category": "outside", "band": "E1", "kind": "sign",
       "look": { "plate": "#5B3A8C", "ink": "#FFFFFF" },
       "lines": [
         { "text": "YARD SALE", "size": "xl" },
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "id": "e1-jam", "title": "A jar in the kitchen", "place": "On a jar in the kitchen", "category": "labels", "band": "E1", "kind": "label",
+      "id": "e1-jam", "title": "A jar in the kitchen", "place": "On a jar in the kitchen", "spot": "jar", "category": "labels", "band": "E1", "kind": "label",
       "look": { "chip": "#7F4526" },
       "lines": [
         { "text": "Strawberry Jam", "size": "lg" },
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "id": "e1-paint-can", "title": "A can in the garage", "place": "On a can in the garage", "category": "labels", "band": "E1", "kind": "label",
+      "id": "e1-paint-can", "title": "A can in the garage", "place": "On a can in the garage", "spot": "paint-can", "category": "labels", "band": "E1", "kind": "label",
       "look": { "chip": "#4A5560" },
       "lines": [
         { "text": "PAINT", "head": true },
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "id": "e1-mailbox", "title": "A mailbox", "place": "On a mailbox", "category": "labels", "band": "E1", "kind": "label",
+      "id": "e1-mailbox", "title": "A mailbox", "place": "On a mailbox", "spot": "mailbox", "category": "labels", "band": "E1", "kind": "label",
       "look": { "chip": "#2F3338" },
       "lines": [ { "text": "WALT", "size": "lg" }, { "text": "8 Oak Street", "say": "eight Oak Street" } ],
       "questions": [

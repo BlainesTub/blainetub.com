@@ -4,6 +4,7 @@
 import { EVERYDAY, EVERYDAY_CATEGORIES } from './content.js';
 import { picture } from './picture.js';
 import { icon } from './icons.js';
+import { spotSVG } from './spots.js';
 import { speak, speechAvailable } from './speech.js';
 import { recordResult, recordEvent } from './stats.js';
 import { getStoryIndex, setStoryIndex, getStoryDone, markStoryDone } from './progress.js';
@@ -85,6 +86,15 @@ function litDoc(doc, source) {
 // Another text of the category: its heading only, a tap opens it.
 const smallDoc = (doc, onTap) => el('button', { class: `doc doc-${doc.kind} doc-small`, 'data-doc': doc.id, type: 'button', onclick: onTap },
   el('span', { class: 'doc-text' }, firstLine(doc)));
+// A sign or label where it hangs: the drawing behind, the real text in the middle (D-342).
+function inPlace(doc, plate) {
+  const svg = spotSVG(doc.spot);
+  if (!svg) return plate;
+  const box = el('div', { class: 'doc-spot', 'data-spot': doc.spot });
+  box.innerHTML = svg;
+  box.append(plate);
+  return box;
+}
 function placeLine(doc) {
   if (!doc.place) return '';
   const listen = speechAvailable ? guardedButton('listen', 'Listen', () => speak(doc.place), 'btn-small line-listen') : '';
@@ -101,7 +111,7 @@ function textsPanel(cat, at, source = []) {
   const others = single ? [] : docs.map((d, i) => i).filter(i => i !== at);
   const body = el('div', { class: `doc-stack${single ? ' doc-single' : ''}` },
     at === null ? '' : placeLine(docs[at]),
-    at === null ? '' : litDoc(docs[at], source),
+    at === null ? '' : inPlace(docs[at], litDoc(docs[at], source)),
     others.length ? el('div', { class: 'doc-others' }, ...others.map(i => smallDoc(docs[i], tap(i)))) : '');
   return el('div', { class: 'text-panel doc-panel', tabindex: '0', 'data-category': cat.id }, body);
 }
@@ -124,17 +134,19 @@ function keepLitInView(panel) {
 
 // ---------- the screen ----------
 // Top bar, texts, task column, and an action bar where Back and Next never move or change; the middle holds the ratings.
-function screen(cat, at, { meta, task, middle = '', source }) {
+function screen(cat, at, { meta, task, middle = '', source, onNext, asking }) {
   const docs = docsOf(cat), n = docs.length, end = at === null;
   setStoryIndex(placeKey(cat), end ? n + 1 : at + 1);
   const old = document.querySelector('.doc-panel[data-category]');
   const top = old && old.dataset.category === cat.id ? old.scrollTop : 0;
 
-  const back = guardedButton('back', 'Back', () => textScreen(cat, end ? n - 1 : at - 1));
-  back.disabled = at === 0;
-  // Next on the last text: to an earlier one still open, or to the end; off while only this text is open.
-  const next = guardedButton('next', 'Next', () => (at + 1 < n ? textScreen(cat, at + 1) : goOn(cat, at)));
-  next.disabled = end || (at + 1 === n && nextOpen(cat, at) === null && !settled(docs[at]));
+  // On a question, Back leads to the text itself.
+  const back = guardedButton('back', 'Back', () => (asking ? textScreen(cat, at, true) : textScreen(cat, end ? n - 1 : at - 1)));
+  back.disabled = at === 0 && !asking;
+  // Next never passes over a question (owner, D-346): it opens this text's questions, and moves on once they are done.
+  // While a question is open it is off, as in stories: the answer, then the rating, leads on.
+  const next = guardedButton('next', 'Next', onNext || (() => (at + 1 < n ? textScreen(cat, at + 1) : goOn(cat, at))), 'btn-primary');
+  next.disabled = end || Boolean(asking);
 
   const panel = textsPanel(cat, at, source);
   ctx.show([
@@ -160,18 +172,18 @@ function leave(cat, end) {
 
 const note = (iconName, text) => el('div', { class: 'cat-note' }, icon(iconName), el('p', { tabindex: '-1', 'data-focus': '' }, text));
 
-// Light text i: read it first, or carry on where its questions stopped.
-function textScreen(cat, i) {
+// Light text i: read it first, or carry on where its questions stopped (`reading`: he came back to read it again).
+function textScreen(cat, i, reading = false) {
   const docs = docsOf(cat), doc = docs[i], n = doc.questions.length;
   const where = `${capital(cat.unit)} ${i + 1} of ${docs.length}`;
   if (answered(doc)) {
     screen(cat, i, { meta: [where, 'Done'], task: [note('check', `The questions for this ${cat.unit} are done.`)] });
-  } else if (inProgress(doc)) {
+  } else if (inProgress(doc) && !reading) {
     questionScreen(cat, i, getStoryIndex(doc.id) - 1);
   } else {
-    screen(cat, i, { meta: [where, count(n, 'question')], task: [
-      el('div', { class: 'cat-start' }, guardedButton('next', 'Questions', () => questionScreen(cat, i, 0), 'btn-primary')),
-      note('book', `Read the ${cat.unit}. Then press Questions.`)] });
+    screen(cat, i, { meta: [where, count(n, 'question')],
+      onNext: () => questionScreen(cat, i, inProgress(doc) ? getStoryIndex(doc.id) - 1 : 0),
+      task: [note('book', `Read the ${cat.unit}. Then press Next.`)] });
   }
 }
 
@@ -188,7 +200,7 @@ function questionScreen(cat, i, qi) {
   } else {
     options = shuffle(q.options.map(o => ({ value: o, correct: o === q.answer, say: o, node: el('span', { class: 'answer-label' }, o) })));
   }
-  let listened = false, nextText;
+  let listened = false, nextButton;
   const last = qi + 1 === n;
   const next = () => (last ? goOn(cat, i) : questionScreen(cat, i, qi + 1));
   const middle = el('div', { class: 'action-slot' },
@@ -203,9 +215,13 @@ function questionScreen(cat, i, qi) {
         ...r, listened, ...(practice ? { practice: true } : {}) });
       // Saved now, not after the rating: Back, Next or Pause from here never asks (or records) this question again.
       setStoryIndex(doc.id, qi + 2);
-      if (last) { markStoryDone(doc.id); nextText.disabled = false; }
+      if (last) markStoryDone(doc.id);
       // A rating after each question, as in stories (owner, D-293: to gauge each question type); none when read before.
-      if (practice) return ctx.showNextLater(middle, !last ? 'Next question' : nextOpen(cat, i) === null ? 'Finish' : 'Go on', next);
+      if (practice) {
+        middle.replaceChildren();
+        setTimeout(() => { if (nextButton.isConnected) { nextButton.disabled = false; nextButton.focus(); } }, 400);
+        return;
+      }
       ctx.showRatingLater(middle, rating => {
         recordEvent({ event: 'rating', story: doc.id, everyday: true, itemId: q.id, level: q.level, rating });
         if (middle.isConnected) next();   // he may have moved on in the moment after the tap
@@ -213,7 +229,9 @@ function questionScreen(cat, i, qi) {
     },
   });
   const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(q.text); }) : '';
-  nextText = screen(cat, i, {
+  nextButton = screen(cat, i, {
+    asking: true,
+    onNext: next,
     meta: [`${capital(cat.unit)} ${i + 1} of ${docs.length}`, `Question ${qi + 1} / ${n}`],
     source: getSettings().sources !== 'hide' ? (q.source || []) : [],
     middle,
