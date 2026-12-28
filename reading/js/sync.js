@@ -2,12 +2,15 @@
 // localStorage stays the working copy, so the app works offline. Every change is sent a few
 // seconds later; on start the cloud copy is merged back in, so a wiped or new iPad gets it all back.
 //
-// Off unless the app was opened once with the private link: …/reading/#save=<script id>.<key>
+// Off until his PIN was typed once on this device (or the app was opened with the private link):
+// the PIN turns the scrambled link in cloud-pin.js back into …/reading/#save=<script id>.<key>
 // The link stays in the address, so a Home Screen icon made from it can always find the cloud copy,
-// even after Safari has cleared everything. The key is never in the code or in "Save a copy".
+// even after Safari has cleared everything. The key is never readable in the code or in "Save a copy".
 //
 // Answers are only ever added (the cloud never deletes one). Everything else is a named value;
 // `base` remembers what the cloud had last time, so we can tell which side changed.
+import { LOCKED } from './cloud-pin.js';
+
 const PREFIX = 'reading-therapy:';
 const SETTINGS = 'reading-therapy:settings:v1';
 const CONF = 'reading-cloud:v1';                  // other prefix on purpose: not exported, not erased by Start fresh
@@ -215,6 +218,24 @@ export function markCleared(p) {
 export function markRestored() {
   if (!conf) return;
   conf.cleared = {}; saveConf(); later(SEND_AFTER);
+}
+
+// ---------- his PIN (D-345) ----------
+const PIN_SKIP = 'reading-cloud:no-pin';
+// Ask when his card is tapped only on a device with nothing of his (new or wiped), and once: never a surprise for him.
+export const shouldAskPin = () => !conf && localStorage.getItem(PIN_SKIP) === null
+  && !localNames('patient').some(n => n !== CLEARED) && localStorage.getItem(keyFor('patient', 'stats:v1')) === null;
+export const skipPin = () => { try { rawSet(PIN_SKIP, '1'); } catch { /* storage blocked */ } };
+// True when the PIN is right: the page then opens again with his link, and everything comes in as on a first open.
+export async function connectWithPin(pin) {
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), data = bytes(LOCKED.data);
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const pad = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(LOCKED.salt), iterations: 300000 }, k, data.length * 8));
+  const link = String.fromCharCode(...data.map((b, i) => b ^ pad[i]));
+  if (!link.startsWith('ok:')) return false;
+  history.replaceState(null, '', location.pathname + '#save=' + link.slice(3));
+  location.reload();
+  return true;
 }
 
 export function startSync(restored = () => {}) {

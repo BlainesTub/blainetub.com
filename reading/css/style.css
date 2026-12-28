@@ -805,6 +805,15 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 .profile-dot { width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 1.25rem;
   display: flex; align-items: center; justify-content: center; flex: none; }
 
+/* his PIN (D-345) */
+.pin-dots { display: flex; gap: 20px; justify-content: center; margin: 8px 0; }
+.pin-dots > span { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--primary); }
+.pin-dots > .on { background: var(--primary); }
+.pin-note { min-height: 1.5em; margin: 0; font-size: 1.25rem; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 108px); gap: 14px; justify-content: center; }
+.pin-pad > .btn { min-height: 76px; min-width: 0; padding: 4px; justify-content: center; }
+.pin-key { font-size: 2rem; font-weight: 700; }
+
 /* ---------- save a copy ---------- */
 .copy-actions { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
 .copy-box { width: 100%; font: .875rem/1.4 ui-monospace, monospace; padding: 12px; border: 2px solid var(--divider);

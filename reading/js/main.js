@@ -8,7 +8,7 @@ import { getStoryIndex, setStoryIndex, getStoryDone, markStoryDone, storiesFinis
 import { insights, exportData, parseCopy, restoreData, REACH, meetsBar } from './insights.js';
 import { STEPS, stepInfo, anyStepInfo, MINI_STORY, QUESTION_LEVELS, levelInfo } from './info.js';
 import { getSettings, setSetting, isTester, dataKey, PROFILES, TEXT_SIZES, applyTextSize } from './settings.js';
-import { startSync, cloudStatus, saveNow, markCleared, markRestored } from './sync.js';
+import { startSync, cloudStatus, saveNow, markCleared, markRestored, shouldAskPin, skipPin, connectWithPin } from './sync.js';
 import { el, button, guardedButton, shuffle, choiceGroup, speakerButton, ensureVisible, placeSpeaker } from './ui.js';
 import { setCheckContext, initCheck, checkHome, checkResults, checkSummary, checkStory } from './assessment.js';
 import { buildTask } from './build.js';
@@ -558,13 +558,47 @@ function profileScreen({ fromHome = false } = {}) {
     el('h1', { tabindex: '-1', 'data-focus': '' }, 'Who is reading?'),
     el('div', { class: 'profile-cards' }, ...PROFILES.map(p => {
       const b = el('button', { class: `btn profile-card${p.id === last ? ' last' : ''}`, type: 'button',
-        onclick: () => { setSetting('reader', p.id); homeScreen(); } },
+        onclick: () => {
+          setSetting('reader', p.id);
+          if (p.id === 'patient' && shouldAskPin()) pinScreen(p, () => { skipPin(); homeScreen(); }); else homeScreen(); } },
         profileBadge(p, 'profile-initial'), el('span', { class: 'profile-name' }, p.name),
         p.note ? el('span', { class: 'profile-note' }, p.note) : '',
         // "Last time": a small chip, not an outline (an outline looks like the focus ring)
         p.id === last ? el('span', { class: 'profile-last' }, icon('time'), 'Last time') : '');
       return b;
     })),
+  ]);
+}
+
+// His PIN, typed once per device by a helper: brings his progress here and keeps it saved (D-345).
+// "Not now" always works: the app is never locked.
+function pinScreen(p, leave) {
+  let pin = '', busy = false;
+  const dots = el('div', { class: 'pin-dots', role: 'img' }), note = el('p', { class: 'pin-note', 'aria-live': 'polite' }, '');
+  const draw = () => {
+    dots.replaceChildren(...[0, 1, 2, 3].map(i => el('span', { class: i < pin.length ? 'on' : '' })));
+    dots.setAttribute('aria-label', `${pin.length} of 4 numbers`);
+  };
+  const type = async d => {
+    if (busy) return;
+    pin += d; note.textContent = ''; draw();
+    if (pin.length < 4) return;
+    busy = true; note.textContent = 'One moment…';
+    let ok = false, failed = false;
+    try { ok = await connectWithPin(pin); } catch { failed = true; }
+    if (ok) return;                                    // the page opens again, connected
+    busy = false; pin = ''; draw();
+    note.textContent = failed ? 'That did not work here. Use the private link instead.' : 'That PIN does not match. Try again.';
+  };
+  const key = d => el('button', { class: 'btn pin-key', type: 'button', onclick: () => type(d) }, d);
+  const erase = button('back', 'Erase', () => { if (!busy) { pin = pin.slice(0, -1); draw(); } }, 'btn-small pin-erase');
+  draw();
+  show([
+    el('div', { class: 'home-tools' }, button('next', 'Not now', leave, 'btn-small')),
+    el('h1', { tabindex: '-1', 'data-focus': '' }, `PIN for ${p.name}`),
+    el('p', { class: 'muted' }, 'Only once on this device.'),
+    dots, note,
+    el('div', { class: 'pin-pad' }, ...'123456789'.split('').map(key), el('span'), key('0'), erase),
   ]);
 }
 
@@ -608,6 +642,7 @@ function saveCopyScreen({ back }) {
 function cloudCard() {
   const line = el('p', { 'aria-live': 'polite' });
   const b = button('save', 'Save now', saveNow, 'btn-small');
+  const connect = button('save', 'Connect with PIN', () => pinScreen(PROFILES[0], progressScreen), 'btn-small');
   const draw = () => {
     const { status, lastSaved } = cloudStatus();
     const d = lastSaved && new Date(lastSaved);
@@ -621,11 +656,12 @@ function cloudCard() {
     }[status] || 'Progress is saved on this device only.';
     b.setAttribute('aria-disabled', String(status === 'saving'));
     b.style.display = status === 'off' ? 'none' : '';
+    connect.style.display = status === 'off' && getSettings().reader === 'patient' ? '' : 'none';
   };
   const onStatus = () => { if (line.isConnected) draw(); else window.removeEventListener('cloudstatus', onStatus); };
   draw();
   setTimeout(() => { draw(); window.addEventListener('cloudstatus', onStatus); });
-  return card('Cloud save', '', line, el('div', { class: 'copy-actions' }, b));
+  return card('Cloud save', '', line, el('div', { class: 'copy-actions' }, b, connect));
 }
 
 // Restore a saved copy: pick the file, see what it holds, then confirm on the page (no popup).
