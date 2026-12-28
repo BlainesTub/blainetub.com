@@ -4,7 +4,8 @@
 //
 // ── Scene description (JSON) ─────────────────────────────────────────────────────────
 // {
-//   "bg":   "park" | "street" | "kitchen" | "store" | "hardware" | "storefront" | "yard" (house front with porch + steps, walkway, lawn, picket fence, tree),
+//   "bg":   "park" | "street" | "kitchen" | "store" | "hardware" | "storefront" | "yard" (house front with porch + steps, walkway, lawn, picket fence, tree)
+//           | "church" (outside: steeple, arched window, double doors, steps) | "hall" (church hall: tall windows, long table, urn),
 //   "view": "normal" (default) | "wide" | "close"   wide = zoomed out (bicycles); close = waist-up
 //                                             (people behind a counter). Same view for every option of a task
 //   "people": [{
@@ -63,8 +64,9 @@
 //   OBJECT KIT (kit.js; one drawing each, same look in every story). Props: { "kind": K, "x": n } on the floor, or "on": "counter"|"table".
 //     K = box letter newspaper phone keys (letter, newspaper, phone, keys lie flat on a counter) broom rake shovel fishingrod mower
 //         toolbox cooler wateringcan paintcan brush trashcan grill mailbox ("flag": "up"|"down") hose flowers sandwich soupbowl coffeepot
+//         cellphone (smartphone; lies flat as a prop) register (checkout till, "on": "counter" with x) tv (ball game, on its stand)
 //     "colour": "<name>" on box, toolbox, cooler, wateringcan, paintcan, brush, trashcan, mailbox, soupbowl (tested items only: red/blue/yellow)
-//     people[].holds (Peeps poses reach / walk / stand / sit / bike have a hand): palm-held = box letter newspaper phone flowers sandwich soupbowl coffeepot (reach);
+//     people[].holds (Peeps poses reach / walk / stand / sit / bike have a hand): palm-held = box letter newspaper phone cellphone flowers sandwich soupbowl coffeepot (reach);
 //       hung from the fist = keys toolbox cooler wateringcan paintcan kettlebell dumbbell; gripped poles reaching the floor = broom rake shovel mower fishingrod (walk);
 //       brush: "use" grip.  Used held: people[].peeps: true forces the Open Peeps body for "walk" / "stand" (otherwise those names pick the jointed gym rig);
 //       raw Peeps pose names ("sitting/closed_legs-1", ...) are accepted when "peeps": true.

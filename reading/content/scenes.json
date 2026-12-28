@@ -11779,5 +11779,317 @@
         }
       ]
     }
+  },
+  "st-potluck-1-cover": {
+    "label": "Gloria waves at the door of a house",
+    "cover": true,
+    "scene": {
+      "bg": "yard",
+      "people": [
+        {
+          "who": "gloria",
+          "slot": "middle",
+          "pose": "wave"
+        }
+      ]
+    }
+  },
+  "st-potluck-2-cover": {
+    "label": "Hector holds a plate by a food table in a yard",
+    "cover": true,
+    "scene": {
+      "bg": "yard",
+      "people": [
+        {
+          "who": "hector",
+          "pose": "reach",
+          "holds": "plate",
+          "x": 40
+        }
+      ],
+      "props": [
+        {
+          "kind": "table",
+          "x0": 300,
+          "x1": 580
+        },
+        {
+          "kind": "pie",
+          "x": 440,
+          "on": "table"
+        }
+      ]
+    }
+  },
+  "st-potluck-3-cover": {
+    "label": "Kim holds out a hand to shake in a yard",
+    "cover": true,
+    "scene": {
+      "bg": "yard",
+      "people": [
+        {
+          "who": "kim",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": null
+        }
+      ]
+    }
+  },
+  "st-street-1-cover": {
+    "label": "Hector waves on the street",
+    "cover": true,
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "hector",
+          "slot": "middle",
+          "pose": "wave"
+        }
+      ]
+    }
+  },
+  "st-street-2-cover": {
+    "label": "Kim points the way on the street",
+    "cover": true,
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "kim",
+          "slot": "middle",
+          "pose": "point"
+        }
+      ]
+    }
+  },
+  "st-street-3-cover": {
+    "label": "Leon walks up on the street",
+    "cover": true,
+    "scene": {
+      "bg": "street",
+      "people": [
+        {
+          "who": "leon",
+          "slot": "middle",
+          "pose": "walk"
+        }
+      ]
+    }
+  },
+  "st-friends-1-cover": {
+    "label": "Leon holds a coffee cup in a kitchen",
+    "cover": true,
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "leon",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": "mug"
+        }
+      ]
+    }
+  },
+  "st-friends-2-cover": {
+    "label": "Tony sits on a couch watching the game on TV",
+    "cover": true,
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "sit",
+          "seat": "none",
+          "slot": "left"
+        }
+      ],
+      "props": [
+        {
+          "kind": "couch",
+          "x0": -10,
+          "x1": 390
+        },
+        {
+          "kind": "tv",
+          "x": 508
+        }
+      ]
+    }
+  },
+  "st-friends-3-cover": {
+    "label": "Tony points at a calendar in a kitchen",
+    "cover": true,
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "tony",
+          "pose": "point",
+          "x": 60
+        }
+      ],
+      "props": [
+        {
+          "kind": "calendar",
+          "x": 420,
+          "y": -380,
+          "scale": 1.3
+        }
+      ]
+    }
+  },
+  "st-family-1-cover": {
+    "label": "June waves in a living room",
+    "cover": true,
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "june",
+          "slot": "middle",
+          "pose": "wave"
+        }
+      ]
+    }
+  },
+  "st-family-2-cover": {
+    "label": "Sam holds a phone in a living room",
+    "cover": true,
+    "scene": {
+      "bg": "livingroom",
+      "people": [
+        {
+          "who": "sam",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": "cellphone"
+        }
+      ]
+    }
+  },
+  "st-family-3-cover": {
+    "label": "June holds a bowl of soup in a kitchen",
+    "cover": true,
+    "scene": {
+      "bg": "kitchen",
+      "people": [
+        {
+          "who": "june",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": "soupbowl"
+        }
+      ]
+    }
+  },
+  "st-church-1-cover": {
+    "label": "Bill waves outside a church",
+    "cover": true,
+    "scene": {
+      "bg": "church",
+      "people": [
+        {
+          "who": "bill",
+          "pose": "wave",
+          "slot": "left"
+        }
+      ]
+    }
+  },
+  "st-church-2-cover": {
+    "label": "Gloria holds a coffee cup in a church hall",
+    "cover": true,
+    "scene": {
+      "bg": "hall",
+      "people": [
+        {
+          "who": "gloria",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": "mug"
+        }
+      ]
+    }
+  },
+  "st-church-3-cover": {
+    "label": "Bill carries a coffee pot in a church hall",
+    "cover": true,
+    "scene": {
+      "bg": "hall",
+      "people": [
+        {
+          "who": "bill",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": "coffeepot"
+        }
+      ]
+    }
+  },
+  "st-checkout-1-cover": {
+    "label": "Ruth stands at the store checkout",
+    "cover": true,
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "slot": "middle",
+          "pose": "stand"
+        }
+      ],
+      "props": [
+        {
+          "kind": "counter"
+        },
+        {
+          "kind": "register",
+          "on": "counter",
+          "x": 500
+        }
+      ]
+    }
+  },
+  "st-checkout-2-cover": {
+    "label": "Ruth points from behind the store checkout",
+    "cover": true,
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "ruth",
+          "slot": "middle",
+          "pose": "point"
+        }
+      ],
+      "props": [
+        {
+          "kind": "counter"
+        },
+        {
+          "kind": "register",
+          "on": "counter",
+          "x": 110
+        }
+      ]
+    }
+  },
+  "st-checkout-3-cover": {
+    "label": "Leon holds a newspaper in the store",
+    "cover": true,
+    "scene": {
+      "bg": "store",
+      "people": [
+        {
+          "who": "leon",
+          "slot": "middle",
+          "pose": "reach",
+          "holds": "newspaper"
+        }
+      ]
+    }
   }
 }

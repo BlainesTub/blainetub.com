@@ -381,4 +381,85 @@ export function gym([x0, y0, x1, y1]) {
   return s;
 }
 
-export const BACKGROUNDS = { park, street, kitchen, store, hardware, storefront, yard, house: houseCutaway, doorway, livingroom, basement, gym };
+// Flat shape with straight edges (line() would round the corners of a closed outline).
+const poly = (pts, fill) => `<path d="M${pts.join('L')}Z" fill="${fill}" stroke="${BG.ink}" stroke-width="${W}" stroke-linejoin="round"/>`;
+
+// Outside a small-town church: a plain gabled front with a steeple (small cross), one arched window
+// on the left and arched double doors on the right up wide stone steps, so both show beside a person.
+export function church([x0, y0, x1, y1]) {
+  const w = x1 - x0;
+  let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true }) + halftone(x0, y0, w, 240);
+  const base = -130;
+  // lawn
+  s += rect(x0, -150, w, y1 + 150, BG.grass, { flat: true }) + line([[x0, -150], [x1, -152]], 2);
+  // steeple on the left: tower, pointed spire, small cross
+  const tx = x0 + 24, tw = 104, mx = tx + tw / 2;
+  s += rect(tx, -500, tw, 500 + base, BG.houseB, { flat: true }) + line([[tx, base], [tx, -500]], 3) + line([[tx + tw, base], [tx + tw, -500]], 4);
+  const spire = [[tx - 10, -500], [mx, -604], [tx + tw + 10, -500]];
+  s += poly(spire, BG.roof, 5);
+  s += line([[mx, -604], [mx, -634]], 6, 3.6) + line([[mx - 10, -623], [mx + 10, -623]], 7, 3.6);
+  s += rect(mx - 17, -472, 34, 50, BG.window, { flat: true }) + box(mx - 17, -472, 34, 50, 8);
+  // front of the church with its gable
+  const hx = tx + tw, hw = x1 - 20 - hx, top = -450;
+  const gable = [[hx - 4, top], [hx + hw / 2, -590], [hx + hw + 16, top]];
+  s += rect(hx, top, hw, base - top, BG.houseA, { flat: true }) + fillD('M' + gable.join('L') + 'Z', BG.houseA, { flat: true }) +
+    line([gable[0], gable[1]], 9, 6) + line([gable[1], gable[2]], 25, 6) + line([[hx, top], [hx, base]], 10) + line([[hx + hw, top], [hx + hw, base]], 11) + line([[x0, base], [x1, base]], 12);
+  // an arched opening: straight sides and a half round top
+  const arch = (cx, y, r, bottom) => {
+    const pts = [[cx - r, bottom]];
+    for (let i = 0; i <= 8; i++) pts.push([cx - r * Math.cos(Math.PI * i / 8), y - r * Math.sin(Math.PI * i / 8)]);
+    pts.push([cx + r, bottom]);
+    return pts;
+  };
+  // arched window
+  const wx = hx + 70;
+  s += poly(arch(wx, -350, 48, -220), BG.window) + line([[wx, -398], [wx, -220]], 14, 2.6) + line([[wx - 48, -310], [wx + 48, -310]], 15, 2.6);
+  // double doors
+  const dx = x1 - 140;
+  s += poly(arch(dx, -310, 78, base), BG.door) + line([[dx, -388], [dx, base]], 17) + line([[dx - 78, -310], [dx + 78, -310]], 18, 2.6) +
+    `<circle cx="${dx - 14}" cy="-225" r="5" fill="${BG.ink}"/><circle cx="${dx + 14}" cy="-225" r="5" fill="${BG.ink}"/>`;
+  // wide stone steps and the path
+  for (let i = 0; i < 3; i++) {
+    const sx = dx - 100 - i * 22, sw = 200 + i * 44, y = base + i * 30;
+    s += rect(sx, y, sw, 30, i % 2 ? BG.pathEdge : BG.path, { flat: true }) + box(sx, y, sw, 30, 19 + i);
+  }
+  s += rect(x0, -40, w, y1 + 40, BG.walk, { flat: true }) + line([[x0, -40], [x1, -40]], 24);
+  return s;
+}
+
+// Church hall inside: plain wall, two tall windows, a long table with a cloth along the back,
+// a coffee urn at one end and cups at the other (the ends stay clear of a person in the middle).
+export function hall([x0, y0, x1, y1]) {
+  const w = x1 - x0;
+  let s = rect(x0, y0, w, y1 - y0, BG.wall, { flat: true });
+  for (const [i, wx] of [[0, x0 + 52], [1, x1 - 162]]) {
+    s += rect(wx, -590, 110, 280, BG.window, { flat: true }) + box(wx, -590, 110, 280, i * 4 + 1) +
+      line([[wx + 55, -590], [wx + 55, -310]], i + 9, 2.6) + line([[wx, -497], [wx + 110, -497]], i + 11, 2.6) +
+      line([[wx, -404], [wx + 110, -404]], i + 13, 2.6) + rect(wx - 10, -310, 130, 12, BG.shelf, { flat: true }) + line([[wx - 10, -298], [wx + 120, -298]], i + 15);
+  }
+  s += rect(x0, -90, w, y1 + 90, BG.floor, { flat: true }) + line([[x0, -90], [x1, -90]], 17);
+  // small plain wooden cross, off-centre so a person in the middle leaves it clear
+  const cx = x0 + 204;
+  s += poly([[cx - 8, -530], [cx + 8, -530], [cx + 8, -505], [cx + 28, -505], [cx + 28, -489], [cx + 8, -489], [cx + 8, -430], [cx - 8, -430], [cx - 8, -489], [cx - 28, -489], [cx - 28, -505], [cx - 8, -505]], BG.door);
+  // long table: top and a hanging cloth
+  const tx = x0 + 20, tw = w - 40;
+  s += rect(tx, -200, tw, 130, BG.path, { flat: true }) + box(tx, -200, tw, 130, 18) +
+    rect(tx - 6, -214, tw + 12, 16, BG.counter, { flat: true }) + box(tx - 6, -214, tw + 12, 16, 22);
+  for (let x = tx + 80; x < tx + tw - 30; x += 110) s += line([[x, -196], [x - 4, -76]], x, 2);
+  // coffee urn (right)
+  const ux = x1 - 112;
+  s += rect(ux - 38, -322, 76, 96, BG.shelf, { flat: true }) + box(ux - 38, -322, 76, 96, 26) +
+    rect(ux - 26, -226, 52, 12, BG.roof, { flat: true }) + box(ux - 26, -226, 52, 12, 30) +
+    blob([[ux - 42, -322], [ux - 24, -346], [ux + 24, -346], [ux + 42, -322]], BG.roof, { flat: true }) +
+    line([[ux - 42, -322], [ux - 24, -346], [ux + 24, -346], [ux + 42, -322], [ux - 42, -322]], 34) +
+    line([[ux, -346], [ux, -360]], 35, 6) + line([[ux - 38, -258], [ux - 58, -258], [ux - 58, -244]], 36, 5);
+  // cups (left)
+  for (const [i, cx] of [70, 122, 174].entries()) {
+    const x = x0 + cx;
+    s += rect(x - 16, -248, 32, 34, BG.window, { flat: true }) + box(x - 16, -248, 32, 34, 40 + i * 4) +
+      line([[x + 16, -240], [x + 27, -236], [x + 25, -226], [x + 16, -224]], 52 + i, 2.8);
+  }
+  return s;
+}
+
+export const BACKGROUNDS = { park, street, kitchen, store, hardware, storefront, yard, house: houseCutaway, doorway, livingroom, basement, gym, church, hall };

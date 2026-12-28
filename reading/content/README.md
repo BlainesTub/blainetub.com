@@ -12,6 +12,7 @@ The app and the release check both read these files.
 | `scenes.json` | Drawn scenes from our own library: `id → { label, scene }`. A scene id is used in tasks exactly like a picture id, alone in its option. See `js/scenes/index.js` for the scene description format. |
 | `lookalikes.json` | Pairs of pictures too similar to appear on the same screen. |
 | `stories.json` | Stories: `{ id, title, level, steps, characters?, paragraphs: [[sentence, ...], ...], questions? }`. A sentence with `"task": "choose"` uses the question format below plus `tests`; `"task": "none"` is read-only (`id` + `text` + `step`). Every sentence has a `step` (see below). Optional `"reversible": false` on a picture task whose roles can't be swapped ("made by Carl"): it then doesn't count toward its step. |
+| `smalltalk.json` | Small talk (M3c): `places` and `scripts` (`{ id, place, title, with, lines: [{ id, who, kind, text, plain?, choose?: { wrong: [2] } }] }`). Format and rules: [the spec](../docs/specs/2026-12-27-m3c-small-talk.md). Covers: `scripts/talk_covers.py`. |
 | `assessment.json` | The reading check (see docs/assessment.md): `parts`, unscored `warmups`, and `items` (`pic`: `answer` + 3 `foils` as inline scene descriptions, each foil with its `trap`; `word`: `q`, `answer`, `foils`; `build`: `scene` template with `@slot` placeholders, `slots` of 3 tile options, `answer`; see js/build.js). |
 
 ## A question

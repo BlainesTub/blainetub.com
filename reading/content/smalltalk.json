@@ -1,0 +1,354 @@
+{
+  "note": "Small talk (M3c). Format: docs/specs/2026-12-27-m3c-small-talk.md. level: 1-3 = the story rows (D-328).",
+  "places": [
+    { "id": "potluck", "name": "At a potluck" },
+    { "id": "street", "name": "On the street" },
+    { "id": "friends", "name": "With friends" },
+    { "id": "family", "name": "With family" },
+    { "id": "church", "name": "At church" },
+    { "id": "checkout", "name": "At the store checkout" }
+  ],
+  "scripts": [
+    {
+      "id": "st-potluck-1", "place": "potluck", "level": 1, "title": "Saying hello at the door", "with": "Gloria",
+      "lines": [
+        { "id": "l1", "who": "Gloria", "kind": "open", "text": "Hi, come on in! I'm so glad you could come today." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Thank you for having me. Your house looks very nice.",
+          "choose": { "wrong": ["I can't find my receipt, but I paid with a card.", "I'll see you next week, so have a good night."] } },
+        { "id": "l3", "who": "Gloria", "kind": "ask", "text": "Thank you! How have you been this week?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "I've been doing well, and it's been a quiet week.",
+          "choose": { "wrong": ["It's next to the bank, and it closes at five.", "I'd like a large one, but with no ice."] } },
+        { "id": "l5", "who": "you", "kind": "ask", "text": "How about you? Have you been busy this week?",
+          "choose": { "wrong": ["How much is it, and can I pay with a card?", "Where is the bus stop, and when does it leave?"] } },
+        { "id": "l6", "who": "Gloria", "kind": "answer", "text": "Yes, I cooked all morning, and I'm still not done!" },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "I brought some food. Where should I put it?" },
+        { "id": "l8", "who": "Gloria", "kind": "answer", "text": "You can put it on the table by the tree." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "I'll put it there, and then I'll come back to help you.",
+          "choose": { "wrong": ["I looked there, but I didn't find my keys.", "I called him twice, but he wasn't home."] } },
+        { "id": "l10", "who": "Gloria", "kind": "close", "text": "That's so kind of you! Get a plate first, and enjoy the party." }
+      ]
+    },
+    {
+      "id": "st-potluck-2", "place": "potluck", "level": 2, "title": "At the food table", "with": "Hector",
+      "lines": [
+        { "id": "l1", "who": "Hector", "kind": "open", "text": "Hi there! Did you get some food yet?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "Not yet, but it all looks good.",
+          "choose": { "wrong": ["Yes, I met her when I was at the store.", "No, I stayed home because it was raining."] } },
+        { "id": "l3", "who": "you", "kind": "ask", "text": "Which food should I try?",
+          "choose": { "wrong": ["Which bus goes to the library?", "Who left the car lights on?"] } },
+        { "id": "l4", "who": "Hector", "kind": "answer", "text": "You should try the chili before it's gone. I made it this morning." },
+        { "id": "l5", "who": "you", "kind": "answer", "text": "I'd love to try some, but please give me a small bowl.",
+          "choose": { "wrong": ["I'd love to come, but I have to work that day.", "I looked for it, but the store was already closed."] } },
+        { "id": "l6", "who": "Hector", "kind": "ask", "text": "Here you go. What do you like to do for fun?" },
+        { "id": "l7", "who": "you", "kind": "answer", "text": "I like {hobby} when I have some free time.", "plain": "This and that and this and that." },
+        { "id": "l8", "who": "Hector", "kind": "keep", "text": "Nice! I like to cook when I'm not working." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "This chili is really good, so I want to get some more.",
+          "choose": { "wrong": ["This coat is too big, so I want to take it back.", "The road was closed, so I went back home."] } },
+        { "id": "l10", "who": "Hector", "kind": "close", "text": "Go ahead! There's plenty for everyone." }
+      ]
+    },
+    {
+      "id": "st-potluck-3", "place": "potluck", "level": 3, "title": "Meeting someone new", "with": "Kim",
+      "lines": [
+        { "id": "l1", "who": "Kim", "kind": "open", "text": "Hi, I'm Kim. I don't think that we've met before." },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "My name is {name}, and it's nice to meet you.", "plain": "It's nice to meet you, Kim. I'm glad that you said hello." },
+        { "id": "l3", "who": "Kim", "kind": "ask", "text": "How do you know Gloria?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "She's my friend, and she's the one who invited me.",
+          "choose": { "wrong": ["It's the red house that has a big tree in front.", "He's the man who fixed my car last week."] } },
+        { "id": "l5", "who": "you", "kind": "ask", "text": "What about you? How did the two of you meet?",
+          "choose": { "wrong": ["What about the car? Did they find out what was wrong?", "Excuse me. Is this the bus that goes to the library?"] } },
+        { "id": "l6", "who": "Kim", "kind": "answer", "text": "We work together. She's the person who trained me when I started." },
+        { "id": "l7", "who": "you", "kind": "keep", "text": "It's nice to work with someone who is also a friend.",
+          "choose": { "wrong": ["I'm sorry that the doctor couldn't see you today.", "I think that the bus we need is late again."] } },
+        { "id": "l8", "who": "Kim", "kind": "ask", "text": "That's true! Do you live around here?" },
+        { "id": "l9", "who": "you", "kind": "answer", "text": "I live in {town}. Is that close to where you live?", "plain": "I don't live too far away. Do you live close by?" },
+        { "id": "l10", "who": "Kim", "kind": "close", "text": "Yes, I'm only ten minutes away. I hope I see you again!" }
+      ]
+    },
+    {
+      "id": "st-street-1", "place": "street", "level": 1, "title": "A neighbor says hi", "with": "Hector",
+      "lines": [
+        { "id": "l1", "who": "Hector", "kind": "open", "text": "Good morning! How are you doing today?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "I'm doing well, thank you. How are you doing?",
+          "choose": { "wrong": ["I'll have the soup, and she'll have a salad.", "It was open this morning, but it's closed now."] } },
+        { "id": "l3", "who": "Hector", "kind": "keep", "text": "I'm good, thanks. It's a beautiful day, isn't it?" },
+        { "id": "l4", "who": "you", "kind": "keep", "text": "Yes, it's sunny, and it's not too hot.",
+          "choose": { "wrong": ["No, it's too small, and I don't like the color.", "Yes, I called them, but they didn't answer."] } },
+        { "id": "l5", "who": "you", "kind": "ask", "text": "How is your family doing? Is everyone well?",
+          "choose": { "wrong": ["Where is the checkout? Is there a long line?", "When does the movie start? Is it a long one?"] } },
+        { "id": "l6", "who": "Hector", "kind": "answer", "text": "Everyone is well. My son got a new job last week!" },
+        { "id": "l7", "who": "you", "kind": "keep", "text": "That's great news! He must be very happy about it.",
+          "choose": { "wrong": ["That's too bad! I hope he feels better soon.", "That's my coat! I left it on the chair."] } },
+        { "id": "l8", "who": "Hector", "kind": "ask", "text": "He is! Are you going for a walk?" },
+        { "id": "l9", "who": "you", "kind": "answer", "text": "Yes, I want to get some fresh air before lunch." },
+        { "id": "l10", "who": "Hector", "kind": "close", "text": "Enjoy your walk! I'll see you around." }
+      ]
+    },
+    {
+      "id": "st-street-2", "place": "street", "level": 2, "title": "Someone asks the way", "with": "Kim",
+      "lines": [
+        { "id": "l1", "who": "Kim", "kind": "open", "text": "Excuse me. Can you help me? I think I'm lost." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Sure, I can help you. Where are you trying to go?",
+          "choose": { "wrong": ["Sure, I can eat that. What kind of soup is it?", "Sorry, I can't come. What did the doctor say?"] } },
+        { "id": "l3", "who": "Kim", "kind": "ask", "text": "I'm looking for the post office. Is it near here?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "Yes, walk two blocks, and turn left when you see the bank.",
+          "choose": { "wrong": ["Yes, mix two eggs, and stir when the pan is hot.", "Yes, it rained all day, and we left when it got dark."] } },
+        { "id": "l5", "who": "Kim", "kind": "ask", "text": "Do I turn left before the bank or after it?" },
+        { "id": "l6", "who": "you", "kind": "answer", "text": "Turn left after you pass the bank. The post office is on your right.",
+          "choose": { "wrong": ["Call me after you eat lunch. My phone is in the kitchen.", "Wash it before you wear it. The shirt is in the bag."] } },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "Are you new here, or are you just visiting?",
+          "choose": { "wrong": ["Is this one on sale, or is it the full price?", "Is the soup ready, or do we need to wait?"] } },
+        { "id": "l8", "who": "Kim", "kind": "answer", "text": "I'm new. I moved here last week because I got a job." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "Welcome! It gets easier after you've been here a while." },
+        { "id": "l10", "who": "Kim", "kind": "close", "text": "Thank you so much for your help! Have a good day." }
+      ]
+    },
+    {
+      "id": "st-street-3", "place": "street", "level": 3, "title": "Running into an old friend", "with": "Leon",
+      "lines": [
+        { "id": "l1", "who": "Leon", "kind": "open", "text": "Hey! I haven't seen you in a long time." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Hey, Leon! I can't believe that it's been so long.",
+          "choose": { "wrong": ["Good night, Leon! I hope that you sleep well.", "Excuse me, sir. I think that this seat is mine."] } },
+        { "id": "l3", "who": "Leon", "kind": "ask", "text": "How have you been?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "I've been doing well, thanks. I'm glad that I ran into you.",
+          "choose": { "wrong": ["It's not far from here. It's the second door that you see.", "I'd like to buy a hat. I'll take the one that's on sale."] } },
+        { "id": "l5", "who": "Leon", "kind": "keep", "text": "I'm glad, too! You look great." },
+        { "id": "l6", "who": "you", "kind": "ask", "text": "Thank you! What have you been doing since I last saw you?",
+          "choose": { "wrong": ["Thank you! When does the train that goes downtown leave?", "Thank you! Do you have the shirt that's in the window?"] } },
+        { "id": "l7", "who": "Leon", "kind": "answer", "text": "We got a dog that needs three walks a day!" },
+        { "id": "l8", "who": "you", "kind": "keep", "text": "That sounds like a lot of work, but I bet he's fun.",
+          "choose": { "wrong": ["That sounds like a long flight, but I'm glad that you got home.", "That smells like smoke, but I don't think that it's the stove."] } },
+        { "id": "l9", "who": "Leon", "kind": "close", "text": "He is! You should come over and meet him." },
+        { "id": "l10", "who": "you", "kind": "close", "text": "I'd love to. Call me if you're free this weekend." }
+      ]
+    },
+    {
+      "id": "st-friends-1", "place": "friends", "level": 1, "title": "Coffee and catching up", "with": "Leon",
+      "lines": [
+        { "id": "l1", "who": "Leon", "kind": "open", "text": "Hey, come in and sit down. Do you want some coffee?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "Yes, please. I'd like a cup with a little milk.",
+          "choose": { "wrong": ["Yes, please. I'd like two tickets for the early show.", "No, thank you. I already called the bank this morning."] } },
+        { "id": "l3", "who": "Leon", "kind": "ask", "text": "Here you go. So, what's new with you?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "Not much is new, but I've had a good week. How about you?",
+          "choose": { "wrong": ["It's not very far, but you should take the bus. Is that okay?", "I don't like this one, but I like the one by the window."] } },
+        { "id": "l5", "who": "Leon", "kind": "answer", "text": "I'm planning a trip, and I'm leaving next month." },
+        { "id": "l6", "who": "you", "kind": "ask", "text": "That sounds exciting! Where are you going, and for how long?",
+          "choose": { "wrong": ["That sounds terrible! Did you call someone, and did they fix it?", "That smells delicious! What did you put in it, and is it hot?"] } },
+        { "id": "l7", "who": "Leon", "kind": "answer", "text": "I'm going to the beach with my brother for five days." },
+        { "id": "l8", "who": "you", "kind": "keep", "text": "The beach is a great place to rest. I hope the weather is good.",
+          "choose": { "wrong": ["The shirt is a great color. I hope it still fits me.", "The meeting is on Monday morning. I hope I'm not late."] } },
+        { "id": "l9", "who": "Leon", "kind": "close", "text": "Me too! I'll bring you something from the trip." },
+        { "id": "l10", "who": "you", "kind": "close", "text": "That's very nice of you, and thank you for the coffee." }
+      ]
+    },
+    {
+      "id": "st-friends-2", "place": "friends", "level": 2, "title": "Watching the game", "with": "Tony",
+      "lines": [
+        { "id": "l1", "who": "Tony", "kind": "open", "text": "Come in and sit down! The game started five minutes ago." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Thanks! I came as soon as I could. Did I miss anything?",
+          "choose": { "wrong": ["Good night! I'll call you when I get home.", "Thanks, but I can't buy it because it costs too much."] } },
+        { "id": "l3", "who": "Tony", "kind": "ask", "text": "You didn't miss much. Which team do you root for?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "I root for {team}, but I like any good game.", "plain": "I don't have a favorite team, but I like a good game." },
+        { "id": "l5", "who": "Tony", "kind": "ask", "text": "Do you want something to drink while we watch?" },
+        { "id": "l6", "who": "you", "kind": "answer", "text": "No, thank you. I had some water before I came here.",
+          "choose": { "wrong": ["No, thank you. I paid the bill before I left the store.", "Yes, please. I need a stamp because I have to mail this."] } },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "Who is winning? I couldn't see the score when I sat down.",
+          "choose": { "wrong": ["Who is calling? I couldn't hear the phone when I was outside.", "Who is driving? I can't read the map when it's dark."] } },
+        { "id": "l8", "who": "Tony", "kind": "answer", "text": "Nobody is winning yet. It's zero to zero." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "It's still early, so a lot can happen before it ends.",
+          "choose": { "wrong": ["It's already late, so the bank will close before I get there.", "It's very heavy, so I'll need help when I move it."] } },
+        { "id": "l10", "who": "Tony", "kind": "close", "text": "That's true. I'm glad you're here to watch it with me!" }
+      ]
+    },
+    {
+      "id": "st-friends-3", "place": "friends", "level": 3, "title": "Making a plan", "with": "Tony",
+      "lines": [
+        { "id": "l1", "who": "Tony", "kind": "ask", "text": "Hey, are you free on Saturday?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "Yes, I'm free. Is there something that you want to do?",
+          "choose": { "wrong": ["Yes, it's broken. Is there someone who can fix it?", "Yes, he's tall. Is he the one who plays basketball?"] } },
+        { "id": "l3", "who": "Tony", "kind": "ask", "text": "I want to try the new restaurant that opened downtown." },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "That's a good idea. I heard that the food there is great.",
+          "choose": { "wrong": ["That's a bad cough. I hope that you feel better soon.", "That's a heavy box. I think that we need some help."] } },
+        { "id": "l5", "who": "you", "kind": "ask", "text": "What time should we go if we want to get a good table?",
+          "choose": { "wrong": ["What should I wash first if the sink is full?", "Who should I call if the water is still off?"] } },
+        { "id": "l6", "who": "Tony", "kind": "answer", "text": "We should get there by noon, before it gets busy." },
+        { "id": "l7", "who": "you", "kind": "keep", "text": "Noon is good for me. Is it a place that we can walk to?",
+          "choose": { "wrong": ["Noon is when he called. He said that he was sick.", "Nobody told me that. I thought that the store was open."] } },
+        { "id": "l8", "who": "Tony", "kind": "keep", "text": "It's too far to walk, but I can pick you up." },
+        { "id": "l9", "who": "you", "kind": "close", "text": "That would help me a lot. I'll be ready when you get here." },
+        { "id": "l10", "who": "Tony", "kind": "close", "text": "Great! I'll call you if anything changes." }
+      ]
+    },
+    {
+      "id": "st-family-1", "place": "family", "level": 1, "title": "A visit at home", "with": "June",
+      "lines": [
+        { "id": "l1", "who": "June", "kind": "open", "text": "Hi! Is this a good time for a visit?" },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Yes, it's a great time. Come in and sit down.",
+          "choose": { "wrong": ["Yes, it's a great price. I'll take two of them.", "No, it's the wrong size. I need a bigger one."] } },
+        { "id": "l3", "who": "June", "kind": "ask", "text": "Thank you. How are you doing today?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "I'm doing fine, and I'm happy to see you.",
+          "choose": { "wrong": ["It's on the shelf, and the door is open.", "We went by bus, and it took an hour."] } },
+        { "id": "l5", "who": "June", "kind": "keep", "text": "I'm happy to see you, too! I brought some food for us." },
+        { "id": "l6", "who": "you", "kind": "keep", "text": "Thank you! It smells great, and I'm getting hungry.",
+          "choose": { "wrong": ["Thank you! It fits great, and I like the color.", "I'm sorry! It was an accident, and I'll fix it."] } },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "How is Sam doing? I haven't talked to him this week.",
+          "choose": { "wrong": ["How much is the bread? I don't see a price on it.", "How far is the airport? My flight leaves at noon."] } },
+        { "id": "l8", "who": "June", "kind": "answer", "text": "He's doing well. He's learning to drive, and he loves it!" },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "That's a big step for him! Please tell him I said hello." },
+        { "id": "l10", "who": "June", "kind": "close", "text": "I'll tell him tonight. Now let's eat while the food is hot." }
+      ]
+    },
+    {
+      "id": "st-family-2", "place": "family", "level": 2, "title": "On the phone", "with": "Sam",
+      "lines": [
+        { "id": "l1", "who": "Sam", "kind": "open", "text": "Hi, it's Sam. Are you busy right now?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "No, I'm not busy. I was just resting when you called.",
+          "choose": { "wrong": ["No, it's not ready. I was cooking when the power went out.", "Yes, it's the right house. I saw the number when I walked by."] } },
+        { "id": "l3", "who": "Sam", "kind": "keep", "text": "I have good news! I passed my driving test today." },
+        { "id": "l4", "who": "you", "kind": "keep", "text": "That's wonderful, Sam! You passed because you worked hard.",
+          "choose": { "wrong": ["That's too bad, Sam! You can try again when you're ready.", "That's strange, Sam! It was on the table when I left."] } },
+        { "id": "l5", "who": "you", "kind": "ask", "text": "Were you nervous before the test started?",
+          "choose": { "wrong": ["Were you cold before the heat came on?", "Was the store busy before the storm came?"] } },
+        { "id": "l6", "who": "Sam", "kind": "answer", "text": "Yes, but I felt better after I parked the car." },
+        { "id": "l7", "who": "Sam", "kind": "ask", "text": "Do you want to go for a drive on Sunday?" },
+        { "id": "l8", "who": "you", "kind": "answer", "text": "I'd love to go. Can we leave after I eat lunch?",
+          "choose": { "wrong": ["I'd love some. Can I have it after it cools down?", "I already ate it. I was hungry when I got home."] } },
+        { "id": "l9", "who": "Sam", "kind": "keep", "text": "Sure! I'll come to your house at one o'clock." },
+        { "id": "l10", "who": "you", "kind": "close", "text": "Great, I'll be ready when you get here. Drive safely!" }
+      ]
+    },
+    {
+      "id": "st-family-3", "place": "family", "level": 3, "title": "At dinner", "with": "June",
+      "lines": [
+        { "id": "l1", "who": "June", "kind": "open", "text": "Dinner is ready! Come and sit down." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Thank you for cooking. I hope that you made a lot!",
+          "choose": { "wrong": ["Thank you for calling. I hope that you find your dog.", "Thank you for waiting. I know that the line was long."] } },
+        { "id": "l3", "who": "June", "kind": "ask", "text": "I did! Do you want some salad before the chicken?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "Yes, please. You know that I love your salad.",
+          "choose": { "wrong": ["Yes, please. I'd like a ticket if there are any left.", "No, thank you. I'll walk home if the bus is late."] } },
+        { "id": "l5", "who": "you", "kind": "ask", "text": "Sam, could you pass me the salt that's next to you?",
+          "choose": { "wrong": ["Sam, could you show me the shoes that are on sale?", "Sam, could you drive the man who missed the bus?"] } },
+        { "id": "l6", "who": "Sam", "kind": "answer", "text": "Sure, here it is." },
+        { "id": "l7", "who": "June", "kind": "ask", "text": "So, what was the best part of your day?" },
+        { "id": "l8", "who": "you", "kind": "answer", "text": "The best part is that I get to eat dinner with you.",
+          "choose": { "wrong": ["The best way is the road that goes by the lake.", "The best seat is the one that's in the front row."] } },
+        { "id": "l9", "who": "June", "kind": "keep", "text": "That's so sweet! It's the best part of my day, too." },
+        { "id": "l10", "who": "you", "kind": "close", "text": "I think that this is the best chicken you've ever made!" }
+      ]
+    },
+    {
+      "id": "st-church-1", "place": "church", "level": 1, "title": "Hello on the steps", "with": "Bill",
+      "lines": [
+        { "id": "l1", "who": "Bill", "kind": "open", "text": "Good morning! It's good to see you here today." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Good morning, Bill. It's good to see you, too.",
+          "choose": { "wrong": ["Good night, Bill. I'll see you in the morning.", "Good luck, Bill. I hope you get the job."] } },
+        { "id": "l3", "who": "Bill", "kind": "ask", "text": "How was your week?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "It was a good week, but it went by fast. How was yours?",
+          "choose": { "wrong": ["It was a good price, but I didn't buy it. Did you?", "It was on the table, but now it's gone. Did you move it?"] } },
+        { "id": "l5", "who": "Bill", "kind": "answer", "text": "My week was good, too. I worked in my yard." },
+        { "id": "l6", "who": "you", "kind": "keep", "text": "That sounds like hard work, but I bet it looks great.",
+          "choose": { "wrong": ["That sounds like the phone, but I can't find it.", "That looks like my coat, but mine is a little longer."] } },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "Are there a lot of people here today? Can we find a seat?",
+          "choose": { "wrong": ["Are there any eggs left? Can I get a dozen?", "Is there a bus today? Can we still catch it?"] } },
+        { "id": "l8", "who": "Bill", "kind": "answer", "text": "Yes, it's full, but I saw two seats in the back." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "Good, let's sit there. We should go in now." },
+        { "id": "l10", "who": "Bill", "kind": "close", "text": "Follow me! It starts in five minutes." }
+      ]
+    },
+    {
+      "id": "st-church-2", "place": "church", "level": 2, "title": "Coffee after the service", "with": "Gloria",
+      "lines": [
+        { "id": "l1", "who": "Gloria", "kind": "open", "text": "Hi! Would you like some coffee while it's hot?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "Yes, please. I'd like a cup before it's all gone.",
+          "choose": { "wrong": ["Yes, please. I'd like a ticket before the bus leaves.", "No, thank you. I washed the car before it rained."] } },
+        { "id": "l3", "who": "Gloria", "kind": "ask", "text": "Here you go. What did you think of the service?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "I liked it, and I felt calm when the music started.",
+          "choose": { "wrong": ["I paid for it, but I lost the bag when I got home.", "I fixed it, but it broke again when I used it."] } },
+        { "id": "l5", "who": "Gloria", "kind": "keep", "text": "I love the music, too. I even sing when I'm at home!" },
+        { "id": "l6", "who": "you", "kind": "ask", "text": "I'd like to hear you sing. Do you sing with the choir?",
+          "choose": { "wrong": ["I'd like to see the menu. Do you have soup today?", "I'd like to mail this. Do you have a stamp?"] } },
+        { "id": "l7", "who": "Gloria", "kind": "answer", "text": "Not yet, but I want to join when I have more time." },
+        { "id": "l8", "who": "you", "kind": "keep", "text": "You should do it! They'll be happy when you join.",
+          "choose": { "wrong": ["You should return it! They'll help you when you go back.", "You should call him! He'll answer when he's done with work."] } },
+        { "id": "l9", "who": "Gloria", "kind": "close", "text": "Thank you, that's nice to hear. I have to go before my ride leaves." },
+        { "id": "l10", "who": "you", "kind": "close", "text": "It was nice to talk to you. I'll see you next week." }
+      ]
+    },
+    {
+      "id": "st-church-3", "place": "church", "level": 3, "title": "Helping out", "with": "Bill",
+      "lines": [
+        { "id": "l1", "who": "Bill", "kind": "open", "text": "Hi! Could you help me get the tables ready?" },
+        { "id": "l2", "who": "you", "kind": "open", "text": "Of course! I can help if you tell me what to do.",
+          "choose": { "wrong": ["Of course not! I'd remember if I had met him.", "I'm sorry! I'd pay for it if I had my wallet."] } },
+        { "id": "l3", "who": "Bill", "kind": "keep", "text": "Thank you. We need a cup for every person who is coming." },
+        { "id": "l4", "who": "you", "kind": "ask", "text": "Okay. Where are the cups that we used last time?",
+          "choose": { "wrong": ["Okay. Where are the people who live next door?", "Okay. Where is the key that opens your car?"] } },
+        { "id": "l5", "who": "Bill", "kind": "answer", "text": "They're in the box that is under the window." },
+        { "id": "l6", "who": "you", "kind": "keep", "text": "I found them. I'll put one cup at every seat." },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "Is there anything else that I can do when I finish?",
+          "choose": { "wrong": ["Is there a doctor who can see me today?", "Is there a train that goes there at night?"] } },
+        { "id": "l8", "who": "Bill", "kind": "answer", "text": "You could fill the coffee pot if you have time." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "Sure, I have time. I'm glad that I could help today.",
+          "choose": { "wrong": ["Sure, I have change. I think that it's two dollars.", "Sorry, I was asleep. I didn't know that you called."] } },
+        { "id": "l10", "who": "Bill", "kind": "close", "text": "Thank you! It's easier when we have people who help." }
+      ]
+    },
+    {
+      "id": "st-checkout-1", "place": "checkout", "level": 1, "title": "Paying at the counter", "with": "Ruth",
+      "lines": [
+        { "id": "l1", "who": "Ruth", "kind": "open", "text": "Hi, how are you today?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "I'm doing well, thank you. How is your day going?",
+          "choose": { "wrong": ["I was there on Monday, but nobody was home.", "It's a very good book, but it's too long."] } },
+        { "id": "l3", "who": "Ruth", "kind": "ask", "text": "It's going well, thanks. Did you find everything you need?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "Yes, I found everything, and I'm ready to pay.",
+          "choose": { "wrong": ["Yes, I met everyone, and they were very kind.", "No, I stayed at home, and I went to bed early."] } },
+        { "id": "l5", "who": "Ruth", "kind": "answer", "text": "Great. Your total is twelve dollars and fifty cents." },
+        { "id": "l6", "who": "you", "kind": "ask", "text": "Can I pay with a card, or do you only take cash?",
+          "choose": { "wrong": ["Can I sit by the window, or is that seat taken?", "Can I walk there, or do I need to drive?"] } },
+        { "id": "l7", "who": "Ruth", "kind": "ask", "text": "You can use a card. Do you need a bag today?" },
+        { "id": "l8", "who": "you", "kind": "answer", "text": "No, thank you. I only have a few things, so I can carry them.",
+          "choose": { "wrong": ["No, thank you. I already ate, so I'm not very hungry.", "Yes, please. My feet hurt, so I want to sit down."] } },
+        { "id": "l9", "who": "Ruth", "kind": "close", "text": "Okay, here is your receipt. Have a nice day!" },
+        { "id": "l10", "who": "you", "kind": "close", "text": "Thank you for your help. I hope you have a nice day, too." }
+      ]
+    },
+    {
+      "id": "st-checkout-2", "place": "checkout", "level": 2, "title": "Did you find everything?", "with": "Ruth",
+      "lines": [
+        { "id": "l1", "who": "Ruth", "kind": "ask", "text": "Hi! Did you find everything you were looking for?" },
+        { "id": "l2", "who": "you", "kind": "answer", "text": "Almost, but the bread was gone when I looked for it.",
+          "choose": { "wrong": ["Almost, but I fell asleep before the movie ended.", "Yes, and I felt better after I took a nap."] } },
+        { "id": "l3", "who": "Ruth", "kind": "ask", "text": "Let me ask. Tony, did we get more bread this morning?" },
+        { "id": "l4", "who": "Tony", "kind": "answer", "text": "Yes, here you go. It just came in, so it's very fresh." },
+        { "id": "l5", "who": "you", "kind": "keep", "text": "Thank you, Tony! I'm glad you found some before I left.",
+          "choose": { "wrong": ["I'm sorry, Tony! I'll clean it up before I leave.", "Good night, Tony! Call me when you get home."] } },
+        { "id": "l6", "who": "Ruth", "kind": "ask", "text": "Is there anything else I can get for you?" },
+        { "id": "l7", "who": "you", "kind": "answer", "text": "No, that's everything I need today. How much do I owe you?",
+          "choose": { "wrong": ["No, that's my neighbor. He moved in after we did.", "Yes, that's my car. I parked it when I came in."] } },
+        { "id": "l8", "who": "Ruth", "kind": "answer", "text": "It's eight dollars. You can put your card in when you're ready." },
+        { "id": "l9", "who": "you", "kind": "ask", "text": "Okay, I put it in. Should I wait until it beeps?",
+          "choose": { "wrong": ["Okay, I read it. Should I wait until the doctor calls?", "Okay, I washed it. Should I wait until it's dry?"] } },
+        { "id": "l10", "who": "Ruth", "kind": "close", "text": "Yes, and now you're all done. Have a nice day!" }
+      ]
+    },
+    {
+      "id": "st-checkout-3", "place": "checkout", "level": 3, "title": "Waiting in line", "with": "Leon",
+      "lines": [
+        { "id": "l1", "who": "Leon", "kind": "open", "text": "Hey! This is the longest line that I've seen all week." },
+        { "id": "l2", "who": "you", "kind": "open", "text": "I know! I thought that it would be quiet at this time of day.",
+          "choose": { "wrong": ["I know! I heard that he moved to a bigger house.", "I know! I think that the baby looks like her mother."] } },
+        { "id": "l3", "who": "Leon", "kind": "ask", "text": "How have you been doing?" },
+        { "id": "l4", "who": "you", "kind": "answer", "text": "I've been doing well. I came back for a few things that I forgot.",
+          "choose": { "wrong": ["I've been there twice. It's the lake that is north of here.", "I've never met him. I think that he's the one with the red hat."] } },
+        { "id": "l5", "who": "Leon", "kind": "keep", "text": "Same here! I forgot the milk, so I had to come back." },
+        { "id": "l6", "who": "you", "kind": "keep", "text": "I do that, too, if I don't write a list.",
+          "choose": { "wrong": ["I'd buy it, too, if they had it in blue.", "I can see it, too, if I stand by the window."] } },
+        { "id": "l7", "who": "you", "kind": "ask", "text": "Do you have any plans this weekend?",
+          "choose": { "wrong": ["Do you have any shoes in this size?", "Do you have a table for four people?"] } },
+        { "id": "l8", "who": "Leon", "kind": "answer", "text": "Yes, we're having dinner with some friends who just moved here." },
+        { "id": "l9", "who": "you", "kind": "keep", "text": "That sounds like fun. I hope that you have a great time." },
+        { "id": "l10", "who": "Leon", "kind": "close", "text": "Thank you! Oh, you're next. I'll see you around." }
+      ]
+    }
+  ]
+}

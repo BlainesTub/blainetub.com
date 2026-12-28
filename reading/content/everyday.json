@@ -1,8 +1,15 @@
 {
-  "note": "Everyday reading (M3a, D-275): E1 signs and labels, E2 short lists. Each document: id, title, band (E1|E2), kind (sign|label|list|card), look { plate, ink } (optional colours, ink on plate >= 7:1), lines [{ text, right?, head?, size? (xl|lg), say? }], questions (same shape as story questions; source = line indexes from 0; num: true when the answer needs a number, a time or a price; lure = the wrong option that also appears in the text). Levels: Q1 find (copied answer), Q2 check (yes/no, one word swapped; tagged changed), Q3 reworded or decide (You have $5...). Invented names, places and prices; no medicine, no brands. Written by the aphasia expert (M3a T6, 2026-12-27); e1-closed and e2-lunch were the lead dev's samples, kept and revised.",
+  "note": "Everyday reading (M3a, D-275): E1 signs and labels, E2 short lists. Each document: id, title, band (E1|E2), kind (sign|label|list|card), look { plate, ink } (optional colours, ink on plate >= 7:1; chip = the colour of its chip on Home, white text on it), category (an id from categories: the tile on Home it sits in; the order of the documents here is the order inside a category), lines [{ text, right?, head?, size? (xl|lg), say? }], questions (same shape as story questions; source = line indexes from 0; num: true when the answer needs a number, a time or a price; lure = the wrong option that also appears in the text). Levels: Q1 find (copied answer), Q2 check (yes/no, one word swapped; tagged changed), Q3 reworded or decide (You have $5...). Invented names, places and prices; no medicine, no brands. Written by the aphasia expert (M3a T6, 2026-12-27); e1-closed and e2-lunch were the lead dev's samples, kept and revised.",
+  "categories": [
+    { "id": "doors", "name": "Signs on doors", "unit": "sign" },
+    { "id": "outside", "name": "Signs outside", "unit": "sign" },
+    { "id": "labels", "name": "Labels", "unit": "label" },
+    { "id": "lists", "name": "Lists", "unit": "list" },
+    { "id": "cards", "name": "Cards and notes", "unit": "card" }
+  ],
   "documents": [
     {
-      "id": "e1-closed", "title": "The shop door", "band": "E1", "kind": "sign",
+      "id": "e1-closed", "title": "The shop door", "category": "doors", "band": "E1", "kind": "sign",
       "look": { "plate": "#1F4E79", "ink": "#FFFFFF" },
       "lines": [ { "text": "CLOSED", "size": "xl" }, { "text": "Back at 2:00", "say": "Back at two o'clock" } ],
       "questions": [
@@ -11,7 +18,7 @@
       ]
     },
     {
-      "id": "e1-wet-paint", "title": "The new bench", "band": "E1", "kind": "sign",
+      "id": "e1-wet-paint", "title": "The new bench", "category": "outside", "band": "E1", "kind": "sign",
       "look": { "plate": "#F2C94C", "ink": "#1A1A1A" },
       "lines": [ { "text": "WET PAINT", "size": "xl" }, { "text": "Do not touch" } ],
       "questions": [
@@ -20,8 +27,8 @@
       ]
     },
     {
-      "id": "e1-push", "title": "The library door", "band": "E1", "kind": "sign",
-      "look": { "plate": "#FFFFFF", "ink": "#1A1A1A" },
+      "id": "e1-push", "title": "The library door", "category": "doors", "band": "E1", "kind": "sign",
+      "look": { "plate": "#2F5D62", "ink": "#FFFFFF" },
       "lines": [ { "text": "PUSH", "size": "xl" }, { "text": "to open" } ],
       "questions": [
         { "id": "e1-push-q1", "text": "What do you do to open this door?", "type": "word", "options": ["push", "pull", "knock"], "answer": "push", "kind": "literal", "level": "Q1", "source": [0, 1], "hops": 1 },
@@ -29,7 +36,16 @@
       ]
     },
     {
-      "id": "e1-hours", "title": "The hardware store", "band": "E1", "kind": "sign",
+      "id": "e1-out-of-order", "title": "The elevator", "category": "doors", "band": "E1", "kind": "sign",
+      "look": { "plate": "#8B2E2E", "ink": "#FFFFFF" },
+      "lines": [ { "text": "OUT OF ORDER", "size": "xl" }, { "text": "Please use the stairs" } ],
+      "questions": [
+        { "id": "e1-out-of-order-q1", "text": "What should you use?", "type": "word", "options": ["the stairs", "the door", "the elevator"], "answer": "the stairs", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 },
+        { "id": "e1-out-of-order-q2", "text": "Does the elevator work today?", "type": "yesno", "answer": "no", "kind": "inference", "level": "Q3", "source": [0], "hops": 1 }
+      ]
+    },
+    {
+      "id": "e1-hours", "title": "The hardware store", "category": "doors", "band": "E1", "kind": "sign",
       "look": { "plate": "#1E5631", "ink": "#FFFFFF" },
       "lines": [
         { "text": "OPEN", "size": "xl" },
@@ -43,8 +59,8 @@
       ]
     },
     {
-      "id": "e1-no-parking", "title": "On Elm Street", "band": "E1", "kind": "sign",
-      "look": { "plate": "#FFFFFF", "ink": "#1A1A1A" },
+      "id": "e1-no-parking", "title": "On Elm Street", "category": "outside", "band": "E1", "kind": "sign",
+      "look": { "plate": "#8B2E2E", "ink": "#FFFFFF" },
       "lines": [ { "text": "NO PARKING", "size": "xl" }, { "text": "8 AM to 6 PM", "say": "eight A M to six P M" } ],
       "questions": [
         { "id": "e1-no-parking-q1", "text": "When does No Parking end?", "type": "word", "options": ["at 6 PM", "at 8 AM", "at noon"], "answer": "at 6 PM", "kind": "literal", "level": "Q1", "source": [1], "num": true, "lure": "at 8 AM", "hops": 1 },
@@ -53,8 +69,8 @@
       ]
     },
     {
-      "id": "e1-yard-sale", "title": "A sign on a pole", "band": "E1", "kind": "sign",
-      "look": { "plate": "#F5EFD9", "ink": "#1A1A1A" },
+      "id": "e1-yard-sale", "title": "A sign on a pole", "category": "outside", "band": "E1", "kind": "sign",
+      "look": { "plate": "#5B3A8C", "ink": "#FFFFFF" },
       "lines": [
         { "text": "YARD SALE", "size": "xl" },
         { "text": "Saturday" },
@@ -67,7 +83,8 @@
       ]
     },
     {
-      "id": "e1-jam", "title": "A jar in the kitchen", "band": "E1", "kind": "label",
+      "id": "e1-jam", "title": "A jar in the kitchen", "category": "labels", "band": "E1", "kind": "label",
+      "look": { "chip": "#7F4526" },
       "lines": [
         { "text": "Strawberry Jam", "size": "lg" },
         { "text": "Made by Amy" },
@@ -80,7 +97,8 @@
       ]
     },
     {
-      "id": "e1-paint-can", "title": "A can in the garage", "band": "E1", "kind": "label",
+      "id": "e1-paint-can", "title": "A can in the garage", "category": "labels", "band": "E1", "kind": "label",
+      "look": { "chip": "#4A5560" },
       "lines": [
         { "text": "PAINT", "head": true },
         { "text": "Sky Blue", "size": "lg" },
@@ -93,7 +111,8 @@
       ]
     },
     {
-      "id": "e1-mailbox", "title": "A mailbox", "band": "E1", "kind": "label",
+      "id": "e1-mailbox", "title": "A mailbox", "category": "labels", "band": "E1", "kind": "label",
+      "look": { "chip": "#2F3338" },
       "lines": [ { "text": "WALT", "size": "lg" }, { "text": "8 Oak Street", "say": "eight Oak Street" } ],
       "questions": [
         { "id": "e1-mailbox-q1", "text": "Whose mailbox is this?", "type": "word", "options": ["Walt", "Carl", "Joe"], "answer": "Walt", "kind": "literal", "level": "Q1", "source": [0], "hops": 1 },
@@ -102,16 +121,7 @@
       ]
     },
     {
-      "id": "e1-out-of-order", "title": "The elevator", "band": "E1", "kind": "sign",
-      "look": { "plate": "#FFFFFF", "ink": "#1A1A1A" },
-      "lines": [ { "text": "OUT OF ORDER", "size": "xl" }, { "text": "Please use the stairs" } ],
-      "questions": [
-        { "id": "e1-out-of-order-q1", "text": "What should you use?", "type": "word", "options": ["the stairs", "the door", "the elevator"], "answer": "the stairs", "kind": "literal", "level": "Q1", "source": [1], "hops": 1 },
-        { "id": "e1-out-of-order-q2", "text": "Does the elevator work today?", "type": "yesno", "answer": "no", "kind": "inference", "level": "Q3", "source": [0], "hops": 1 }
-      ]
-    },
-    {
-      "id": "e2-lunch", "title": "The lunch menu", "band": "E2", "kind": "list",
+      "id": "e2-lunch", "title": "The lunch menu", "category": "lists", "band": "E2", "kind": "list",
       "lines": [
         { "text": "LUNCH", "head": true },
         { "text": "Soup of the day", "right": "$4" },
@@ -128,7 +138,7 @@
       ]
     },
     {
-      "id": "e2-shopping", "title": "Carl's shopping list", "band": "E2", "kind": "list",
+      "id": "e2-shopping", "title": "Carl's shopping list", "category": "lists", "band": "E2", "kind": "list",
       "lines": [
         { "text": "SHOPPING", "head": true },
         { "text": "Milk" },
@@ -144,7 +154,7 @@
       ]
     },
     {
-      "id": "e2-tv", "title": "TV tonight", "band": "E2", "kind": "list",
+      "id": "e2-tv", "title": "TV tonight", "category": "lists", "band": "E2", "kind": "list",
       "lines": [
         { "text": "TONIGHT ON CHANNEL 5", "head": true, "say": "Tonight on channel five" },
         { "text": "News", "right": "6:00", "say": "News, six o'clock" },
@@ -161,7 +171,7 @@
       ]
     },
     {
-      "id": "e2-garage-card", "title": "A card from the garage", "band": "E2", "kind": "card",
+      "id": "e2-garage-card", "title": "A card from the garage", "category": "cards", "band": "E2", "kind": "card",
       "lines": [
         { "text": "DENISE'S GARAGE", "head": true },
         { "text": "Oil change for Carl" },
@@ -176,7 +186,7 @@
       ]
     },
     {
-      "id": "e2-jobs", "title": "Walt's Saturday list", "band": "E2", "kind": "list",
+      "id": "e2-jobs", "title": "Walt's Saturday list", "category": "lists", "band": "E2", "kind": "list",
       "lines": [
         { "text": "SATURDAY", "head": true },
         { "text": "Mow the lawn" },
@@ -192,7 +202,7 @@
       ]
     },
     {
-      "id": "e2-cookout", "title": "A card from Carl", "band": "E2", "kind": "card",
+      "id": "e2-cookout", "title": "A card from Carl", "category": "cards", "band": "E2", "kind": "card",
       "lines": [
         { "text": "COOKOUT", "head": true },
         { "text": "Sunday, June 8", "say": "Sunday, June eighth" },
@@ -208,7 +218,7 @@
       ]
     },
     {
-      "id": "e2-hardware-sale", "title": "The hardware store sale", "band": "E2", "kind": "list",
+      "id": "e2-hardware-sale", "title": "The hardware store sale", "category": "lists", "band": "E2", "kind": "list",
       "lines": [
         { "text": "SALE THIS WEEK", "head": true },
         { "text": "Hammer", "right": "$12" },
@@ -224,7 +234,7 @@
       ]
     },
     {
-      "id": "e2-pancakes", "title": "Pancakes for two", "band": "E2", "kind": "card",
+      "id": "e2-pancakes", "title": "Pancakes for two", "category": "cards", "band": "E2", "kind": "card",
       "lines": [
         { "text": "PANCAKES", "head": true },
         { "text": "1 cup of flour", "say": "one cup of flour" },

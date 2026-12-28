@@ -40,7 +40,7 @@ export function insights(all = loadStats()) {
   const { sentences, questions } = contentIndex();
   // Steps 1-10, plus any higher step the stories use (the story grid reaches 11-13).
   const TOP = Math.max(10, ...STORIES.flatMap(st => st.sentences.map(s => s.step || 0)));
-  const answers = all.filter(r => !r.event && !r.practice);
+  const answers = all.filter(r => !r.event && !r.practice && !r.smalltalk);   // small talk has its own row
   const events = all.filter(r => r.event);
 
   // Reading steps: picture tasks (the sentence's step) and Q1/Q2 questions (hardest source step).

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Small Talk Review</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { font-size: 1rem; }
+    .review { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.5rem 7rem; display: block; }
+    .review h1 { font-size: 1.8rem; margin: 0 0 .25rem; } .review h2 { margin: 2rem 0 .6rem; font-size: 1.4rem; scroll-margin-top: 4rem; }
+    .toc { display: flex; flex-wrap: wrap; gap: .4rem 1rem; position: sticky; top: 0; z-index: 2; background: var(--paper); padding: .7rem 0; border-bottom: 1px solid var(--divider); }
+    .review a { color: var(--primary); font-weight: 600; }
+    .chat { background: var(--card); border: 2px solid var(--divider); border-radius: 18px; padding: 1rem 1.3rem 1.3rem; margin: 0 0 1.2rem; display: grid; grid-template-columns: 130px 1fr; gap: 0 1.4rem; align-items: start; }
+    .chat .cover svg { width: 100%; height: auto; display: block; } .chat .cover { border-radius: 10px; overflow: hidden; }
+    .chat h3 { margin: 0 0 .6rem; font-size: 1.2rem; display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: baseline; } .chat h3 a { font-size: .95rem; }
+    .row { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 .5rem; } .row.you { align-items: flex-end; }
+    .who { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 0 .6rem .1rem; }
+    .say { font-size: 1.15rem; line-height: 1.35; padding: .4rem .9rem; border-radius: 16px; background: #F1EEE7; border: 2px solid transparent; cursor: text; max-width: 85%; }
+    .you .say { background: #E3EEEC; } .say:hover { border-color: var(--divider); } .say:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .or { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: .3rem .5rem; margin-top: .3rem; color: var(--muted); font-size: .9rem; }
+    .or .say { font-size: 1.05rem; } .or .bad { background: none; border: 2px dashed var(--divider); font-size: 1rem; color: var(--muted); }
+    .say.changed { background: var(--band); border-color: #E9CF8E; } .was { font-size: .85rem; color: var(--muted); margin: .1rem .6rem 0; }
+    .was:empty { display: none; }
+    .chat textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem .7rem; border: 2px solid var(--divider); border-radius: 10px; margin-top: .5rem; }
+    .copy-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 2px solid var(--divider); padding: .7rem 1.5rem; display: flex; gap: 1rem; justify-content: center; align-items: center; z-index: 3; }
+    .copy-bar .btn { min-height: 48px; padding: .3rem 1.1rem; font-size: 1rem; }
+    #out { width: min(700px, 90vw); height: 8rem; }
+    @media (max-width: 700px) { .chat { grid-template-columns: 1fr; } .chat .cover { width: 130px; margin-bottom: .6rem; } }
+  </style>
+</head>
+<body>
+  <main class="review" id="review"></main>
+  <script type="module" src="js/talks-review.js"></script>
+</body>
+</html>

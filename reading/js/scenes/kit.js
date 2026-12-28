@@ -93,6 +93,32 @@ function keys(o = {}) {
     `<circle cx="0" cy="-8" r="19" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="0" cy="-8" r="19" fill="none" stroke="${F(STEEL)}" stroke-width="6"/></g>`;
 }
 
+// rounded rectangle, straight sides (manufactured things: screens, devices)
+const rr = (x, y, w, h, r, f, sw = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${F(f)}" stroke="${INK}" stroke-width="${sw}"/>`;
+function cellphone(o = {}) {   // smartphone: dark body, lit screen with app squares
+  if (prop(o)) return facet([[-32, -4], [32, -4], [42, -36], [-22, -36]], CHAR, 4.6) + facet([[-22, -9], [26, -9], [33, -31], [-15, -31]], '#BFE3F5', 2.6);
+  let s = rr(-36, -132, 72, 132, 16, '#22242A', 5) + rr(-28, -120, 56, 106, 6, '#BFE3F5', 2.6) + arc('M-9,-126 L9,-126', 4, '#8A9097');
+  for (const y of [-106, -82, -58]) for (const x of [-20, 4]) s += rr(x, y, 16, 16, 4, DUSTY, 2.4);
+  return s + rr(-18, -30, 36, 9, 4, '#FFFFFF', 2.4);
+}
+function register(o = {}) {    // checkout till: cash drawer, sloped keys, raised display, paper receipt
+  let s = rr(34, -128, 26, 52, 2, '#FFFFFF', 3.4) + ln([[40, -116], [54, -116]], 3) + ln([[40, -104], [54, -104]], 3, { seed: 2 });   // receipt
+  s += facet([[-42, -92], [-28, -92], [-28, -126], [-42, -126]], SLATE, 3.6) +
+    rr(-70, -168, 72, 46, 6, CHAR, 5) + rr(-61, -160, 54, 30, 3, '#CDEBC9', 2.6) + ln([[-40, -146], [-16, -146]], 6, { seed: 3 });    // display
+  s += facet([[-64, -46], [64, -46], [52, -96], [-52, -96]], '#C9CDD2', 4.8);                                                           // keypad slope
+  for (const [i, y] of [-86, -73, -60].entries()) for (let j = 0; j < 4; j++) s += rr(-38 + j * 20 + (i - 1) * -2, y, 14, 9, 2, j === 3 ? STRAW : '#FFFFFF', 2.4);
+  return s + facet([[-72, -46], [72, -46], [72, 0], [-72, 0]], SLATE, 5) + ln([[-58, -26], [58, -26]], 3.4) + rr(-16, -21, 32, 10, 4, STEEL, 3);   // drawer
+}
+function tv(o = {}) {          // flat TV on a low stand, a ball game on: green field, white lines, ball
+  const W = '#FFFFFF', line = d => arc(d, 4.5, W);
+  return facet([[-104, -72], [104, -72], [104, -14], [-104, -14]], WOOD, 4.8) + ln([[0, -70], [0, -18]], 3.6) +
+    facet([[-92, -14], [-78, -14], [-80, 0], [-90, 0]], INK, 2) + facet([[78, -14], [92, -14], [90, 0], [80, 0]], INK, 2) +
+    facet([[-10, -92], [10, -92], [14, -76], [-14, -76]], CHAR, 3.6) + facet([[-44, -80], [44, -80], [48, -72], [-48, -72]], CHAR, 3.6) +
+    rr(-116, -230, 232, 140, 8, '#22242A', 5) + rr(-105, -219, 210, 118, 2, '#4F8F45', 2.4) +
+    line('M-94,-209 H94 V-111 H-94 Z M0,-209 V-111 M-94,-187 H-68 V-133 H-94 M94,-187 H68 V-133 H94') +
+    `<circle cx="0" cy="-160" r="24" fill="none" stroke="${F(W)}" stroke-width="4.5"/>` + disc(34, -142, 9, W, 3);
+}
+
 // ---------------------------------------------------------------- poles: broom, rake, shovel, fishing rod, mower
 // H = total height. Held: hand grips the shaft 60 above the head's foot-line... the tool reaches the ground.
 const poleH = o => prop(o) ? 230 : Math.max(150, (o.len ?? 258) + 60);
@@ -251,16 +277,19 @@ function coffeepot(o = {}) {   // glass carafe with coffee, black lid and handle
 // props are drawn small for a whole scene: scale them up so they read at a glance (held objects use HELD)
 const BIG = { box: 1.5, letter: 2.2, newspaper: 2.2, phone: 2.4, keys: 2.4, broom: 1.3, rake: 1.3, shovel: 1.3, fishingrod: 1.2, mower: 1.3,
   toolbox: 1.7, cooler: 1.6, wateringcan: 1.7, paintcan: 1.7, brush: 2.5, trashcan: 1.5, grill: 1.3, mailbox: 1.6, hose: 1.7, flowers: 1.6,
-  sandwich: 2.4, soupbowl: 2.2, coffeepot: 2.0 };
+  sandwich: 2.4, soupbowl: 2.2, coffeepot: 2.0,
+  cellphone: 2.4, register: 1.15, tv: 1 };
 const fit = (k, f) => (o = {}) => prop(o) && !o.scale ? `<g transform="scale(${BIG[k]})">${f(o)}</g>` : f(o);
 const RAW = { box, letter, newspaper, phone, keys, broom, rake, shovel, fishingrod, mower, toolbox, cooler, wateringcan, paintcan: paint, brush,
-  trashcan: bucketTrash, grill, mailbox, hose, flowers, sandwich, soupbowl, coffeepot };
+  trashcan: bucketTrash, grill, mailbox, hose, flowers, sandwich, soupbowl, coffeepot,
+  cellphone, register, tv };
 export const KIT = Object.fromEntries(Object.entries(RAW).map(([k, f]) => [k, fit(k, f)]));
 Object.assign(OBJECTS, KIT);
 // palm-held, bottom on the palm and reaching forward (like mug and pie)
 Object.assign(HELD, {
   box: 'translate(36 -6) scale(1.02)', letter: 'translate(30 -4) scale(1.1)', newspaper: 'translate(30 -4) scale(1.0)', phone: 'translate(26 -4) scale(0.85)',
   flowers: 'translate(34 -4) scale(1.1)', sandwich: 'translate(32 -2) scale(1.3)', soupbowl: 'translate(30 -4) scale(1.2)', coffeepot: 'translate(30 -4) scale(1.2)',
+  cellphone: 'translate(28 -4) scale(1.05)',
 });
 ['keys', 'toolbox', 'cooler', 'wateringcan', 'paintcan', 'broom', 'rake', 'shovel', 'mower', 'fishingrod'].forEach(k => GRIP.add(k));
 

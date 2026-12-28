@@ -8,7 +8,7 @@ const load = name => fetch(`content/${name}.json`, { cache: 'no-cache' }).then(r
 
 let data;
 try {
-  data = await Promise.all([load('items'), load('levels'), load('lookalikes'), load('stories'), load('scenes'), load('everyday')]);
+  data = await Promise.all([load('items'), load('levels'), load('lookalikes'), load('stories'), load('scenes'), load('everyday'), load('smalltalk').catch(() => ({}))]);
   if (Object.keys(data[4]).length) await initScenes();   // load the picture library only if needed
 } catch (err) {
   const msg = document.createElement('p');
@@ -20,6 +20,8 @@ try {
 
 export const [ITEMS, LEVELS, LOOKALIKES, STORIES, SCENES] = data;
 export const EVERYDAY = data[5].documents || [];   // everyday reading (js/everyday.js)
+export const EVERYDAY_CATEGORIES = data[5].categories || [];
+export const SMALLTALK = { places: data[6].places || [], scripts: data[6].scripts || [] };   // small talk (js/smalltalk.js)
 // Drawn scenes are pictures too: one id space for everything a task can show.
 for (const [id, s] of Object.entries(SCENES)) ITEMS[id] = s;
 

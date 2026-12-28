@@ -12,7 +12,8 @@ import { startSync } from './sync.js';
 import { el, button, guardedButton, shuffle, choiceGroup, speakerButton, ensureVisible, placeSpeaker } from './ui.js';
 import { setCheckContext, initCheck, checkHome, checkResults, checkSummary, checkStory } from './assessment.js';
 import { buildTask } from './build.js';
-import { setEverydayContext, everydaySection } from './everyday.js';
+import { setEverydayContext, everydaySection, openEveryday } from './everyday.js';
+import { setSmalltalkContext, smalltalkSection, aboutMeRow, smalltalkSummary, openTalk } from './smalltalk.js';
 
 const app = document.getElementById('app');
 
@@ -497,6 +498,7 @@ function homeScreen() {
       storyButton(next, 'btn-large btn-continue')) : '',
     ...levelsSection(),
     ...everydaySection(),
+    ...smalltalkSection(),
     ...wordsSection(),
     el('h2', { class: 'section-title' }, 'More stories'),
     ...moreStoriesSection(),
@@ -722,11 +724,19 @@ function progressScreen({ details = false } = {}) {
       .filter(([st]) => list(st).length)
       .map(([st, label]) => el('p', { class: 'felt-line' }, `${label}: step${list(st).length > 1 ? 's' : ''} ${list(st).join(', ')}`))) : '';
 
+  // Small talk (M3c): first-try replies by kind of line.
+  const talk = smalltalkSummary(loadStats());
+  const talkCard = talk ? card('Small talk', '', ...talk.rows.map(g => el('div', { class: 'q-row' },
+    el('span', { class: 'q-name' }, g.name),
+    el('span', { class: 'bar', 'aria-hidden': 'true' }, el('span', { class: 'bar-fill', style: `width:${Math.round(100 * g.right / g.items)}%` })),
+    el('span', { class: 'q-score' }, `${g.right} of ${g.items} right`)))) : '';
+
   pageScreen('Progress', button('home', 'Home', homeScreen, 'btn-small'), [
     horizon,
     card('Reading steps', button('info', 'How it works', stepsInfoScreen, 'btn-small'), cells, legend),
     checkCard,
     card('Questions', button('info', 'How it works', questionsInfoScreen, 'btn-small'), ...qRows),
+    talkCard,
     ...detailNodes,
     el('div', { class: 'p-foot' },
       details ? button('back', 'Fewer details', () => progressScreen(), 'btn-small')
@@ -832,11 +842,15 @@ function settingsScreen({ back = null } = {}) {
         'marks', [['show', 'Show'], ['hide', 'Hide']]),
       optionRow('Text size', 'The − and + buttons beside Settings change it too.',
         'textSize', [[0.85, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Larger'], [1.5, 'Largest']]),
+      aboutMeRow(),
       startFreshRow(),
       // Quick skim of every story, its pictures and questions, without playing them (owner, D-312)
       el('div', { class: 'toggle-row' },
         el('span', {}, 'Review all stories', el('span', { class: 'toggle-hint' }, 'Every story on one page: sentences, picture choices and questions, with the answers marked. For checking, not for reading practice.')),
         el('a', { class: 'btn', href: 'story-review.html', target: '_blank', rel: 'noopener' }, icon('book'), el('span', { class: 'btn-label' }, 'Open'))),
+      el('div', { class: 'toggle-row' },
+        el('span', {}, 'Review the small talk', el('span', { class: 'toggle-hint' }, 'Every talk on one page. Change any line, then copy your changes.')),
+        el('a', { class: 'btn', href: 'talks-review.html', target: '_blank', rel: 'noopener' }, icon('chat'), el('span', { class: 'btn-label' }, 'Open'))),
   ]);
 }
 
@@ -1430,5 +1444,19 @@ applyTextSize();
 startSync();                       // Claude-hosted only: progress mirrored to the artifact's db
 setCheckContext({ show, home: homeScreen });
 setEverydayContext({ show, home: homeScreen, textSizeControl, showNextLater, showRatingLater });
+setSmalltalkContext({ show, home: homeScreen, textSizeControl, showRatingLater });
 await initCheck();
-profileScreen();
+
+// Review links (owner, D-319): ?open=<screen> lands right on one screen, as the tester, so his record stays clean.
+// home · settings · progress · story:<id> · place:<id> · talk:<id> · turn:<id> · lines:<id> · everyday:<category id>. Anything else: the normal start.
+function openLinked(target) {
+  const [kind, id] = target.split(':');
+  const story = kind === 'story' && STORIES.find(s => s.id === id);
+  const go = { home: homeScreen, settings: settingsScreen, progress: progressScreen }[kind]
+    || (story ? () => storyScreen(story, 0) : openEveryday(kind, id) || openTalk(kind, id));
+  if (!go) return false;
+  setSetting('reader', 'tester');
+  go();
+  return true;
+}
+if (!openLinked(new URLSearchParams(location.search).get('open') || '')) profileScreen();
