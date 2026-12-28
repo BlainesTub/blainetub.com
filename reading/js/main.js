@@ -8,7 +8,7 @@ import { getStoryIndex, setStoryIndex, getStoryDone, markStoryDone, storiesFinis
 import { insights, exportData, parseCopy, restoreData, REACH, meetsBar } from './insights.js';
 import { STEPS, stepInfo, anyStepInfo, MINI_STORY, QUESTION_LEVELS, levelInfo } from './info.js';
 import { getSettings, setSetting, isTester, dataKey, PROFILES, TEXT_SIZES, applyTextSize } from './settings.js';
-import { startSync } from './sync.js';
+import { startSync, cloudStatus, saveNow, markCleared, markRestored } from './sync.js';
 import { el, button, guardedButton, shuffle, choiceGroup, speakerButton, ensureVisible, placeSpeaker } from './ui.js';
 import { setCheckContext, initCheck, checkHome, checkResults, checkSummary, checkStory } from './assessment.js';
 import { buildTask } from './build.js';
@@ -53,6 +53,7 @@ function show(nodes, { mode = '' } = {}) {
   if (panel) carried = { story: panel.dataset.story, top: panel.scrollTop };
   reanchor = null;
   app.className = mode ? `app ${mode}` : 'app';
+  delete app.dataset.screen;
   app.replaceChildren(...nodes);
   // Tester mode: a tag on every screen, so tests are never mistaken for his attempts.
   document.body.classList.toggle('tester-mode', isTester());
@@ -510,6 +511,7 @@ function homeScreen() {
       ...LEVELS.filter(l => !isWordSet(l)).map(level =>
         button(`#${level.id}`, level.name, () => startLevel(level), 'btn-large'))),
   ]);
+  app.dataset.screen = 'home';
 }
 
 // ---------- the word row (M3a): 3 sets of 12 single words and short phrases, each with a picture ----------
@@ -585,20 +587,51 @@ function saveCopyScreen({ back }) {
     try { await navigator.clipboard.writeText(json); ok = true; } catch { /* blocked in a frame */ }
     if (!ok) { box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch { /* old browser */ } }
     note.textContent = ok ? 'Copied. Paste it into a message or a note.' : 'Select the text above and copy it.';
-  }, 'btn-small btn-primary');
+  }, navigator.canShare ? 'btn-small' : 'btn-small btn-primary');
+  // Send: the tablet's own share sheet (Mail, Messages, Files). Safari may refuse .json, so .txt is the second try.
+  const files = [[name, 'application/json'], [name.replace('.json', '.txt'), 'text/plain']]
+    .map(([n, type]) => new File([json], n, { type })).filter(f => navigator.canShare?.({ files: [f] }));
+  const send = files.length ? button('next', 'Send', async () => {
+    try { await navigator.share({ files: [files[0]], title: 'Reading progress' }); note.textContent = 'Done.'; }
+    catch (e) { note.textContent = e.name === 'AbortError' ? 'Not sent.' : 'That did not work. Use Copy instead.'; }
+  }, 'btn-small btn-primary') : '';
   const answers = (exportData().data[dataKey('stats:v1')] || []).filter(r => !r.event).length;
   pageScreen('Save a copy', button('back', 'Back', back, 'btn-small'), [
     el('section', { class: 'p-card' },
       el('p', {}, `${answers} answers on this device, for this reader.`),
-      el('p', { class: 'muted' }, 'Download the file, or copy the text and paste it into a message to send it.'),
-      el('div', { class: 'copy-actions' }, copy, download), note, box),
+      el('p', { class: 'muted' }, send ? 'Send it by email or message, download the file, or copy the text.' : 'Download the file, or copy the text and paste it into a message to send it.'),
+      el('div', { class: 'copy-actions' }, send, copy, download), note, box),
     restoreCard()]);
+}
+
+// Cloud save on the Progress screen: is it saved, when, and a button to do it now.
+function cloudCard() {
+  const line = el('p', { 'aria-live': 'polite' });
+  const b = button('save', 'Save now', saveNow, 'btn-small');
+  const draw = () => {
+    const { status, lastSaved } = cloudStatus();
+    const d = lastSaved && new Date(lastSaved);
+    const when = d ? `${d.toDateString() === new Date().toDateString() ? 'today' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} at ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : '';
+    const last = when ? ` Last saved ${when}.` : '';
+    line.textContent = {
+      saving: 'Saving…',
+      saved: `Everything is saved. Last saved ${when}.`,
+      waiting: `Not saved online yet. It will try again by itself.${last}`,
+      refused: `The save link does not work. Progress is still on this device.${last}`,
+    }[status] || 'Progress is saved on this device only.';
+    b.setAttribute('aria-disabled', String(status === 'saving'));
+    b.style.display = status === 'off' ? 'none' : '';
+  };
+  const onStatus = () => { if (line.isConnected) draw(); else window.removeEventListener('cloudstatus', onStatus); };
+  draw();
+  setTimeout(() => { draw(); window.addEventListener('cloudstatus', onStatus); });
+  return card('Cloud save', '', line, el('div', { class: 'copy-actions' }, b));
 }
 
 // Restore a saved copy: pick the file, see what it holds, then confirm on the page (no popup).
 function restoreCard() {
   const status = el('div', { 'aria-live': 'polite' });
-  const input = el('input', { type: 'file', accept: '.json,application/json', hidden: '' });
+  const input = el('input', { type: 'file', accept: '.json,.txt,application/json,text/plain', hidden: '' });
   input.addEventListener('change', async () => {
     const file = input.files[0]; input.value = '';
     if (!file) return;
@@ -608,7 +641,9 @@ function restoreCard() {
     const stats = copy.data[dataKey('stats:v1')];
     const answers = Array.isArray(stats) ? stats.filter(r => !r.event).length : 0;
     const replace = button('check', 'Replace', () => {
-      status.replaceChildren(el('p', {}, restoreData(copy.data)
+      const ok = restoreData(copy.data);
+      if (ok) markRestored();
+      status.replaceChildren(el('p', {}, ok
         ? 'Restored. The progress from the copy is on this device now.'
         : 'This device would not save it. Nothing was changed.'));
     }, 'btn-small btn-primary');
@@ -738,6 +773,7 @@ function progressScreen({ details = false } = {}) {
     card('Questions', button('info', 'How it works', questionsInfoScreen, 'btn-small'), ...qRows),
     talkCard,
     ...detailNodes,
+    cloudCard(),
     el('div', { class: 'p-foot' },
       details ? button('back', 'Fewer details', () => progressScreen(), 'btn-small')
               : button('chart', 'More details', () => progressScreen({ details: true }), 'btn-small'),
@@ -817,6 +853,7 @@ function startFreshRow() {
     for (const k of Object.keys(localStorage))
       if (k.startsWith(prefix) && !k.startsWith('reading-therapy:settings') &&
           (isTester() || !k.startsWith('reading-therapy:tester:'))) localStorage.removeItem(k);
+    markCleared(isTester() ? 'tester' : 'patient');
     homeScreen();
   }, 'btn-small');
   return el('div', { class: 'toggle-row' }, el('span', {}, 'Progress', status), el('span', { class: 'option-group' }, b));
@@ -1095,8 +1132,7 @@ function storyScreen(story, startIndex) {
     taskFor(view, { fresh: true });                       // an answered task can be tried again
     paint();
     const cur = spans[view];
-    void cur.offsetWidth;                                  // restart the arrival glow
-    cur.classList.add('arrive');
+    glow();
     renderTask();
     renderActions();
     ensureVisible(textPanel, cur, true);
@@ -1159,6 +1195,12 @@ function storyScreen(story, startIndex) {
 
   const actionBar = el('div', { class: 'action-bar' }, leftSlot, rightSlot);
   const reAnchor = () => { ensureVisible(textPanel); placeSpeaker(speaker, spans[view], false); };
+  function glow() {                                        // one soft pulse on the sentence he has arrived at
+    const cur = spans[view];
+    cur.classList.remove('arrive');
+    void cur.offsetWidth;                                  // restarts it
+    cur.classList.add('arrive');
+  }
   function display() {
     paint();
     renderTask();
@@ -1180,6 +1222,7 @@ function storyScreen(story, startIndex) {
     display();
   }
   display();
+  glow();                                                  // also after a question, when the story comes back (D-335)
   // The story font may arrive after the screen is shown and re-wrap the text
   // (or the layout setting changes it): keep the Listen button on its sentence.
   // (A detached panel reports no resizes, so the observer is simply idle on other screens.)
@@ -1298,13 +1341,13 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null, redo = 
   let options;
   if (q.type === 'yesno') {
     options = [['yes', 'check', 'Yes'], ['no', 'cross', 'No']].map(([value, ic, label]) => ({
-      value, correct: q.answer === value,
+      value, correct: q.answer === value, say: label,
       node: el('span', { class: 'answer-label' }, icon(ic), label),
     }));                                  // Yes / No keep a fixed order
   } else if (q.type === 'picture') {
     options = shuffle(q.options.map(o => ({ value: o, correct: sameScene(o, q.answer), node: picture(o) })));
   } else {
-    options = shuffle(q.options.map(o => ({ value: o, correct: o === q.answer,
+    options = shuffle(q.options.map(o => ({ value: o, correct: o === q.answer, say: o,
       node: el('span', { class: 'answer-label' }, o) })));
   }
 
@@ -1323,6 +1366,7 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null, redo = 
     label: 'Answers. Choose one.',
     cls: q.type === 'picture' ? 'choices choices-3' : `answers answers-${q.type}`,
     rightText: 'That is right.',
+    onListen: () => { listened = true; },
     onFinish: r => {
       recordResult({ story: story.id, question: true, qtype: q.type, kind: q.kind, level: q.level, hops: q.hops,
         harder, inline, itemId: q.id, ...r, listened, ...(practice ? { practice: true } : {}), ...(redo ? { redo: true } : {}) });
@@ -1338,10 +1382,8 @@ function questionScreen(story, qi, { harder = false, inlineAfter = null, redo = 
     },
   });
 
-  // Listen reads the question, then the choices (so he can check them too).
-  const spoken = q.type === 'word' ? `${q.text} ${q.options.slice(0, -1).join(', ')}, or ${q.options.at(-1)}?`
-    : q.text;
-  const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(spoken); }) : '';
+  // Listen reads the question only; each answer has its own Listen (D-334).
+  const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(q.text); }) : '';
 
   show([
     el('div', { class: 'topbar story-top' },
@@ -1390,7 +1432,7 @@ function storyEndScreen(story, { afterHarder = false, afterRedo = false } = {}) 
         if (i === -1) return stopped();
         lines.forEach((l, n) => l.classList.toggle('speaking', n === i));
       });
-    });
+    }, 'listen-quiet');
   }
 
   // Bottom right (where Next has been all story) goes ON to the next story;
@@ -1441,7 +1483,9 @@ function storyEndScreen(story, { afterHarder = false, afterRedo = false } = {}) 
 }
 
 applyTextSize();
-startSync();                       // Claude-hosted only: progress mirrored to the artifact's db
+// Cloud save (js/sync.js), only when opened with his private link. If progress came back from the cloud
+// while Home is showing, draw it again; any other screen reads the new data when he gets there.
+startSync(() => { applyTextSize(); if (app.dataset.screen === 'home') homeScreen(); });
 setCheckContext({ show, home: homeScreen });
 setEverydayContext({ show, home: homeScreen, textSizeControl, showNextLater, showRatingLater });
 setSmalltalkContext({ show, home: homeScreen, textSizeControl, showRatingLater });

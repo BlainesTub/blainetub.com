@@ -1,5 +1,5 @@
 // Everyday reading (M3a, D-275; in categories since D-324): short real-life texts (signs, labels, lists, cards).
-// A category is read like a story: all its texts stay on screen, one is lit, its questions sit beside it.
+// A category is read like a story: one text is lit, its questions sit beside it. Signs and labels show one at a time (D-333).
 // Content: content/everyday.json. Done / place are kept per text id (as before the categories), plus his place in the category.
 import { EVERYDAY, EVERYDAY_CATEGORIES } from './content.js';
 import { picture } from './picture.js';
@@ -54,26 +54,20 @@ const goOn = (cat, i) => { const at = nextOpen(cat, i); at === null ? endScreen(
 // kinds: sign (a coloured plate), label (a jar or box label), list (a paper list), card (a small printed card).
 // Each line: { text, right?, head?, size?, say? }; `right` sits at the far end (a price, a time).
 const firstLine = doc => (doc.lines.find(l => l.head) || doc.lines[0]).text;
-const isGrid = cat => cat.unit === 'sign' || cat.unit === 'label';   // signs and labels: all full; lists and cards: only the lit one
+const oneAtATime = cat => cat.unit === 'sign' || cat.unit === 'label';   // signs and labels: only the one he reads (owner, D-333)
 
-// A pale version of a plate, for a dimmed sign: dark ink on it stays easy to read.
-function pale(hex) {
-  const at = i => parseInt(hex.slice(i, i + 2), 16);
-  return `rgb(${[1, 3, 5].map((i, k) => Math.round(at(i) * .24 + [240, 238, 232][k] * .76)).join(',')})`;
-}
-function plateStyle(doc, lit) {
+function plateStyle(doc) {
   const look = doc.look || {};
-  if (!look.plate) return '';
-  return lit ? `--plate:${look.plate};--plate-ink:${look.ink || 'var(--ink)'}` : `--plate:${pale(look.plate)}`;
+  return look.plate ? `--plate:${look.plate};--plate-ink:${look.ink || 'var(--ink)'}` : '';
 }
 
-function lineView(ln, i, { lit, source }) {
+function lineView(ln, i, source) {
   const say = ln.say || [ln.text, ln.right].filter(Boolean).join(', ');
   let listen = '';
-  if (speechAvailable && lit) {
-    listen = guardedButton('listen', 'Listen', () => speak(say), 'btn-small line-listen');   // guarded: it appears where he tapped the dimmed text
+  if (speechAvailable) {
+    listen = guardedButton('listen', 'Listen', () => speak(say), 'btn-small line-listen');   // guarded: it may appear where he just tapped
     listen.setAttribute('aria-label', `Listen: ${say}`);
-  } else if (speechAvailable) listen = el('span', { class: 'line-listen-room', 'aria-hidden': 'true' });   // same room, so lighting a text re-wraps nothing
+  }
   return el('span', { class: `doc-line${ln.head ? ' is-head' : ''}${ln.size ? ` size-${ln.size}` : ''}${source.includes(i) ? ' source' : ''}`, 'data-i': i },
     listen,
     el('span', { class: 'doc-text' }, ln.text),
@@ -81,32 +75,34 @@ function lineView(ln, i, { lit, source }) {
     ln.right ? el('span', { class: 'doc-right' }, ln.right) : '');
 }
 
-// state: 'lit' (gold ring, Listen on every line), 'dim' (pale, a tap lights it), 'small' (dimmed, heading only)
-function docView(doc, state, { source = [], onTap } = {}) {
-  const lit = state === 'lit';
-  const attrs = { class: `doc doc-${doc.kind} doc-${state}`, 'data-doc': doc.id, style: plateStyle(doc, lit) };
-  if (state === 'small') return el('button', { ...attrs, type: 'button', onclick: onTap }, el('span', { class: 'doc-text' }, firstLine(doc)));
-  const inside = [
+// The text he is reading: gold ring, Listen on every line. `place` says where the sign or label is (D-333).
+function litDoc(doc, source) {
+  const glow = document.querySelector('.doc-lit')?.dataset.doc !== doc.id;   // one soft pulse when it lights up, not at each question
+  return el('div', { class: `doc doc-${doc.kind} doc-lit${glow ? ' arrive' : ''}`, 'data-doc': doc.id, style: plateStyle(doc), role: 'region', 'aria-label': `${doc.title}, chosen` },
     doc.picture ? el('span', { class: 'doc-pic' }, picture([doc.picture])) : '',
-    el('span', { class: 'doc-lines' }, ...doc.lines.map((ln, i) => lineView(ln, i, { lit, source: lit ? source : [] })))];
-  return lit ? el('div', { ...attrs, role: 'region', 'aria-label': `${doc.title}, chosen` }, ...inside)
-    : el('button', { ...attrs, type: 'button', onclick: onTap }, ...inside);
+    el('span', { class: 'doc-lines' }, ...doc.lines.map((ln, i) => lineView(ln, i, source))));
+}
+// Another text of the category: its heading only, a tap opens it.
+const smallDoc = (doc, onTap) => el('button', { class: `doc doc-${doc.kind} doc-small`, 'data-doc': doc.id, type: 'button', onclick: onTap },
+  el('span', { class: 'doc-text' }, firstLine(doc)));
+function placeLine(doc) {
+  if (!doc.place) return '';
+  const listen = speechAvailable ? guardedButton('listen', 'Listen', () => speak(doc.place), 'btn-small line-listen') : '';
+  if (listen) listen.setAttribute('aria-label', `Listen: ${doc.place}`);
+  return el('div', { class: 'doc-place' }, listen, el('span', {}, doc.place));
 }
 
 // The left panel. at = the lit text (null at the end: none lit).
+// Signs and labels: one at a time, under the place it is in; Back and Next bring the others. Lists and cards: the others as headings.
 function textsPanel(cat, at, source = []) {
   const docs = docsOf(cat), shownAt = Date.now();
   const tap = i => () => { if (Date.now() - shownAt >= 500) textScreen(cat, i); };   // a double tap cannot jump twice
-  const others = (state, list) => list.map(i => docView(docs[i], state, { onTap: tap(i) }));
-  const all = docs.map((d, i) => i);
-  let body;
-  if (isGrid(cat)) {
-    body = el('div', { class: 'doc-grid' }, ...docs.map((d, i) => docView(d, i === at ? 'lit' : 'dim', { source, onTap: tap(i) })));
-  } else {
-    body = el('div', { class: 'doc-stack' },
-      at === null ? '' : docView(docs[at], 'lit', { source }),
-      el('div', { class: 'doc-others' }, ...others('small', all.filter(i => i !== at))));
-  }
+  const single = oneAtATime(cat) && at !== null;
+  const others = single ? [] : docs.map((d, i) => i).filter(i => i !== at);
+  const body = el('div', { class: `doc-stack${single ? ' doc-single' : ''}` },
+    at === null ? '' : placeLine(docs[at]),
+    at === null ? '' : litDoc(docs[at], source),
+    others.length ? el('div', { class: 'doc-others' }, ...others.map(i => smallDoc(docs[i], tap(i)))) : '');
   return el('div', { class: 'text-panel doc-panel', tabindex: '0', 'data-category': cat.id }, body);
 }
 
@@ -186,11 +182,11 @@ function questionScreen(cat, i, qi) {
   let options;
   if (q.type === 'yesno') {
     options = [['yes', 'check', 'Yes'], ['no', 'cross', 'No']].map(([value, ic, label]) => ({
-      value, correct: q.answer === value, node: el('span', { class: 'answer-label' }, icon(ic), label) }));
+      value, correct: q.answer === value, say: label, node: el('span', { class: 'answer-label' }, icon(ic), label) }));
   } else if (q.type === 'picture') {
     options = shuffle(q.options.map(o => ({ value: o, correct: o.join() === q.answer.join(), node: picture(o) })));
   } else {
-    options = shuffle(q.options.map(o => ({ value: o, correct: o === q.answer, node: el('span', { class: 'answer-label' }, o) })));
+    options = shuffle(q.options.map(o => ({ value: o, correct: o === q.answer, say: o, node: el('span', { class: 'answer-label' }, o) })));
   }
   let listened = false, nextText;
   const last = qi + 1 === n;
@@ -201,6 +197,7 @@ function questionScreen(cat, i, qi) {
     label: 'Answers. Choose one.',
     cls: q.type === 'picture' ? 'choices choices-3' : `answers answers-${q.type}`,
     rightText: 'That is right.',
+    onListen: () => { listened = true; },
     onFinish: r => {
       recordResult({ story: doc.id, everyday: true, question: true, qtype: q.type, level: q.level, itemId: q.id,
         ...r, listened, ...(practice ? { practice: true } : {}) });
@@ -215,14 +212,13 @@ function questionScreen(cat, i, qi) {
       });
     },
   });
-  const spoken = q.type === 'word' ? `${q.text} ${q.options.slice(0, -1).join(', ')}, or ${q.options.at(-1)}?` : q.text;
-  const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(spoken); }) : '';
+  const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(q.text); }) : '';
   nextText = screen(cat, i, {
     meta: [`${capital(cat.unit)} ${i + 1} of ${docs.length}`, `Question ${qi + 1} / ${n}`],
     source: getSettings().sources !== 'hide' ? (q.source || []) : [],
     middle,
     task: [
-      el('div', { class: 'read-row question-card' }, speaker,
+      el('div', { class: 'read-row question-card arrive' }, speaker,
         el('p', { class: 'question-text', tabindex: '-1', 'data-focus': '' }, q.text)),
       area, feedback],
   });

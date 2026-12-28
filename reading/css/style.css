@@ -187,8 +187,13 @@ h1 { font-size: 2.25rem; margin: 16px 0 0; font-weight: 700; }
   min-width: 64px; width: 64px; min-height: 72px; height: 72px; padding: 4px;
   flex-direction: column; gap: 2px; font-size: 1rem; border-radius: var(--radius-btn);
 }
-.speaker .icon { width: 28px; height: 28px; }
-.speaker:active { background: var(--primary); color: var(--primary-text); }
+.speaker .icon { width: 26px; height: 26px; }
+/* Listen is a quiet hint, everywhere the same (owner, D-334): no box, no fill, grey icon and word (5.8:1 on paper).
+   It keeps its full tap area. A soft box shows only under the pointer or while pressed. */
+.btn.speaker, .btn.line-listen, .btn.listen-quiet { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); font-weight: 400; }
+.btn.speaker { font-size: .9rem; }
+@media (hover: hover) { .btn.speaker:hover, .btn.line-listen:hover, .btn.listen-quiet:hover { background: rgba(47, 93, 98, .1); } }
+.btn.speaker:active, .btn.line-listen:active, .btn.listen-quiet:active { background: rgba(47, 93, 98, .2); }
 .story-panel .speaker {
   position: absolute; left: 0; top: 0; z-index: 1;
   transition: transform 240ms cubic-bezier(.2, .7, .3, 1);
@@ -400,6 +405,14 @@ h1 { font-size: 2.25rem; margin: 16px 0 0; font-weight: 700; }
 .answers { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 480px; }
 .answers .choice { aspect-ratio: auto; min-height: 80px; padding: 14px 24px; justify-content: flex-start; }
 .answers-yesno { flex-direction: row; }
+/* An answer with its own Listen beside it: apart from the answer button, so hearing never answers (D-334) */
+.choice-row { display: flex; align-items: center; gap: 16px; width: 100%; }
+.choice-row .speaker { flex: none; }
+.choice-row .choice { flex: 1; min-width: 0; }
+.answers:has(.choice-row) { max-width: 560px; }
+.answers-yesno:has(.choice-row) { gap: 28px; }
+.answers-yesno .choice-row { flex: 1; gap: 6px; }
+.answers-yesno .choice-row .choice { padding: 14px 10px; }
 .answers-yesno .choice { flex: 1; justify-content: center; }
 .answer-label { display: inline-flex; align-items: center; gap: 14px; font-size: calc(1.6rem * var(--tz, 1)); font-weight: 600;
   color: var(--ink); text-align: left; }
@@ -734,11 +747,11 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 .build-row { grid-template-columns: 7rem repeat(3, min(150px, 16vh)); }
 /* A place picked as the answer is the feature: bolder than when it is only a background. */
 /* .tile-place: bold colours come from BG_BOLD in palette.js */
-/* The question's Listen belongs to the question: one tinted card, a white filled button. */
+/* The question and its Listen: one tinted card. */
 .check-ask { width: 100%; max-width: 480px; justify-content: flex-start; background: #EAF1F0; border-radius: 16px;
   padding: 8px 20px 8px 8px; gap: 14px; margin: 0 auto; }
 .check-ask .question-text { text-align: left; font-size: 1.75rem; }
-.check-ask .speaker { width: 64px; height: 64px; min-height: 64px; background: #fff; border: 2px solid var(--primary); font-size: .875rem; }
+.check-ask .speaker { width: 64px; height: 64px; min-height: 64px; }
 .check-ask .speaker .icon { width: 24px; height: 24px; }
 @media (max-width: 900px), (orientation: portrait) {
   .build { grid-template-columns: auto minmax(200px, 300px); }
@@ -816,7 +829,13 @@ body.tester-mode::before { content: ''; position: fixed; top: 0; left: 0; right:
 /* The question itself: a card with one soft glow as it appears, so it is noticed. */
 .question-card { background: var(--card); border: 2px solid var(--divider); border-radius: var(--radius-card);
   padding: 14px 20px; }
-.question-card.arrive { animation: question-arrive 1.2s ease-out 1; }
+.question-card.arrive, .check-ask.arrive { animation: question-arrive 1.2s ease-out 1; }
+/* The same soft pulse where the reading goes on: the newest line of a talk, the sign or list that lights up (D-335) */
+.talk-line.arrive .talk-bubble { animation: arrive-lines 500ms ease-out; }
+.doc.doc-lit.arrive { animation: arrive-doc 500ms ease-out; }
+@keyframes arrive-doc {
+  from { box-shadow: 0 0 0 5px #E3AE3C, 0 0 0 13px rgba(47, 93, 98, .28); }
+  to   { box-shadow: 0 0 0 5px #E3AE3C, 0 0 0 13px rgba(47, 93, 98, 0); } }
 @keyframes question-arrive {
   0% { box-shadow: 0 0 0 0 rgba(47, 93, 98, .45); border-color: var(--primary); }
   100% { box-shadow: 0 0 0 16px rgba(47, 93, 98, 0); border-color: var(--divider); } }
@@ -983,23 +1002,25 @@ button.doc:focus-visible { outline: 4px solid var(--primary); outline-offset: 3p
 .doc-list .doc-line, .doc-card .doc-line { gap: 12px; }
 .doc-line.size-xl { font-size: 1.25em; font-weight: 700; letter-spacing: .04em; line-height: 1.15; }
 .doc-line.size-lg { font-size: 1.05em; font-weight: 700; line-height: 1.15; }
-/* signs and labels: a grid with all of them full; one column when the text is large */
-.doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16.25rem, calc(15.5rem * var(--tz, 1)))), 1fr)); gap: 18px; }
 .doc-sign, .doc-label { background: var(--plate); color: var(--plate-ink); border: 4px solid #fff; border-radius: 14px; padding: 12px 6px; text-align: center; }
 .doc-sign .doc-text, .doc-label .doc-text { flex: 1; }
 .doc-sign .doc-line.source { background: rgba(255,255,255,.22); outline: 3px solid var(--band); }
-.doc-sign .line-listen { background: rgba(255,255,255,.94); }
+.doc-sign .btn.line-listen { color: var(--plate-ink); }
 .doc-label { border: 3px double rgba(34,38,43,.45); border-radius: 28px; }
 /* a list or a card: paper; the lit one on top, always in the same place, the others under it */
 .doc-stack { display: flex; flex-direction: column; gap: 18px; }
+/* one sign or label at a time, under the place it is in (D-333) */
+.doc-single { min-height: 100%; justify-content: center; align-items: center; }
+.doc-single .doc { width: 100%; max-width: 30rem; font-size: calc(2rem * var(--tz, 1)); padding: 24px 12px; }
+.doc-place { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: calc(1.75rem * var(--tz, 1)); line-height: 1.25; text-align: center; }
+.doc-place .line-listen { flex: none; width: 60px; min-height: 64px; padding: 3px 2px; font-size: .9rem; flex-direction: column; gap: 1px; }
+.doc-place .line-listen .icon { width: 24px; height: 24px; }
 .doc-others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .doc-list, .doc-card { background: #FFFEFA; border: 2px solid var(--divider); border-radius: 6px; padding: 12px 14px; }
 .doc-card { border-radius: 14px; border-top: 10px solid #4F6B45; }
-/* lit: a gold ring. dimmed: pale, but dark ink on it (at least 7:1) */
+/* lit: a gold ring; the others: headings on pale paper, dark ink (at least 7:1) */
 .doc.doc-lit { box-shadow: 0 0 0 5px #E3AE3C, 0 6px 18px rgba(34,38,43,.15); }
-.doc-dim, .doc-small { color: #3A3E44; }
-.doc-dim { border-color: transparent; }
-.doc-label.doc-dim { background: #F1EEE8; border-color: rgba(34,38,43,.25); }
+.doc-small { color: #3A3E44; }
 .doc-small { background: #F1EEE8; min-height: 64px; padding: 6px 12px; text-align: center; font-size: calc(1.15rem * var(--tz, 1)); font-weight: 700; letter-spacing: .04em; }
 .doc-pic .picture { width: 120px; margin: 0 auto 8px; display: block; }
 /* the screen: Back and Next stay put at the two ends, the ratings come between them */

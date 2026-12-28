@@ -192,17 +192,18 @@ function itemScreen(part, list, index) {
   const offerSkip = () => { if (!record && !left.contains(skipBtn)) left.replaceChildren(skipBtn); };
 
   // ---- the task
-  let area, feedback, question = '', wordOpts = [];
+  let area, feedback, question = '';
   if (item.type === 'pic' || item.type === 'word') {
     const pic = item.type === 'pic';
     const opts = shuffle(pic ? [{ trap: 'answer', scene: item.answer }, ...item.foils]
       : [{ trap: 'answer', text: item.answer }, ...item.foils]);
-    if (!pic) { question = item.q; wordOpts = opts.map(o => o.text); }
-    const g = choiceGroup(opts.map((o, n) => ({ value: o.trap, correct: o.trap === 'answer',
+    if (!pic) question = item.q;
+    const g = choiceGroup(opts.map((o, n) => ({ value: o.trap, correct: o.trap === 'answer', ...(pic ? {} : { say: o.text }),
       node: pic ? scenePicture(o.scene, n + 1) : el('span', { class: 'answer-label' }, o.text) })), {
       label: pic ? 'Pictures. Choose the one that matches.' : 'Answers. Choose one.',
       cls: pic ? 'choices' : `answers answers-word${item.kind === 'same' || item.kind === 'true' ? ' answers-long' : ''}`,
       rightText: 'That is right.', reveal: false,
+      onListen: () => { listened = true; },
       onFinish: r => answered({ correct: r.firstTry, attempts: r.attempts, chose: r.wrongPicks[0] || 'answer' }),
     });
     area = g.area; feedback = g.feedback;
@@ -224,15 +225,15 @@ function itemScreen(part, list, index) {
     right.append(checkBtn);
   }
 
-  // Listen sits next to the text it reads: the sentence (gutter), the question and its answers.
+  // Listen sits next to the text it reads: the sentence (gutter), the question, each answer.
   const speaker = speechAvailable ? speakerButton(() => { listened = true; speak(item.text); }) : '';
   const qSpeaker = speechAvailable && question ? speakerButton(() => {
-    listened = true; speak(`${item.text} ${question} ${wordOpts.slice(0, -1).join(', ')}, or ${wordOpts.at(-1)}?`);
+    listened = true; speak(question);
   }) : '';
 
   // The chapter so far, as a story.
   const settings = getSettings();
-  const cur = el('span', { class: 'story-s current', 'aria-current': 'true', tabindex: '-1', 'data-focus': '' }, item.text);
+  const cur = el('span', { class: 'story-s current arrive', 'aria-current': 'true', tabindex: '-1', 'data-focus': '' }, item.text);
   const text = el('div', { class: 'story-text check-story' },
     DATA.cast ? el('p', { class: 'story-para' }, el('span', { class: 'story-s earlier check-cast' }, DATA.cast)) : '',
     el('p', { class: 'story-para' }, ...list.slice(0, index).flatMap(i => [el('span', { class: 'story-s earlier' }, i.text), ' ']), cur));
@@ -246,7 +247,7 @@ function itemScreen(part, list, index) {
       el('p', { class: 'story-meta' }, `${index + 1} / ${list.length}`)),
     textPanel,
     el('div', { class: `task-panel check-task check-${item.type}` },
-      question ? el('div', { class: 'read-row check-ask' }, qSpeaker, el('p', { class: 'question-text check-question' }, question)) : '',
+      question ? el('div', { class: 'read-row check-ask arrive' }, qSpeaker, el('p', { class: 'question-text check-question' }, question)) : '',
       area, feedback),
     el('div', { class: 'action-bar' }, left, right),
   ], { mode: `story-mode check-mode check-mode-${item.type}` });

@@ -95,7 +95,7 @@ function threadView(sc, at, { hide = false, turn = false } = {}) {
     const hidden = you && i === at && hide;
     const sp = speechAvailable && !hidden ? button('listen', 'Listen', () => speak(text), 'btn-small line-listen') : '';
     if (sp) sp.setAttribute('aria-label', `Listen: ${text}`);
-    return el('div', { class: `talk-line ${you ? 'is-you' : 'is-them'}${i === at ? ' current' : ''}`, 'data-i': i },
+    return el('div', { class: `talk-line ${you ? 'is-you' : 'is-them'}${i === at ? ' current arrive' : ''}`, 'data-i': i },
       el('span', { class: 'talk-who' }, you ? 'You' : ln.who),
       el('div', { class: 'talk-bubble' },
         hidden ? el('span', { class: 'talk-text talk-hidden' }, turn ? 'Your turn' : 'What could you say?')
@@ -172,7 +172,7 @@ export function scriptScreen(sc, at = scriptState(sc).at, mode = 'read', shown =
 function replyTask(sc, ln, at, actions) {
   const practice = Boolean(getStoryDone(sc.id));
   const right = myLine(sc, ln);
-  const options = shuffle([right, ...ln.choose.wrong.filter(w => w !== right)].map(t => ({ value: t, correct: t === right,
+  const options = shuffle([right, ...ln.choose.wrong.filter(w => w !== right)].map(t => ({ value: t, correct: t === right, say: t,
     node: el('span', { class: 'answer-label' }, t) })));
   const showThread = () => {
     const panel = document.querySelector('.talk-panel');
@@ -185,6 +185,7 @@ function replyTask(sc, ln, at, actions) {
     label: 'Replies. Choose one.',
     cls: 'answers answers-word answers-talk',
     rightText: 'That fits.',
+    onListen: () => { listened = true; },
     onFinish: r => {
       recordResult({ smalltalk: true, story: sc.id, place: sc.place, talkLevel: sc.level, kind: ln.kind, itemId: `${sc.id}:${ln.id}`,
         ...r, listened, ...(practice ? { practice: true } : {}) });
@@ -202,12 +203,12 @@ function replyTask(sc, ln, at, actions) {
   });
   const cue = prev ? fill(prev) : '';
   const speaker = speechAvailable ? button('listen', 'Listen', () => {
-    listened = true; speak(`What could you say? ${options.map(o => o.value).join(' Or: ')}`);
+    listened = true; speak(`${cue && prev.who !== 'you' ? `${prev.who}: ${cue} ` : ''}What could you say?`);
   }, 'speaker') : '';
   actions.append(el('div', { class: 'slot-hint', 'aria-hidden': 'true' }, icon('pointer'), 'Choose a reply'));
   // The question scrolls on its own if it gets tall (largest text, portrait), so nothing covers Back and Next.
   return [el('div', { class: 'talk-task' },
-    el('div', { class: 'read-row question-card' }, speaker,
+    el('div', { class: 'read-row question-card arrive' }, speaker,
       el('p', { class: 'question-text', tabindex: '-1', 'data-focus': '' }, 'What could you say?')),
     cue && prev.who !== 'you' ? el('p', { class: 'talk-cue muted' }, `${prev.who}: “${cue}”`) : '',
     area, after), feedback];

@@ -1,5 +1,6 @@
 // Small shared UI pieces (used by main.js and assessment.js).
 import { icon } from './icons.js';
+import { speak, speechAvailable } from './speech.js';
 
 export const WRONG_TRIES_BEFORE_REVEAL = 3;   // owner 2026-12-27 (was 2, aphasia expert): then show the answer calmly
 
@@ -46,7 +47,11 @@ export function shuffle(arr) {
 // calmly ("This is the one."). `options`: [{ node, correct, value }].
 // `answered`: show it already answered (a task done in an earlier visit).
 // reveal: false = never show the answer; he keeps trying until it is right.
-export function choiceGroup(options, { label, cls = '', rightText = 'Yes, that matches.', onFinish, answered = false, reveal = true }) {
+// An option with `say` (its words) gets its own Listen beside it, outside the answer button (owner, D-334).
+// Hearing never answers: a tap on the answers does nothing for a moment after Listen (LISTEN_GUARD).
+const LISTEN_GUARD = 700;
+export function choiceGroup(options, { label, cls = '', rightText = 'Yes, that matches.', onFinish, onListen = () => {}, answered = false, reveal = true }) {
+  let heardAt = -Infinity;
   const state = { attempts: 0, done: false, wrongPicks: [] };
   const revealAfter = Math.min(WRONG_TRIES_BEFORE_REVEAL, options.length - 1);
   const area = el('div', { class: cls, role: 'group', 'aria-label': label });
@@ -78,6 +83,7 @@ export function choiceGroup(options, { label, cls = '', rightText = 'Yes, that m
     card.addEventListener('click', () => {
       // Wrong cards stay focusable (aria-disabled), so keyboard focus isn't lost.
       if (state.done || card.getAttribute('aria-disabled') === 'true') return;
+      if (performance.now() - heardAt < LISTEN_GUARD) return;     // a double tap or a slip off Listen
       state.attempts++;
       if (state.attempts === 1) { startClock(); clock.first = performance.now(); }
       if (opt.correct) {
@@ -97,7 +103,11 @@ export function choiceGroup(options, { label, cls = '', rightText = 'Yes, that m
         }
       }
     });
-    area.append(card);
+    if (opt.say && speechAvailable) {
+      const hear = button('listen', 'Listen', () => { heardAt = performance.now(); onListen(opt.value); speak(opt.say); }, 'speaker');
+      hear.setAttribute('aria-label', `Listen: ${opt.say}`);
+      area.append(el('div', { class: 'choice-row' }, hear, card));
+    } else area.append(card);
   }
   if (answered) {
     state.done = true;
