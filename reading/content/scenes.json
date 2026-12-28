@@ -128,7 +128,7 @@
   "s4-2-p1-answer": {
     "label": "Walt walking on the sidewalk to the hardware store",
     "scene": {
-      "bg": "storefront",
+      "bg": "storefront", "shop": "hardware",
       "view": "wide",
       "people": [
         {
@@ -142,7 +142,7 @@
   "s4-2-p1-a": {
     "label": "Walt riding a bicycle in front of the hardware store",
     "scene": {
-      "bg": "storefront",
+      "bg": "storefront", "shop": "hardware",
       "view": "wide",
       "people": [
         {
@@ -156,7 +156,7 @@
   "s4-2-p1-b": {
     "label": "Walt sitting on a bench in front of the hardware store",
     "scene": {
-      "bg": "storefront",
+      "bg": "storefront", "shop": "hardware",
       "view": "wide",
       "people": [
         {
@@ -170,7 +170,7 @@
   "s4-2-p1-c": {
     "label": "a woman in a grey top walking to the hardware store",
     "scene": {
-      "bg": "storefront",
+      "bg": "storefront", "shop": "hardware",
       "view": "wide",
       "people": [
         {
@@ -7583,7 +7583,7 @@
   "g-r3c2-p2-answer": {
     "label": "the man walks into the hardware store",
     "scene": {
-      "bg": "storefront",
+      "bg": "storefront", "shop": "hardware",
       "people": [
         {
           "who": "walt",
@@ -7624,7 +7624,7 @@
   "g-r3c2-p2-b": {
     "label": "the woman walks into the hardware store",
     "scene": {
-      "bg": "storefront",
+      "bg": "storefront", "shop": "hardware",
       "people": [
         {
           "who": "pam",

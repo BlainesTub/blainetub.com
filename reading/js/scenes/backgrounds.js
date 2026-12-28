@@ -157,8 +157,9 @@ export function hardware([x0, y0, x1, y1]) {
   return s;
 }
 
-// Sidewalk with a hardware shop front on the right: big window, door, awning, and a
-// hanging sign with a hammer icon (no words). People walk on the sidewalk at y = 0.
+// Sidewalk with a shop front on the right: big window, door, awning, and a hanging sign (no words).
+// A food store (apple and bread) unless desc.shop is 'hardware' (hammer and wrench) or 'gym' (D-350).
+// People walk on the sidewalk at y = 0.
 export function storefront([x0, y0, x1, y1], desc = {}) {
   const w = x1 - x0;
   let s = rect(x0, y0, w, y1 - y0, BG.sky, { flat: true }) + halftone(x0, y0, w, 240);
@@ -170,14 +171,21 @@ export function storefront([x0, y0, x1, y1], desc = {}) {
   for (let x = sx, i = 0; x < x1; x += 40, i++)
     s += `<path d="M${x},${top + 30}h40l-6,46h-40Z" fill="${i % 2 ? BG.window : BG.roof}"/>`;
   s += line([[sx, top + 30], [x1, top + 30]], 5) + line([[sx - 6, top + 76], [x1, top + 76]], 6);
-  // shop window with tools on display (in figure colours: this is the shop's identity)
+  // shop window with its goods on display (in figure colours: this is the shop's identity)
   const wx = sx + 24, wy = top + 100, ww = 210, wh = 200;
   s += rect(wx, wy, ww, wh, '#F6F2EA', { flat: true }) + box(wx, wy, ww, wh, 7) + rect(wx + 8, wy + 150, ww - 16, 10, BG.shelf, { flat: true });
   const tool = (d, fill) => `<path d="${d}" fill="${fill}" stroke="#2E2A27" stroke-width="3.4" stroke-linejoin="round"/>`;
   const db = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">` + tool('M-30,-5 h60 v10 h-60z', '#9AA1A8') +
     tool('M-44,-20 h16 v40 h-16z', '#5E656D') + tool('M28,-20 h16 v40 h-16z', '#5E656D') + '</g>';   // dumbbell icon (shop: 'gym')
+  const apple = (x, y, k = 1, c = '#C8473B') => `<g transform="translate(${x} ${y}) scale(${k})">` + tool('M0,-14 C-10,-24 -30,-18 -28,4 C-26,24 -10,32 0,26 C10,32 26,24 28,4 C30,-18 10,-24 0,-14Z', c) +
+    '<path d="M0,-14 q0,-12 6,-20" fill="none" stroke="#2E2A27" stroke-width="4" stroke-linecap="round"/>' + tool('M6,-24 q12,-14 24,-6 q-8,12 -24,6z', '#6E9A5B') + '</g>';
+  const bread = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">` + tool('M-40,22 V-4 C-52,-22 -34,-30 -18,-28 H22 C38,-30 52,-22 40,-4 V22Z', '#D9A45F') +
+    '<path d="M-18,-16 l8,16 M4,-16 l8,16" fill="none" stroke="#2E2A27" stroke-width="3.4" stroke-linecap="round"/></g>';
   if (desc.shop === 'gym') s += db(wx + 60, wy + 130) + db(wx + 150, wy + 130) + db(wx + 105, wy + 70, 1.2);
-  else {
+  else if (desc.shop !== 'hardware') {
+    s += apple(wx + 34, wy + 131, .62) + apple(wx + 70, wy + 131, .62) + apple(wx + 52, wy + 101, .62) + bread(wx + 122, wy + 131, .82) +
+      tool(`M${wx + 166},${wy + 150} v-54 l8,-16 h16 l8,16 v54z`, '#FFFFFF') + tool(`M${wx + 166},${wy + 112} h32 v18 h-32z`, '#7FA9C9');   // milk
+  } else {
     s += tool(`M${wx + 30},${wy + 150} l6,-70 l10,0 l6,70z`, '#B08A68') + tool(`M${wx + 18},${wy + 60} h44 v22 h-44z`, '#7D848C');   // hammer
     s += tool(`M${wx + 92},${wy + 150} l4,-74 l10,0 l4,74z`, '#7D848C') +
       tool(`M${wx + 84},${wy + 58} q17,-18 34,0 l-8,10 h-18 l-8,-10z`, '#7D848C');                                             // wrench
@@ -186,12 +194,13 @@ export function storefront([x0, y0, x1, y1], desc = {}) {
   const dx = wx + ww + 24;
   if (dx + 70 < x1) s += rect(dx, base - 170, 70, 170, BG.door, { flat: true }) + box(dx, base - 170, 70, 170, 9) +
     `<circle cx="${dx + 58}" cy="${base - 84}" r="4" fill="${BG.ink}"/>`;
-  // big hanging sign: crossed hammer and wrench (no words)
+  // big hanging sign (no words)
   const hx = sx + 40, hy = top - 150, hw = 200, hh = 120;
   s += line([[hx + 40, top - 14], [hx + 40, hy + hh]], 12, 3) + line([[hx + hw - 40, top - 14], [hx + hw - 40, hy + hh]], 13, 3) +
     rect(hx, hy, hw, hh, '#F6F2EA', { flat: true }) + box(hx, hy, hw, hh, 14) + box(hx + 8, hy + 8, hw - 16, hh - 16, 15);
   const cx = hx + hw / 2, cy = hy + hh / 2;
   if (desc.shop === 'gym') s += db(cx, cy, 1.5);
+  else if (desc.shop !== 'hardware') s += apple(cx - 44, cy + 2, 1.25) + bread(cx + 42, cy + 6, .95);
   else s += `<g transform="translate(${cx} ${cy}) rotate(-35)">` + tool('M-6,-6 h-66 v12 h66z', '#B08A68') + tool('M-6,-24 h26 v48 h-26z', '#5E656D') + '</g>' +
     `<g transform="translate(${cx} ${cy}) rotate(35)">` + tool('M-70,-6 h80 v12 h-80z', '#5E656D') +
     tool('M8,-18 q22,-4 28,10 l-12,2 v12 l12,2 q-6,14 -28,10z', '#5E656D') + '</g>';
